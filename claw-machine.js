@@ -1,5 +1,44 @@
 
 import * as THREE from 'three';
+import { createThemeLoader } from './assets/plushie-loader.js';
+import { findEntry } from './assets/plushie-model-utils.js';
+import { cardHtml, cardsHtml, markSuccessCardShown, priceLinkHtml } from './assets/product-card.js';
+
+// 인형은 전부 절차적으로 만든다(createPlushie). 사진에서 구운 GLB 모델을 끼워 보는
+// 길도 있었지만, 생성된 모델이 손으로 만든 절차적 인형보다 못생겼다는 판단으로 걷어냈다.
+// 테마 매니페스트는 남는다 — 거기에 상품명·가격·쿠팡 링크가 들어 있고, 코인 푸터 카드,
+// 성공 카드, 수집함 가격 줄이 모두 그 데이터만 읽는다(메시가 무엇인지는 아무도 안 본다).
+let themeManifest = null;
+
+// themeManifest 는 화면에 깔린 테마 한 벌뿐이다. 그런데 수집함에는 다른 테마에서 뽑은
+// 인형도 들어 있고, 그것들도 가격과 링크를 달고 있어야 한다. 받아 본 매니페스트는
+// 테마별로 모아 두고, 수집함은 인형을 뽑은 테마에서 상품을 찾는다.
+const manifestsByTheme = new Map();
+
+const themeLoader = createThemeLoader({
+  onError: (error) => console.warn('[plushie] 상품 매니페스트 건너뜀:', error.message),
+});
+
+// 게임은 로딩을 기다리지 않는다. 도착하면 그때 상품 정보만 붙는다.
+function applyLoadedTheme(result) {
+  if (!result) return;
+
+  // 지금 테마가 아니어도 보관은 한다 — 수집함이 그 테마의 인형을 들고 있을 수 있다.
+  manifestsByTheme.set(result.theme, result.manifest);
+
+  if (result.theme !== currentTheme) return;
+  themeManifest = result.manifest;
+
+  // 매니페스트가 늦게 도착하면 수집함의 가격·링크도 그때 붙는다.
+  renderCollection();
+}
+
+function requestThemeManifest() {
+  // 매니페스트가 없는 테마는 로더가 null 을 돌려줘 applyLoadedTheme 이 일찍 끝난다.
+  // 이전 테마의 상품이 남지 않도록 요청 전에 먼저 비운다.
+  themeManifest = null;
+  themeLoader.load(currentTheme).then(applyLoadedTheme).catch(() => {});
+}
 
 // ─── State ───
 const State = {
@@ -1440,6 +1479,8 @@ function spawnPlushies(){
     plushieGroup.add(p);
   }
 }
+// 인형은 매니페스트를 기다리지 않는다. 상품 정보는 도착한 뒤 카드·수집함에만 붙는다.
+requestThemeManifest();
 spawnPlushies();
 
 // ─── Theme Selector ───
@@ -1452,7 +1493,11 @@ document.querySelectorAll('#charSelector button').forEach(btn=>{
     PLUSHIE_TYPES = PLUSHIE_THEMES[currentTheme];
     document.querySelectorAll('#charSelector button').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
+    requestThemeManifest();
     spawnPlushies();
+    // 이전 테마의 가격 줄을 바로 지운다. 새 매니페스트가 오면 applyLoadedTheme 이 다시 그린다.
+    // (초기화 때는 collection 선언보다 먼저라 여기서만 부른다.)
+    renderCollection();
   });
 });
 
@@ -1474,11 +1519,30 @@ function saveCollection(){
   localStorage.setItem(COLL_KEY, JSON.stringify(collection));
   renderCollection();
 }
+// 새로고침하면 수집함은 localStorage 에서 살아 돌아오지만 매니페스트 보관함은 비어 있다.
+// 그대로 두면 지금 테마 말고는 가격 줄이 전부 사라지므로, 수집함에 든 테마만 조용히
+// 더 받아 온다. 매니페스트가 아예 없는 테마가 셋 있어서 한 번 물어본 테마는 다시 묻지 않는다.
+// 로더는 테마마다 새로 만든다 — 공용 로더의 세대 가드가 화면 테마의 응답을 버리면 안 된다.
+const requestedManifests = new Set();
+function requestCollectionManifests(){
+  for(const item of collection){
+    const theme = item && item.theme;
+    if(!theme || requestedManifests.has(theme) || manifestsByTheme.has(theme)) continue;
+    requestedManifests.add(theme);
+    createThemeLoader({ onError: () => {} }).load(theme).then((result) => {
+      if(!result) return;
+      manifestsByTheme.set(result.theme, result.manifest);
+      renderCollection();
+    }).catch(() => {});
+  }
+}
+
 function addToCollection(name, char, theme){
   const existing = collection.find(c => c.char === char && c.theme === theme);
   if(existing){ existing.count++; }
   else { collection.push({name, char, theme, count:1}); }
   saveCollection();
+  requestCollectionManifests();
 }
 function removeFromCollection(idx){
   const item = collection[idx];
@@ -1548,8 +1612,14 @@ function renderCollection(){
     return;
   }
 
-  list.innerHTML = collection.map((c, i) => {
+  // 인형마다 제 테마의 매니페스트에서 상품을 찾는다. 아직 받아 오지 못한 테마와
+  // 매니페스트 항목이 없는 캐릭터는 entryForCard 가 null 을 주고, 가격 줄은 아예 그려지지 않는다.
+  // (char 키는 테마 전체에서 유일하다 — tests/theme-manifest.test.js 가 지킨다.)
+  let buyLinks = 0;
+  const items = collection.map((c, i) => {
     const imgUrl = getPlushieThumbnail(c.char, c.theme);
+    const buy = priceLinkHtml(entryForCard(c.char, c.theme), { placement: 'game_collection' });
+    if(buy) buyLinks += 1;
     return `
       <div class="coll-item">
         <button class="coll-del" data-idx="${i}">&times;</button>
@@ -1559,9 +1629,16 @@ function renderCollection(){
         <span class="coll-name">${c.name}</span>
         <span class="coll-theme">${THEME_NAMES[c.theme] || ''}</span>
         <span class="coll-count">x${c.count}</span>
+        ${buy}
       </div>
     `;
   }).join('');
+
+  // 수집함은 광고 푸터를 덮는 패널이라, 링크가 실제로 뜰 때만 같은 고지를 함께 띄운다.
+  const disclosure = buyLinks > 0
+    ? '<div class="coll-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로 수수료를 제공받습니다</div>'
+    : '';
+  list.innerHTML = items + disclosure;
 
   list.querySelectorAll('.coll-del').forEach(btn => {
     btn.addEventListener('click', e => {
@@ -1581,6 +1658,8 @@ document.getElementById('collectionToggle').addEventListener('click', () => togg
 document.getElementById('collectionClose').addEventListener('click', () => toggleCollection(false));
 document.getElementById('collectionBackdrop').addEventListener('click', () => toggleCollection(false));
 renderCollection();
+// 지난 방문에서 뽑아 둔 인형들의 상품 정보를 먼저 챙긴다.
+requestCollectionManifests();
 
 // ─── UI Updates ───
 const creditTxt = document.getElementById('creditTxt');
@@ -1590,21 +1669,50 @@ const coinStatus = document.getElementById('coinStatus');
 const msgOverlay = document.getElementById('msgOverlay');
 const joyStick = document.getElementById('joyStick');
 let adFooterFlyCleanup = null;
-const FOOTER_TRIPLE_BANNERS_HTML = `
-  <a href="https://link.coupang.com/a/ek4gDo" target="_blank" referrerpolicy="unsafe-url" class="q-banner" data-coupang-link data-coupang-placement="game_coin" data-coupang-product-type="mini_claw">
-    <img src="https://image1.coupangcdn.com/image/affiliate/banner/e862e13c7284f83115bf1e796a0c81f8@2x.jpg" alt="미니 인형뽑기">
-  </a>
-  <a href="https://link.coupang.com/a/ek4rgW" target="_blank" referrerpolicy="unsafe-url" class="q-banner" data-coupang-link data-coupang-placement="game_coin" data-coupang-product-type="mini_claw">
-    <img src="https://image13.coupangcdn.com/image/affiliate/banner/a5ea46c9cfa6c620061e5de6d74733cf@2x.jpg" alt="캐치핑 인형뽑기">
-  </a>
-  <a href="https://link.coupang.com/a/ek6ZFc" target="_blank" referrerpolicy="unsafe-url" class="q-banner" data-coupang-link data-coupang-placement="game_coin" data-coupang-product-type="mini_claw">
-    <img src="https://image13.coupangcdn.com/image/affiliate/banner/6ec5c3d390e8b7a962b8b7cc32f7390e@2x.jpg" alt="유니콘 인형뽑기">
-  </a>
-`;
+function footerCardsHtml(){
+  if(!themeManifest) return '';
+  // 카드가 테마를 받아 썸네일 경로를 직접 푼다. 매니페스트 항목은 그대로 넘긴다.
+  return cardsHtml(themeManifest.items, { placement: 'game_coin', theme: currentTheme, limit: 3 });
+}
+
+// 인형을 뽑은 테마에서 상품을 찾는다. 테마를 생략하면 화면에 깔린 테마를 쓴다
+// (코인 푸터와 성공 카드는 언제나 지금 테마의 인형을 말한다).
+// 등록된 상품이 없는 캐릭터는 null 이다.
+function entryForCard(char, theme = currentTheme){
+  return findEntry(manifestsByTheme.get(theme) || null, char);
+}
+
+function sessionStorageSafe(){
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
+// 승리 경로 안에서 불리므로 어떤 경우에도 던지지 않는다.
+function showSuccessCard(char){
+  try {
+    const entry = entryForCard(char);
+    if(!entry) return;
+    if(!markSuccessCardShown(sessionStorageSafe())) return;
+
+    const adFooter = document.getElementById('gameAdFooter');
+    const bannerContainer = document.getElementById('bannerContainer');
+    if(!adFooter || !bannerContainer) return;
+
+    bannerContainer.dataset.bannerMode = 'success';
+    bannerContainer.innerHTML = cardHtml(entry, { placement: 'game_success', theme: currentTheme });
+    triggerAdFooterFlyIn(adFooter);
+  } catch {
+    // 카드는 부가 기능이다. 실패해도 게임은 계속된다.
+  }
+}
+
 const FOOTER_IFRAME_BANNER_HTML = `
   <div class="q-banner-iframe-wrap">
     <iframe
-      src="https://ads-partners.coupang.com/widgets.html?id=989908&amp;template=carousel&amp;trackingCode=AF7523287&amp;subId=&amp;width=300&amp;height=250&amp;tsource="
+      src="https://ads-partners.coupang.com/widgets.html?id=989908&amp;template=carousel&amp;trackingCode=AF7523287&amp;subId=clawwidget&amp;width=300&amp;height=250&amp;tsource="
       width="300"
       height="250"
       frameborder="0"
@@ -1668,9 +1776,10 @@ function triggerAdFooterFlyIn(adFooter){
 function setRandomFooterBanner(bannerContainer){
   if(!bannerContainer) return;
 
-  const useIframeBanner = Math.random() < 0.5;
+  const cards = footerCardsHtml();
+  const useIframeBanner = !cards;
   bannerContainer.dataset.bannerMode = useIframeBanner ? 'iframe' : 'triple';
-  bannerContainer.innerHTML = useIframeBanner ? FOOTER_IFRAME_BANNER_HTML : FOOTER_TRIPLE_BANNERS_HTML;
+  bannerContainer.innerHTML = useIframeBanner ? FOOTER_IFRAME_BANNER_HTML : cards;
 
   if(!useIframeBanner){
     const banners = Array.from(bannerContainer.children);
@@ -1735,7 +1844,7 @@ function insertCoin(){
   credits += 3;
   updateUI();
   if(coinStatus){
-    coinStatus.textContent = '+3 CREDIT 충전됨 · 아래 추천도 확인';
+    coinStatus.textContent = '+3 CREDIT 충전!';
     coinStatus.classList.remove('coin-status-active');
     void coinStatus.offsetWidth;
     coinStatus.classList.add('coin-status-active');
@@ -2293,6 +2402,7 @@ function animate(){
       score++;
       updateUI();
       addToCollection(p.userData.type, p.userData.char, p.userData.theme);
+      showSuccessCard(p.userData.char);
       plushieGroup.remove(p);
       plushies.splice(i, 1);
     }
