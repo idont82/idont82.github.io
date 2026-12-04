@@ -108,3 +108,34 @@ test('the filler module reads the manifest and waits for a result', () => {
     assert.ok(js.includes(placement), `${placement} 을 쓰지 않습니다.`);
   }
 });
+
+// 결과 화면은 두 길로 온다. ?result= 로 바로 들어오는 길과, 36문항을 풀고
+// 도착하는 길이다. 사람은 두 번째 길로 온다. 상품을 채우는 신호가 그 길에도
+// 실려 있는지 본문에서 확인한다 - 한쪽만 이어 두면 정작 사람이 못 본다.
+test('both routes to a result announce the axes that fill the products', () => {
+  const html = fs.readFileSync(path.join(root, 'tools', '64-personality-test.html'), 'utf8');
+
+  const render = html.match(/function renderResult\(([\s\S]*?)\n    \}/);
+  assert.ok(render, 'renderResult not found');
+  // 퀴즈를 끝내고 오는 길과 링크로 바로 오는 길이 둘 다 renderResult 를 지난다.
+  // 신호가 여기 있으면 두 길 모두 상품을 받는다.
+  assert.match(render[1], /announceResultAxes\(/, '결과를 그릴 때 축을 알리지 않습니다.');
+
+  const direct = html.match(/function showDirectResult\(([\s\S]*?)\n    \}/);
+  assert.ok(direct, 'showDirectResult not found');
+  assert.match(direct[1], /renderResult\(/, '링크로 들어온 결과가 renderResult 를 안 거칩니다.');
+
+  // 모듈이 페이지보다 늦게 와도 마지막 결과를 다시 보낸다.
+  assert.match(html, /personality:products-ready/);
+  assert.match(html, /lastAxes/);
+});
+
+test('the quiz is paged, so a result needs every page answered', () => {
+  // 한 화면에 여섯 문항씩 나온다. 이걸 모르면 자동 검사가 같은 선택지만
+  // 반복해 누르고도 통과했다고 착각한다 - 실제로 그렇게 틀렸다.
+  const html = fs.readFileSync(path.join(root, 'tools', '64-personality-test.html'), 'utf8');
+  assert.match(html, /perPage/);
+  assert.match(html, /\$\('\[data-count-label\]'\)\.textContent = `\$\{answered\}\/\$\{questions\.length\}문항 완료`/);
+  // 답은 라디오로 들어간다. label 만 보고 누르면 값이 안 잡힌다.
+  assert.match(html, /<input type="radio" name="q\$\{index\}"/);
+});
