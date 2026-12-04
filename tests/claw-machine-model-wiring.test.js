@@ -4,8 +4,12 @@ const path = require('node:path');
 const test = require('node:test');
 
 const root = path.join(__dirname, '..');
-const html = () => fs.readFileSync(path.join(root, 'claw-machine.html'), 'utf8');
-const js = () => fs.readFileSync(path.join(root, 'claw-machine.js'), 'utf8');
+// 이 파일의 검사는 코드의 생김새를 보는 것이지 줄끝을 보는 것이 아니다. 윈도우에서
+// 체크아웃하면 CRLF 로 깔리는데, 여러 줄에 걸친 정규식이 \n 바로 앞의 \r 때문에
+// 어긋난다. 읽을 때 한 번 맞춰 두면 어디서 받아도 같은 결과가 나온다.
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
+const html = () => read('claw-machine.html');
+const js = () => read('claw-machine.js');
 
 test('importmap pins three to 0.162.0 and no longer maps the addons path', () => {
   const source = html();
