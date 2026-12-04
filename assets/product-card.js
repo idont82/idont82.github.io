@@ -2,6 +2,32 @@ import { thumbnailUrl } from './plushie-model-utils.js';
 
 const SESSION_KEY = 'clawSuccessCardShown';
 
+// 매니페스트가 구워 둔 링크는 아홉 개가 전부 같은 subId 를 달고 나온다. 그대로 두면
+// 쿠팡 리포트에서 코인 푸터·성공 카드·수집함이 한 덩어리가 되어, 어느 자리가 버는지
+// 알 수 없다. 자리 이름을 subId 뒤에 붙여 리포트에서 갈라 본다.
+const PLACEMENT_SUB_IDS = {
+  game_coin: 'coin',
+  game_success: 'win',
+  game_collection: 'collect',
+};
+
+// 링크는 쿠팡이 만든 단축 주소다. subId 말고는 아무것도 건드리지 않는다.
+// 모르는 자리거나 subId 가 없는 링크는 손대지 않고 그대로 돌려준다 —
+// 추적을 잃는 편이 링크를 망가뜨리는 것보다 낫다.
+function linkWithPlacement(link, placement) {
+  const suffix = PLACEMENT_SUB_IDS[placement];
+  if (!suffix) return link;
+  try {
+    const url = new URL(link);
+    const base = url.searchParams.get('subId');
+    if (!base) return link;
+    url.searchParams.set('subId', `${base}-${suffix}`);
+    return url.toString();
+  } catch {
+    return link;
+  }
+}
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -36,7 +62,7 @@ export function cardHtml(entry, { placement, theme }) {
     : '';
 
   return [
-    `<a class="pc-card" href="${escapeHtml(entry.link)}" target="_blank"`,
+    `<a class="pc-card" href="${escapeHtml(linkWithPlacement(entry.link, placement))}" target="_blank"`,
     ' rel="nofollow sponsored noopener" referrerpolicy="unsafe-url" data-coupang-link',
     ` data-coupang-placement="${escapeHtml(placement)}" data-coupang-product-type="mini_claw">`,
     thumb,
@@ -54,7 +80,7 @@ export function cardHtml(entry, { placement, theme }) {
 export function priceLinkHtml(entry, { placement }) {
   if (!entry || !entry.link || !entry.priceLabel) return '';
   return [
-    `<a class="coll-buy" href="${escapeHtml(entry.link)}" target="_blank"`,
+    `<a class="coll-buy" href="${escapeHtml(linkWithPlacement(entry.link, placement))}" target="_blank"`,
     ' rel="nofollow sponsored noopener" referrerpolicy="unsafe-url" data-coupang-link',
     ` data-coupang-placement="${escapeHtml(placement)}" data-coupang-product-type="mini_claw">`,
     `<span class="coll-price">${escapeHtml(entry.priceLabel)}</span>`,

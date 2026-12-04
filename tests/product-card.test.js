@@ -62,7 +62,7 @@ test('cardHtml drops the image rather than rendering a broken one without a them
   const html = cardHtml(ENTRY, { placement: 'game_coin' });
   assert.doesNotMatch(html, /<img/);
   // 링크와 가격은 남는다.
-  assert.match(html, /href="https:\/\/link\.coupang\.com\/a\/one\?subId=clawgame"/);
+  assert.match(html, /href="https:\/\/link\.coupang\.com\/a\/one\?subId=clawgame-coin"/);
   assert.match(html, /25,000원/);
 });
 
@@ -81,7 +81,7 @@ test('cardHtml renders name, price, as-of date and the link', async () => {
   assert.match(html, /25,000원/);
   assert.match(html, /2026-10-15 기준/);
   assert.match(html, /로켓배송/);
-  assert.match(html, /href="https:\/\/link\.coupang\.com\/a\/one\?subId=clawgame"/);
+  assert.match(html, /href="https:\/\/link\.coupang\.com\/a\/one\?subId=clawgame-win"/);
   assert.match(html, /data-coupang-placement="game_success"/);
   assert.match(html, /rel="[^"]*nofollow[^"]*sponsored[^"]*"/);
   assert.match(html, /target="_blank"/);
@@ -111,7 +111,7 @@ test('priceLinkHtml shows the price and a tracked coupang link', async () => {
 
   assert.match(html, /25,000원/);
   assert.match(html, /2026-10-15 기준/);
-  assert.match(html, /href="https:\/\/link\.coupang\.com\/a\/one\?subId=clawgame"/);
+  assert.match(html, /href="https:\/\/link\.coupang\.com\/a\/one\?subId=clawgame-collect"/);
   assert.match(html, /data-coupang-placement="game_collection"/);
   assert.match(html, /rel="[^"]*nofollow[^"]*sponsored[^"]*"/);
   assert.match(html, /target="_blank"/);
@@ -148,4 +148,36 @@ test('cardsHtml returns an empty string for an empty list', async () => {
   const { cardsHtml } = await load();
   assert.equal(cardsHtml([], { placement: 'game_coin', theme: 'dino', limit: 3 }), '');
   assert.equal(cardsHtml(null, { placement: 'game_coin', theme: 'dino', limit: 3 }), '');
+});
+
+// 매니페스트 링크는 아홉 개가 전부 같은 subId 를 달고 나온다. 그대로 쓰면 쿠팡
+// 리포트에 코인 푸터·성공 카드·수집함이 한 덩어리로 들어와, 어느 자리가 버는지
+// 알 수 없다. 자리 이름을 subId 뒤에 붙여 리포트에서 갈라 본다.
+test('each placement gets its own subId so the Coupang report can split them', async () => {
+  const { cardHtml, priceLinkHtml } = await load();
+  const subId = (html) => (html.match(/subId=([^"&]+)/) || [])[1];
+
+  assert.equal(subId(cardHtml(ENTRY, { placement: 'game_coin', theme: 'dino' })), 'clawgame-coin');
+  assert.equal(subId(cardHtml(ENTRY, { placement: 'game_success', theme: 'dino' })), 'clawgame-win');
+  assert.equal(subId(priceLinkHtml(ENTRY, { placement: 'game_collection' })), 'clawgame-collect');
+});
+
+test('the rest of the affiliate link is left exactly as the manifest built it', async () => {
+  const { cardHtml } = await load();
+  const html = cardHtml(ENTRY, { placement: 'game_coin', theme: 'dino' });
+  assert.match(html, /href="https:\/\/link\.coupang\.com\/a\/one\?subId=clawgame-coin"/);
+});
+
+test('a link without a subId is left alone rather than guessed at', async () => {
+  const { cardHtml } = await load();
+  const bare = { ...ENTRY, link: 'https://link.coupang.com/a/two' };
+  const html = cardHtml(bare, { placement: 'game_coin', theme: 'dino' });
+  assert.match(html, /href="https:\/\/link\.coupang\.com\/a\/two"/);
+  assert.doesNotMatch(html, /subId/);
+});
+
+test('an unknown placement does not invent a subId', async () => {
+  const { cardHtml } = await load();
+  const html = cardHtml(ENTRY, { placement: 'somewhere_else', theme: 'dino' });
+  assert.match(html, /href="https:\/\/link\.coupang\.com\/a\/one\?subId=clawgame"/);
 });

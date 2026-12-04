@@ -75,7 +75,7 @@ test('the collection shows a price and a link under each plushie that has one', 
   const body = match[1];
 
   // 가격 줄은 매니페스트 항목이 있을 때만 그려진다. 없으면 priceLinkHtml 이 빈 문자열이다.
-  assert.match(body, /priceLinkHtml\(entryForCard\(c\.char\), \{ placement: 'game_collection' \}\)/);
+  assert.match(body, /priceLinkHtml\(entryForCard\(c\.char, c\.theme\), \{ placement: 'game_collection' \}\)/);
   assert.match(body, /\$\{buy\}/);
   // 수집함 배치는 코인 푸터·성공 카드와 따로 집계돼야 한다.
   assert.doesNotMatch(body, /game_coin|game_success/);
@@ -131,4 +131,41 @@ test('applyLoadedTheme keeps its stale-response guard', () => {
 test('no banner image markup is left behind once cards replace it', () => {
   // Task 9 에서 카드로 바뀐 뒤에도 이 테스트가 지켜 준다.
   assert.doesNotMatch(html(), /image\d*\.coupangcdn\.com\/image\/affiliate\/banner/);
+});
+
+// 인형은 그 테마가 깔려 있을 때만 뽑힌다. 그런데 themeManifest 는 화면에 깔린 테마
+// 한 벌뿐이라, 테마를 바꾸는 순간 다른 테마에서 뽑은 인형의 가격과 링크가 수집함에서
+// 사라졌다. 열 개를 모아도 링크는 두세 개만 붙는 셈이다. 테마별로 들고 있어야 한다.
+test('the collection keeps a manifest per theme, not just the one on screen', () => {
+  const source = js();
+  assert.match(source, /const manifestsByTheme = new Map\(\);/);
+
+  const applied = source.match(/function applyLoadedTheme\(result\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(applied, 'applyLoadedTheme not found');
+  const stored = applied[1].search(/manifestsByTheme\.set\(result\.theme, result\.manifest\)/);
+  const guard = applied[1].search(/result\.theme\s*!==\s*currentTheme/);
+  assert.ok(stored >= 0, '테마별 보관이 없습니다.');
+  assert.ok(stored < guard, '지금 테마가 아니라고 일찍 끝내기 전에 보관해야 합니다.');
+});
+
+test('entryForCard looks the plushie up in the theme it was won from', () => {
+  const found = js().match(/function entryForCard\(([^)]*)\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(found, 'entryForCard not found');
+  assert.match(found[1], /char,\s*theme = currentTheme/);
+  assert.match(found[2], /manifestsByTheme\.get\(theme\)/);
+});
+
+// 새로고침하면 수집함은 localStorage 에서 살아 돌아오지만 보관함은 비어 있다.
+// 그때 가격 줄이 통째로 사라지지 않도록 수집함에 든 테마만 조용히 더 받아 온다.
+// 매니페스트가 없는 테마가 셋 있으므로 한 번 물어본 테마는 다시 묻지 않는다.
+test('a reloaded collection fetches the manifests it needs, once per theme', () => {
+  const source = js();
+  const fn = source.match(/function requestCollectionManifests\(\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(fn, 'requestCollectionManifests not found');
+  assert.match(fn[1], /requestedManifests/);
+  assert.match(fn[1], /manifestsByTheme\.has\(theme\)/);
+
+  const added = source.match(/function addToCollection\([^)]*\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(added, 'addToCollection not found');
+  assert.match(added[1], /requestCollectionManifests\(\)/);
 });

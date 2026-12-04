@@ -10,13 +10,23 @@ import { cardHtml, cardsHtml, markSuccessCardShown, priceLinkHtml } from './asse
 // 성공 카드, 수집함 가격 줄이 모두 그 데이터만 읽는다(메시가 무엇인지는 아무도 안 본다).
 let themeManifest = null;
 
+// themeManifest 는 화면에 깔린 테마 한 벌뿐이다. 그런데 수집함에는 다른 테마에서 뽑은
+// 인형도 들어 있고, 그것들도 가격과 링크를 달고 있어야 한다. 받아 본 매니페스트는
+// 테마별로 모아 두고, 수집함은 인형을 뽑은 테마에서 상품을 찾는다.
+const manifestsByTheme = new Map();
+
 const themeLoader = createThemeLoader({
   onError: (error) => console.warn('[plushie] 상품 매니페스트 건너뜀:', error.message),
 });
 
 // 게임은 로딩을 기다리지 않는다. 도착하면 그때 상품 정보만 붙는다.
 function applyLoadedTheme(result) {
-  if (!result || result.theme !== currentTheme) return;
+  if (!result) return;
+
+  // 지금 테마가 아니어도 보관은 한다 — 수집함이 그 테마의 인형을 들고 있을 수 있다.
+  manifestsByTheme.set(result.theme, result.manifest);
+
+  if (result.theme !== currentTheme) return;
   themeManifest = result.manifest;
 
   // 매니페스트가 늦게 도착하면 수집함의 가격·링크도 그때 붙는다.
@@ -1509,11 +1519,30 @@ function saveCollection(){
   localStorage.setItem(COLL_KEY, JSON.stringify(collection));
   renderCollection();
 }
+// 새로고침하면 수집함은 localStorage 에서 살아 돌아오지만 매니페스트 보관함은 비어 있다.
+// 그대로 두면 지금 테마 말고는 가격 줄이 전부 사라지므로, 수집함에 든 테마만 조용히
+// 더 받아 온다. 매니페스트가 아예 없는 테마가 셋 있어서 한 번 물어본 테마는 다시 묻지 않는다.
+// 로더는 테마마다 새로 만든다 — 공용 로더의 세대 가드가 화면 테마의 응답을 버리면 안 된다.
+const requestedManifests = new Set();
+function requestCollectionManifests(){
+  for(const item of collection){
+    const theme = item && item.theme;
+    if(!theme || requestedManifests.has(theme) || manifestsByTheme.has(theme)) continue;
+    requestedManifests.add(theme);
+    createThemeLoader({ onError: () => {} }).load(theme).then((result) => {
+      if(!result) return;
+      manifestsByTheme.set(result.theme, result.manifest);
+      renderCollection();
+    }).catch(() => {});
+  }
+}
+
 function addToCollection(name, char, theme){
   const existing = collection.find(c => c.char === char && c.theme === theme);
   if(existing){ existing.count++; }
   else { collection.push({name, char, theme, count:1}); }
   saveCollection();
+  requestCollectionManifests();
 }
 function removeFromCollection(idx){
   const item = collection[idx];
@@ -1583,13 +1612,13 @@ function renderCollection(){
     return;
   }
 
-  // 매니페스트는 지금 깔린 테마의 것만 들고 있다. 다른 테마에서 뽑은 인형과
-  // 매니페스트 항목이 없는 7개 캐릭터는 entryForCard 가 null 을 주고, 가격 줄은 아예 그려지지 않는다.
+  // 인형마다 제 테마의 매니페스트에서 상품을 찾는다. 아직 받아 오지 못한 테마와
+  // 매니페스트 항목이 없는 캐릭터는 entryForCard 가 null 을 주고, 가격 줄은 아예 그려지지 않는다.
   // (char 키는 테마 전체에서 유일하다 — tests/theme-manifest.test.js 가 지킨다.)
   let buyLinks = 0;
   const items = collection.map((c, i) => {
     const imgUrl = getPlushieThumbnail(c.char, c.theme);
-    const buy = priceLinkHtml(entryForCard(c.char), { placement: 'game_collection' });
+    const buy = priceLinkHtml(entryForCard(c.char, c.theme), { placement: 'game_collection' });
     if(buy) buyLinks += 1;
     return `
       <div class="coll-item">
@@ -1629,6 +1658,8 @@ document.getElementById('collectionToggle').addEventListener('click', () => togg
 document.getElementById('collectionClose').addEventListener('click', () => toggleCollection(false));
 document.getElementById('collectionBackdrop').addEventListener('click', () => toggleCollection(false));
 renderCollection();
+// 지난 방문에서 뽑아 둔 인형들의 상품 정보를 먼저 챙긴다.
+requestCollectionManifests();
 
 // ─── UI Updates ───
 const creditTxt = document.getElementById('creditTxt');
@@ -1644,9 +1675,11 @@ function footerCardsHtml(){
   return cardsHtml(themeManifest.items, { placement: 'game_coin', theme: currentTheme, limit: 3 });
 }
 
-// 지금 화면에 깔린 테마의 매니페스트 항목. 등록된 상품이 없는 캐릭터는 null 이다.
-function entryForCard(char){
-  return findEntry(themeManifest, char);
+// 인형을 뽑은 테마에서 상품을 찾는다. 테마를 생략하면 화면에 깔린 테마를 쓴다
+// (코인 푸터와 성공 카드는 언제나 지금 테마의 인형을 말한다).
+// 등록된 상품이 없는 캐릭터는 null 이다.
+function entryForCard(char, theme = currentTheme){
+  return findEntry(manifestsByTheme.get(theme) || null, char);
 }
 
 function sessionStorageSafe(){
