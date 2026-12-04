@@ -9,6 +9,12 @@ const PLACEMENT_SUB_IDS = {
   game_coin: 'coin',
   game_success: 'win',
   game_collection: 'collect',
+  // 성격 테스트 결과 화면의 네 자리. 요약·축 추천·사이드바·하단 고정 바가
+  // 한 subId 를 쓰면 어디서 버는지 가릴 수 없다.
+  personality_summary: 'summary',
+  personality_axis: 'axis',
+  personality_sidebar: 'side',
+  personality_sticky: 'sticky',
 };
 
 // 링크는 쿠팡이 만든 단축 주소다. subId 말고는 아무것도 건드리지 않는다.
@@ -51,12 +57,15 @@ export function markSuccessCardShown(storage) {
 
 // entry 는 매니페스트 항목 그대로다. entry.thumbnail 은 파일 이름뿐이라
 // 테마를 알아야 경로가 된다. 호출자가 미리 바꿔 넣는 대신 여기서 푼다.
-export function cardHtml(entry, { placement, theme }) {
+export function cardHtml(entry, { placement, theme, productType = 'mini_claw' }) {
   if (!entry || !entry.link) return '';
 
   const rocket = entry.rocket ? '<span class="pc-rocket">로켓배송</span>' : '';
-  // 테마가 없으면 깨진 이미지를 그리는 대신 썸네일만 뺀다. 링크와 가격은 남는다.
-  const src = theme && entry.thumbnail ? thumbnailUrl(theme, entry) : '';
+  // 인형뽑기 썸네일은 파일 이름뿐이라 테마를 알아야 경로가 선다. 쿠팡 검색이 주는
+  // 썸네일은 이미 완성된 주소다 - 그걸 테마로 풀려고 하면 경로가 망가진다.
+  const absolute = /^https?:\/\//.test(String(entry.thumbnail || ''));
+  // 테마도 없고 절대 주소도 아니면 깨진 그림 대신 썸네일만 뺀다. 링크와 가격은 남는다.
+  const src = absolute ? entry.thumbnail : (theme && entry.thumbnail ? thumbnailUrl(theme, entry) : '');
   const thumb = src
     ? `<img class="pc-thumb" src="${escapeHtml(src)}" alt="${escapeHtml(entry.name)}" loading="lazy">`
     : '';
@@ -64,7 +73,7 @@ export function cardHtml(entry, { placement, theme }) {
   return [
     `<a class="pc-card" href="${escapeHtml(linkWithPlacement(entry.link, placement))}" target="_blank"`,
     ' rel="nofollow sponsored noopener" referrerpolicy="unsafe-url" data-coupang-link',
-    ` data-coupang-placement="${escapeHtml(placement)}" data-coupang-product-type="mini_claw">`,
+    ` data-coupang-placement="${escapeHtml(placement)}" data-coupang-product-type="${escapeHtml(productType)}">`,
     thumb,
     `<span class="pc-name">${escapeHtml(entry.productName)}</span>`,
     `<span class="pc-price">${escapeHtml(entry.priceLabel)}</span>`,
@@ -90,11 +99,11 @@ export function priceLinkHtml(entry, { placement }) {
   ].join('');
 }
 
-export function cardsHtml(items, { placement, theme, limit = 3 }) {
+export function cardsHtml(items, { placement, theme, productType, limit = 3 }) {
   if (!Array.isArray(items)) return '';
   return items
     .filter((entry) => entry && entry.link)
     .slice(0, limit)
-    .map((entry) => cardHtml(entry, { placement, theme }))
+    .map((entry) => cardHtml(entry, { placement, theme, productType }))
     .join('');
 }
