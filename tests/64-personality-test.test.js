@@ -109,3 +109,48 @@ test('local static server strips query strings before resolving files', () => {
   assert.match(server, /new URL\(req\.url,/);
   assert.match(server, /decodeURIComponent\(requestUrl\.pathname\)/);
 });
+
+// 결과 화면의 캐릭터는 'ES' 두 글자였다. 16유형마다 동물 이름이 이미 붙어 있는데
+// 그림이 없어서 이름만 떠 있었다. SVG 스프라이트 하나로 16종 + 확장축 레이어 4개를
+// 올려 64유형이 전부 다른 그림을 갖게 한다.
+test('result avatar draws the type animal from the shared sprite', () => {
+  const html = read(pagePath);
+
+  // 아바타는 스프라이트의 심볼을 use 로 꺼내 쓴다. 파일 요청은 한 번뿐이다.
+  assert.match(html, /data-character-avatar/);
+  assert.match(html, /animals\.svg/);
+
+  // 16유형 전부가 동물 키를 갖는다. 하나라도 빠지면 그 유형만 빈 칸이 된다.
+  const sprite = fs.readFileSync(path.join(root, 'assets', 'personality', 'animals.svg'), 'utf8');
+  const CODES = ['ISTJ', 'ISFJ', 'INFJ', 'INTJ', 'ISTP', 'ISFP', 'INFP', 'INTP',
+                 'ESTP', 'ESFP', 'ENFP', 'ENTP', 'ESTJ', 'ESFJ', 'ENFJ', 'ENTJ'];
+  const map = html.match(/const typeAnimals = \{([\s\S]*?)\};/);
+  assert.ok(map, 'typeAnimals not found');
+  // 표를 통째로 읽어 코드 -> 동물 로 푼다. 정규식 이스케이프에 기대지 않는다.
+  const pairs = new Map(
+    [...map[1].matchAll(/([A-Z]{4})\s*:\s*'([a-z]+)'/g)].map((m) => [m[1], m[2]]),
+  );
+  for (const code of CODES) {
+    const animal = pairs.get(code);
+    assert.ok(animal, `${code} 에 동물이 없습니다.`);
+    assert.ok(sprite.includes(`id="animal-${animal}"`), `스프라이트에 animal-${animal} 이 없습니다.`);
+  }
+  // 열여섯 유형이 서로 다른 동물을 가져야 한다. 둘이 같으면 한쪽은 남의 얼굴을 쓴다.
+  assert.equal(new Set(pairs.values()).size, 16, '동물이 겹칩니다.');
+
+  // 확장축 네 가지가 모두 레이어를 갖는다. 없으면 64유형이 16가지로 뭉개진다.
+  for (const id of ['trait-a', 'trait-t', 'mate-c', 'solo-s']) {
+    assert.ok(sprite.includes(`id="${id}"`), `스프라이트에 ${id} 이 없습니다.`);
+  }
+  assert.match(html, /trait-\$\{/);
+  assert.match(html, /mate-c/);
+  assert.match(html, /solo-s/);
+});
+
+test('every one of the 16 directory entries carries its animal', () => {
+  const html = read(pagePath);
+  const dir = html.match(/function renderTypeDirectory\(\)\s*\{([\s\S]*?)\n    \}/);
+  assert.ok(dir, 'renderTypeDirectory not found');
+  // 목록 칸에도 같은 스프라이트를 쓴다. 작은 크기라 레이어는 올리지 않는다.
+  assert.match(dir[1], /animal-\$\{/);
+});

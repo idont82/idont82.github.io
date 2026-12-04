@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  64유형 성격 테스트 결과 화면의 16유형 동물 아바타.
+
+  한 파일에 symbol 16개를 담고 use 요소로 꺼내 쓴다. 요청이 한 번이고
+  브라우저가 캐시하며, 색은 CSS 커스텀 속성으로 바깥에서 바꾼다.
+
+  그리는 규칙(16장이 한 세트로 보이려면 지켜야 한다):
+   · viewBox 는 전부 0 0 96 96, 배경 원은 중심 (48,48) 반지름 44
+   · 윤곽선은 한 가지 색, 굵기 3, 끝과 이음은 round
+   · 눈은 흰자 원 + 검은 눈동자. 크기만 동물별로 조금 다르다
+   · 털색만 동물마다 다르다. 배경 원은 전부 같은 라벤더다
+
+  실루엣이 비슷한 쌍(늑대/강아지, 표범/고양이, 사슴/코알라)은 귀 모양과
+  주둥이 길이로 가른다. 색만으로 가르지 않는다 — 색맹이면 구분이 사라진다.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <style>
+      .an { --an-line: #3b2d5c; --an-bg: #ede6fa; --an-white: #fffdf8; }
+      .an-bg   { fill: var(--an-bg); }
+      .an-body { stroke: var(--an-line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .an-eye  { fill: var(--an-white); stroke: var(--an-line); stroke-width: 2.5; }
+      .an-pup  { fill: var(--an-line); }
+      .an-ln   { fill: none; stroke: var(--an-line); stroke-width: 2.5; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- ISTJ 성실한 비버 — 앞니 두 개가 표식이다 -->
+  <symbol id="animal-beaver" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#9c6b45">
+      <circle cx="31" cy="30" r="7"/><circle cx="65" cy="30" r="7"/>
+      <path d="M48 20c16 0 26 11 26 26 0 16-11 26-26 26S22 62 22 46c0-15 10-26 26-26z"/>
+    </g>
+    <ellipse cx="48" cy="56" rx="15" ry="11" fill="#d8b08a" stroke="#3b2d5c" stroke-width="2.5"/>
+    <circle class="an-eye" cx="39" cy="42" r="6"/><circle class="an-eye" cx="57" cy="42" r="6"/>
+    <circle class="an-pup" cx="39" cy="42" r="3"/><circle class="an-pup" cx="57" cy="42" r="3"/>
+    <ellipse class="an-pup" cx="48" cy="51" rx="4" ry="3"/>
+    <path class="an-ln" d="M48 54v4"/>
+    <rect x="42" y="59" width="5.5" height="11" rx="1.5" fill="#fffdf8" stroke="#3b2d5c" stroke-width="2.5"/>
+    <rect x="48.5" y="59" width="5.5" height="11" rx="1.5" fill="#fffdf8" stroke="#3b2d5c" stroke-width="2.5"/>
+  </symbol>
+
+  <!-- ISFJ 다정한 코알라 — 커다란 복슬 귀 -->
+  <symbol id="animal-koala" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#9d9bad">
+      <circle cx="21" cy="36" r="14"/><circle cx="75" cy="36" r="14"/>
+      <circle cx="48" cy="50" r="26"/>
+    </g>
+    <circle cx="21" cy="36" r="7" fill="#cfc8e0"/><circle cx="75" cy="36" r="7" fill="#cfc8e0"/>
+    <circle class="an-eye" cx="39" cy="45" r="5.5"/><circle class="an-eye" cx="57" cy="45" r="5.5"/>
+    <circle class="an-pup" cx="39" cy="45" r="2.8"/><circle class="an-pup" cx="57" cy="45" r="2.8"/>
+    <ellipse cx="48" cy="58" rx="8" ry="7" fill="#3b2d5c"/>
+  </symbol>
+
+  <!-- INFJ 깊은 부엉이 — 둥근 눈 테두리 두 개 + 귀깃 -->
+  <symbol id="animal-owl" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#7e6aa3">
+      <path d="M30 26l-4-12 14 7z"/><path d="M66 26l4-12-14 7z"/>
+      <path d="M48 18c17 0 27 13 27 29S65 76 48 76 21 63 21 47s10-29 27-29z"/>
+    </g>
+    <circle cx="38" cy="43" r="12" fill="#efe9fa" stroke="#3b2d5c" stroke-width="2.5"/>
+    <circle cx="58" cy="43" r="12" fill="#efe9fa" stroke="#3b2d5c" stroke-width="2.5"/>
+    <circle class="an-pup" cx="38" cy="43" r="5.5"/><circle class="an-pup" cx="58" cy="43" r="5.5"/>
+    <path d="M48 50l-6 8h12z" fill="#e8a94e" stroke="#3b2d5c" stroke-width="2.5" stroke-linejoin="round"/>
+    <path class="an-ln" d="M34 64q14 7 28 0"/>
+  </symbol>
+
+  <!-- INTJ 전략가 까마귀 - 부리는 짧고 굵은 쐐기다. 길면 수염으로 보인다 -->
+  <symbol id="animal-raven" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#4a4460">
+      <path d="M30 26l6-14 8 11z"/>
+      <path d="M48 20c16 0 27 12 27 27 0 17-12 29-27 29S21 64 21 47c0-15 11-27 27-27z"/>
+    </g>
+    <path d="M26 36q10-7 20-3-10 3-16 8z" fill="#6f6a86"/>
+    <circle class="an-eye" cx="37" cy="44" r="6.5"/><circle class="an-eye" cx="59" cy="44" r="6.5"/>
+    <circle class="an-pup" cx="37" cy="44" r="3.2"/><circle class="an-pup" cx="59" cy="44" r="3.2"/>
+    <path d="M48 51l-9 7 9 7 9-7z" fill="#8d8aa0" stroke="#3b2d5c" stroke-width="3" stroke-linejoin="round"/>
+    <path class="an-ln" d="M39 58h18"/>
+  </symbol>
+
+  <!-- ISTP 민첩한 표범 - 고양이와 갈라야 한다. 귀를 길게 세우고 로제트를 크게 찍는다 -->
+  <symbol id="animal-leopard" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#d8a85c">
+      <path d="M22 36l4-24 16 13z"/><path d="M74 36l-4-24-16 13z"/>
+      <path d="M48 24c15 0 25 9 25 22 0 16-11 28-25 28S23 62 23 46c0-13 10-22 25-22z"/>
+    </g>
+    <g fill="none" stroke="#5e3d12" stroke-width="2.4">
+      <circle cx="30" cy="38" r="4.5"/><circle cx="66" cy="38" r="4.5"/>
+      <circle cx="26" cy="52" r="4"/><circle cx="70" cy="52" r="4"/>
+      <circle cx="33" cy="64" r="3.6"/><circle cx="63" cy="64" r="3.6"/>
+    </g>
+    <circle class="an-eye" cx="39" cy="45" r="6"/><circle class="an-eye" cx="57" cy="45" r="6"/>
+    <ellipse class="an-pup" cx="39" cy="45" rx="2" ry="4.6"/><ellipse class="an-pup" cx="57" cy="45" rx="2" ry="4.6"/>
+    <path d="M48 55l-4.5 4h9z" fill="#3b2d5c"/>
+    <path class="an-ln" d="M48 59v4M48 63q-6 5-11 2M48 63q6 5 11 2"/>
+  </symbol>
+
+  <!-- ISFP 감각적인 고양이 — 작은 삼각 귀 + 수염 -->
+  <symbol id="animal-cat" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#b98fc9">
+      <path d="M26 32l1-14 13 8z"/><path d="M70 32l-1-14-13 8z"/>
+      <ellipse cx="48" cy="50" rx="25" ry="23"/>
+    </g>
+    <path d="M28 30l.6-8 7 4z" fill="#f0d9f7"/><path d="M68 30l-.6-8-7 4z" fill="#f0d9f7"/>
+    <circle class="an-eye" cx="39" cy="46" r="6"/><circle class="an-eye" cx="57" cy="46" r="6"/>
+    <ellipse class="an-pup" cx="39" cy="46" rx="2" ry="4.5"/><ellipse class="an-pup" cx="57" cy="46" rx="2" ry="4.5"/>
+    <path d="M48 55l-3.5 3.5h7z" fill="#3b2d5c"/>
+    <path class="an-ln" d="M48 58.5v3.5M48 62q-4 3.5-8 1.5M48 62q4 3.5 8 1.5M22 50h10M22 57h10M64 50h10M64 57h10"/>
+  </symbol>
+
+  <!-- INFP 몽상가 사슴 — 뿔이 표식, 얼굴은 길쭉하다 -->
+  <symbol id="animal-deer" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <path class="an-ln" d="M36 28l-5-12M31 16l-7 2M31 16l-1-8M60 28l5-12M65 16l7 2M65 16l1-8"/>
+    <g class="an-body" fill="#c08a5e">
+      <ellipse cx="22" cy="40" rx="9" ry="5" transform="rotate(-20 22 40)"/>
+      <ellipse cx="74" cy="40" rx="9" ry="5" transform="rotate(20 74 40)"/>
+      <path d="M48 26c13 0 20 9 20 20 0 17-9 28-20 28S28 63 28 46c0-11 7-20 20-20z"/>
+    </g>
+    <circle class="an-eye" cx="40" cy="44" r="5.5"/><circle class="an-eye" cx="56" cy="44" r="5.5"/>
+    <circle class="an-pup" cx="40" cy="44" r="2.8"/><circle class="an-pup" cx="56" cy="44" r="2.8"/>
+    <ellipse cx="48" cy="63" rx="8" ry="6.5" fill="#e8c6a8" stroke="#3b2d5c" stroke-width="2.5"/>
+    <ellipse class="an-pup" cx="48" cy="61" rx="3.5" ry="2.5"/>
+  </symbol>
+
+  <!-- INTP 호기심 많은 여우 — 큰 삼각 귀 + 뾰족한 주둥이 + 흰 뺨 -->
+  <symbol id="animal-fox" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#e08a4e">
+      <path d="M24 36l-2-20 18 11z"/><path d="M72 36l2-20-18 11z"/>
+      <path d="M48 26c16 0 26 9 26 22 0 16-12 26-26 26S22 64 22 48c0-13 10-22 26-22z"/>
+    </g>
+    <path d="M26 34l-1-13 11 7z" fill="#f7d8bc"/><path d="M70 34l1-13-11 7z" fill="#f7d8bc"/>
+    <path d="M48 52c10 0 16 5 16 11 0 7-7 11-16 11s-16-4-16-11c0-6 6-11 16-11z" fill="#fffdf8" stroke="#3b2d5c" stroke-width="2.5"/>
+    <circle class="an-eye" cx="38" cy="45" r="5.5"/><circle class="an-eye" cx="58" cy="45" r="5.5"/>
+    <circle class="an-pup" cx="38" cy="45" r="2.8"/><circle class="an-pup" cx="58" cy="45" r="2.8"/>
+    <ellipse class="an-pup" cx="48" cy="60" rx="4.5" ry="3.5"/>
+  </symbol>
+
+  <!-- ESTP 대담한 매 - 크고 굽은 부리와 내리깐 눈매가 맹금류의 전부다 -->
+  <symbol id="animal-hawk" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#8a6a4e">
+      <path d="M48 18c18 0 28 13 28 29 0 17-11 29-28 29S20 64 20 47c0-16 10-29 28-29z"/>
+    </g>
+    <path d="M20 44q6-18 28-18t28 18q-14-9-28-9t-28 9z" fill="#5e4631"/>
+    <path d="M26 40l20 5-20 4z" fill="#5e4631"/><path d="M70 40l-20 5 20 4z" fill="#5e4631"/>
+    <circle class="an-eye" cx="35" cy="47" r="7.5"/><circle class="an-eye" cx="61" cy="47" r="7.5"/>
+    <circle class="an-pup" cx="35" cy="47" r="3.6"/><circle class="an-pup" cx="61" cy="47" r="3.6"/>
+    <path d="M48 50q7 0 7 7l-1 9q0 8-6 12-6-4-6-12l-1-9q0-7 7-7z"
+          fill="#e8a94e" stroke="#3b2d5c" stroke-width="3" stroke-linejoin="round"/>
+    <path class="an-ln" d="M42 60h12"/>
+  </symbol>
+
+  <!-- ESFP 활기찬 돌고래 — 귀가 없다. 긴 주둥이와 등지느러미로 가른다 -->
+  <symbol id="animal-dolphin" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#6f9fc9">
+      <path d="M48 16c6 0 10 6 11 13-4-3-7-4-11-4s-7 1-11 4c1-7 5-13 11-13z"/>
+      <path d="M48 24c16 0 26 11 26 24 0 9-5 15-11 18l-6 10q-9 4-18 0l-6-10c-6-3-11-9-11-18 0-13 10-24 26-24z"/>
+    </g>
+    <path d="M38 66q10 5 20 0l-5 9q-5 2-10 0z" fill="#b9d6ea" stroke="#3b2d5c" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle class="an-eye" cx="37" cy="44" r="5.5"/><circle class="an-eye" cx="59" cy="44" r="5.5"/>
+    <circle class="an-pup" cx="37" cy="44" r="2.8"/><circle class="an-pup" cx="59" cy="44" r="2.8"/>
+    <path class="an-ln" d="M40 57q8 6 16 0"/>
+  </symbol>
+
+  <!-- ENFP 자유로운 수달 - 곰과 갈라야 한다. 귀는 작고 높게, 주둥이는 넓적하게 -->
+  <symbol id="animal-otter" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#8a6244">
+      <circle cx="29" cy="27" r="5"/><circle cx="67" cy="27" r="5"/>
+      <path d="M48 22c15 0 24 9 24 21 0 17-10 29-24 29S24 60 24 43c0-12 9-21 24-21z"/>
+    </g>
+    <path d="M48 48c12 0 19 6 19 13s-8 12-19 12-19-5-19-12 7-13 19-13z"
+          fill="#e0c8af" stroke="#3b2d5c" stroke-width="2.5"/>
+    <circle class="an-eye" cx="38" cy="40" r="5"/><circle class="an-eye" cx="58" cy="40" r="5"/>
+    <circle class="an-pup" cx="38" cy="40" r="2.6"/><circle class="an-pup" cx="58" cy="40" r="2.6"/>
+    <ellipse class="an-pup" cx="48" cy="53" rx="5.5" ry="3.6"/>
+    <path class="an-ln" d="M48 57v4M48 61q-6 4-10 1M48 61q6 4 10 1M28 56h8M28 62h8M60 56h8M60 62h8"/>
+  </symbol>
+
+  <!-- ENTP 재치 있는 원숭이 — 옆에 붙은 둥근 귀 + 밝은 얼굴판 -->
+  <symbol id="animal-monkey" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#a9724f">
+      <circle cx="19" cy="48" r="11"/><circle cx="77" cy="48" r="11"/>
+      <circle cx="48" cy="48" r="26"/>
+    </g>
+    <circle cx="19" cy="48" r="5" fill="#e0bda2"/><circle cx="77" cy="48" r="5" fill="#e0bda2"/>
+    <path d="M48 32c12 0 19 8 19 19s-7 19-19 19-19-8-19-19 7-19 19-19z" fill="#e8c6ab" stroke="#3b2d5c" stroke-width="2.5"/>
+    <circle class="an-eye" cx="40" cy="45" r="5.5"/><circle class="an-eye" cx="56" cy="45" r="5.5"/>
+    <circle class="an-pup" cx="40" cy="45" r="2.8"/><circle class="an-pup" cx="56" cy="45" r="2.8"/>
+    <ellipse class="an-pup" cx="44.5" cy="55" rx="1.8" ry="2.4"/>
+    <ellipse class="an-pup" cx="51.5" cy="55" rx="1.8" ry="2.4"/>
+    <path class="an-ln" d="M41 62q7 5 14 0"/>
+  </symbol>
+
+  <!-- ESTJ 리더 늑대 — 크고 곧은 귀 + 긴 주둥이 + 목덜미 털 -->
+  <symbol id="animal-wolf" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#8d93a8">
+      <path d="M25 34l-3-19 17 10z"/><path d="M71 34l3-19-17 10z"/>
+      <path d="M48 24c15 0 25 10 25 23 0 8-3 14-8 18l-7 11q-10 4-20 0l-7-11c-5-4-8-10-8-18 0-13 10-23 25-23z"/>
+    </g>
+    <path d="M27 32l-2-12 10 6z" fill="#cfd3de"/><path d="M69 32l2-12-10 6z" fill="#cfd3de"/>
+    <path d="M48 50q9 0 9 9l-3 15q-6 3-12 0l-3-15q0-9 9-9z" fill="#dfe2ea" stroke="#3b2d5c" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle class="an-eye" cx="38" cy="44" r="5.5"/><circle class="an-eye" cx="58" cy="44" r="5.5"/>
+    <circle class="an-pup" cx="38" cy="44" r="2.8"/><circle class="an-pup" cx="58" cy="44" r="2.8"/>
+    <ellipse class="an-pup" cx="48" cy="58" rx="4.5" ry="3.5"/>
+  </symbol>
+
+  <!-- ESFJ 따뜻한 강아지 — 늘어진 귀 + 혀 -->
+  <symbol id="animal-dog" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#d9a765">
+      <ellipse cx="20" cy="50" rx="10" ry="19"/><ellipse cx="76" cy="50" rx="10" ry="19"/>
+      <ellipse cx="48" cy="46" rx="25" ry="23"/>
+    </g>
+    <ellipse cx="48" cy="58" rx="14" ry="11" fill="#f2dcbd" stroke="#3b2d5c" stroke-width="2.5"/>
+    <circle class="an-eye" cx="39" cy="42" r="5.5"/><circle class="an-eye" cx="57" cy="42" r="5.5"/>
+    <circle class="an-pup" cx="39" cy="42" r="2.8"/><circle class="an-pup" cx="57" cy="42" r="2.8"/>
+    <ellipse class="an-pup" cx="48" cy="53" rx="5" ry="3.8"/>
+    <path d="M44 62q4 3 8 0v6q0 4-4 4t-4-4z" fill="#e88a9a" stroke="#3b2d5c" stroke-width="2.5" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- ENFJ 안내하는 코끼리 — 부채 귀 + 코 -->
+  <symbol id="animal-elephant" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g class="an-body" fill="#9a97a8">
+      <path d="M26 28C12 28 6 40 10 52s16 14 20 8z"/>
+      <path d="M70 28c14 0 20 12 16 24s-16 14-20 8z"/>
+      <path d="M48 22c14 0 22 10 22 23 0 10-5 17-12 20H38c-7-3-12-10-12-20 0-13 8-23 22-23z"/>
+    </g>
+    <path d="M44 56h8v16q0 8-7 8t-7-6q0-5 6-5" fill="#9a97a8" stroke="#3b2d5c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle class="an-eye" cx="37" cy="44" r="5.5"/><circle class="an-eye" cx="59" cy="44" r="5.5"/>
+    <circle class="an-pup" cx="37" cy="44" r="2.8"/><circle class="an-pup" cx="59" cy="44" r="2.8"/>
+  </symbol>
+
+  <!-- ENTJ 당당한 사자 — 갈기 고리가 표식 -->
+  <symbol id="animal-lion" viewBox="0 0 96 96" class="an">
+    <circle class="an-bg" cx="48" cy="48" r="44"/>
+    <g fill="#c97f33" stroke="#3b2d5c" stroke-width="3" stroke-linejoin="round">
+      <path d="M48 12l7 7 9-4 3 10 10 1-3 10 8 6-7 8 5 9-9 4 1 10-10-1-5 9-9-5-9 5-5-9-10 1 1-10-9-4 5-9-7-8 8-6-3-10 10-1 3-10 9 4z"/>
+    </g>
+    <g class="an-body" fill="#e0a94f">
+      <circle cx="29" cy="34" r="6"/><circle cx="67" cy="34" r="6"/>
+      <circle cx="48" cy="48" r="22"/>
+    </g>
+    <circle class="an-eye" cx="40" cy="45" r="5.5"/><circle class="an-eye" cx="56" cy="45" r="5.5"/>
+    <circle class="an-pup" cx="40" cy="45" r="2.8"/><circle class="an-pup" cx="56" cy="45" r="2.8"/>
+    <path d="M48 54l-4 3.5h8z" fill="#3b2d5c"/>
+    <path class="an-ln" d="M48 57.5v3.5M48 61q-5 4-9 1M48 61q5 4 9 1"/>
+  </symbol>
+
+
+  <!-- ========== 확장축 레이어 ==========
+       64유형 = 16동물 x (A/T) x (C/S). 동물을 64장 그리는 대신 네 가지 표식을 얹는다.
+       링과 뱃지로도 해 봤는데 UI 아이콘처럼 보여 걷어냈다. 만화 감정기호와 동행
+       실루엣이 캐릭터의 상태로 읽힌다. 얼굴 위에 겹치지 않는 자리만 쓴다.
+
+       A 자신감형   : 머리 위 반짝임 둘        T 민감반응형 : 땀방울 하나
+       C 협업형     : 어깨 너머 짝 실루엣      S 자기주도형 : 같은 자리에 자기 깃발
+       C 와 S 는 같은 자리를 같은 크기로 쓴다. 한쪽만 표식이 있으면 결손으로 읽힌다.
+  -->
+  <symbol id="trait-a" viewBox="0 0 96 96">
+    <g fill="#f5b942" stroke="#3b2d5c" stroke-width="2" stroke-linejoin="round">
+      <path d="M79 16l2.6 6.4L88 25l-6.4 2.6L79 34l-2.6-6.4L70 25l6.4-2.6z"/>
+      <path d="M16 28l1.8 4.4L22 34l-4.2 1.6L16 40l-1.8-4.4L10 34l4.2-1.6z"/>
+    </g>
+  </symbol>
+  <symbol id="trait-t" viewBox="0 0 96 96">
+    <path d="M78 16c4 6 7 10 7 14a7 7 0 0 1-14 0c0-4 3-8 7-14z"
+          fill="#7fb6e0" stroke="#3b2d5c" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M75 26q-1 3 1 5" fill="none" stroke="#fffdf8" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="mate-c" viewBox="0 0 96 96">
+    <circle cx="78" cy="72" r="17" fill="#fffdf8"/>
+    <circle cx="78" cy="72" r="13" fill="#c9bbe8" stroke="#3b2d5c" stroke-width="2.6"/>
+    <path d="M69 63l-1-7 7 3z" fill="#c9bbe8" stroke="#3b2d5c" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M87 63l1-7-7 3z" fill="#c9bbe8" stroke="#3b2d5c" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="73" cy="71" r="2.4" fill="#3b2d5c"/><circle cx="83" cy="71" r="2.4" fill="#3b2d5c"/>
+    <path d="M74 78q4 3 8 0" fill="none" stroke="#3b2d5c" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- S 자기주도형 : 짝이 설 자리에 자기 깃발. 스포트라이트·빈 자리 안은 38px 에서
+       사라지거나 결손으로 읽혀 걷어냈다. 깃대의 세로선은 작은 크기에서도 남는다 -->
+  <symbol id="solo-s" viewBox="0 0 96 96">
+    <circle cx="78" cy="72" r="17" fill="#fffdf8"/>
+    <path d="M74 84V58" fill="none" stroke="#3b2d5c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M74 59h14l-4 6 4 6H74z" fill="#6642b4" stroke="#3b2d5c" stroke-width="2.6" stroke-linejoin="round"/>
+  </symbol>
+
+</svg>
