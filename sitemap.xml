@@ -1036,4 +1036,14 @@
     <priority>0.8</priority>
   </url>
 <?LAPTOP-SITEMAP-END?>
+  <url>
+    <loc>https://idont82.github.io/christmas-gift-test.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://idont82.github.io/ladder-game.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>
