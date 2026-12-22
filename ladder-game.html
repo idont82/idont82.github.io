@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사다리타기 게임 | 연말 모임 선물교환·벌칙 정하기</title>
+<meta name="description" content="무료 온라인 사다리타기 게임. 참가자와 결과를 입력하면 사다리를 타고 결과가 정해집니다. 연말 모임 선물교환 순서, 벌칙, 커피 내기 정할 때 써보세요.">
+<meta property="og:title" content="사다리타기 게임">
+<meta property="og:description" content="연말 모임 선물교환·벌칙 정하기, 사다리타기로 공정하게!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://idont82.github.io/ladder-game.html">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRKNJH9Z');</script>
+<!-- End Google Tag Manager -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;background:linear-gradient(160deg,#111827,#1e3a5f 60%,#7f1d1d);min-height:100vh;color:#1f2937;padding:16px}
+.wrap{max-width:640px;margin:0 auto}
+.card{background:#fff;border-radius:20px;padding:26px 20px;box-shadow:0 12px 40px rgba(0,0,0,.35);margin-top:20px}
+h1{font-size:26px;text-align:center;color:#1e3a5f}
+.sub{text-align:center;color:#6b7280;margin:10px 0 18px;line-height:1.6;font-size:15px}
+.count{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:18px;font-weight:700}
+.count button{width:40px;height:40px;border-radius:50%;border:2px solid #1e3a5f;background:#fff;font-size:20px;cursor:pointer;color:#1e3a5f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.grid label{font-size:13px;color:#6b7280;font-weight:700}
+.grid input{width:100%;padding:11px;border:2px solid #e5e7eb;border-radius:10px;font-size:15px;margin-bottom:6px}
+.grid input:focus{outline:none;border-color:#2563eb}
+.btn{display:block;width:100%;padding:16px;border:none;border-radius:14px;background:#b91c1c;color:#fff;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
+.btn:active{transform:scale(.98)}
+.btn.blue{background:#1e3a5f}
+canvas{width:100%;display:block;margin:6px 0}
+.names{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.names span{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.results{margin-top:16px}
+.results div{display:flex;justify-content:space-between;padding:12px 14px;background:#f0fdf4;border-radius:12px;margin-bottom:8px;font-size:16px}
+.results b{color:#b91c1c}
+.prod{border:2px dashed #f59e0b;background:#fffbeb;border-radius:16px;padding:18px;margin-top:20px;text-align:center}
+.prod .pt{font-weight:800;font-size:17px;margin-bottom:6px}
+.prod p{font-size:14px;color:#6b7280;line-height:1.6;margin-bottom:14px}
+.prod a{display:block;background:#f59e0b;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;font-size:16px;margin-bottom:8px}
+.notice{background:#fef9c3;border:1px solid #facc15;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;color:#713f12;margin-top:18px;text-align:center;font-weight:600}
+.links{text-align:center;margin-top:22px}
+.links a{color:#fff;font-size:14px;margin:0 8px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MRKNJH9Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+  <div class="card">
+    <h1>🪜 사다리타기 게임</h1>
+    <p class="sub">연말 모임 선물교환 순서, 벌칙, 커피 내기까지.<br>이름과 결과를 넣고 사다리를 타보세요.</p>
+    <div class="count">
+      <button onclick="changeCount(-1)">−</button>
+      <span id="countLabel">4명</span>
+      <button onclick="changeCount(1)">+</button>
+    </div>
+    <div class="grid">
+      <div><label>참가자</label><div id="people"></div></div>
+      <div><label>결과</label><div id="prizes"></div></div>
+    </div>
+    <button class="btn" onclick="build()">사다리 만들기</button>
+  </div>
+
+  <div class="card hidden" id="stage">
+    <div class="names" id="topNames"></div>
+    <canvas id="cv" width="600" height="420"></canvas>
+    <div class="names" id="botNames"></div>
+    <button class="btn blue" id="runBtn" onclick="runAll()">전부 타기</button>
+    <div class="results" id="results"></div>
+  </div>
+
+  <div class="card">
+    <div class="prod" style="margin-top:0">
+      <div class="pt">🎄 모임 분위기 살리는 선물 후보</div>
+      <p>사다리로 순서 정했으면, 선물은 이런 후보는 어때요? 가격은 쿠팡에서 확인하세요.</p>
+      <a href="https://link.coupang.com/re/AFFSDP?lptag=AF7523287&subid=ladder-game&pageKey=8467808789" target="_blank" rel="sponsored nofollow">산타양말 선물주머니 보기</a>
+      <a href="https://link.coupang.com/a/jytkKRNSjQ?subid=ladder-game" target="_blank" rel="sponsored nofollow">미니 인형뽑기 기계 보기</a>
+    </div>
+    <div class="notice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 링크를 통한 구매 시 수수료를 받을 수 있습니다.</div>
+  </div>
+
+  <div class="links">
+    <a href="https://idont82.github.io/christmas-gift-test.html">🎄 크리스마스 선물 성향 테스트</a>
+    <a href="https://idont82.github.io/claw-machine.html">🕹️ 인형뽑기 게임</a>
+  </div>
+</div>
+
+<script>
+var N=4, rungs=[], ROWS=9, mapping=[], animating=false;
+var DEF_P=["민수","지연","철수","영희","준호","수아","태민","하나"];
+var DEF_R=["선물 1번","꽝","커피 쏘기","선물 2번","벌칙: 노래","통과","선물 3번","사진 포즈"];
+function renderInputs(){
+ document.getElementById('countLabel').textContent=N+'명';
+ var p=document.getElementById('people'),r=document.getElementById('prizes');
+ var pv=[],rv=[];
+ p.querySelectorAll('input').forEach(function(i){pv.push(i.value);});
+ r.querySelectorAll('input').forEach(function(i){rv.push(i.value);});
+ p.innerHTML='';r.innerHTML='';
+ for(var i=0;i<N;i++){
+   var a=document.createElement('input');a.value=pv[i]||DEF_P[i];a.maxLength=8;p.appendChild(a);
+   var b=document.createElement('input');b.value=rv[i]||DEF_R[i];b.maxLength=10;r.appendChild(b);
+ }
+}
+function changeCount(d){N=Math.min(8,Math.max(2,N+d));renderInputs();}
+function vals(id){var out=[];document.querySelectorAll('#'+id+' input').forEach(function(i){out.push(i.value.trim()||'—');});return out;}
+function build(){
+ rungs=[];
+ for(var row=0;row<ROWS;row++){
+   var used={};
+   for(var c=0;c<N-1;c++){
+     if(Math.random()<0.45&&!used[c]&&!used[c+1]){rungs.push({row:row,col:c});used[c]=1;used[c+1]=1;}
+   }
+ }
+ mapping=[];
+ for(var s=0;s<N;s++){var pos=s;for(var row2=0;row2<ROWS;row2++){rungs.forEach(function(rg){if(rg.row===row2){if(rg.col===pos)pos++;else if(rg.col===pos-1)pos--;}});}mapping.push(pos);}
+ var people=vals('people'),prizes=vals('prizes');
+ document.getElementById('topNames').innerHTML=people.map(function(x){return '<span>'+esc(x)+'</span>';}).join('');
+ document.getElementById('botNames').innerHTML=prizes.map(function(x){return '<span>'+esc(x)+'</span>';}).join('');
+ document.getElementById('results').innerHTML='';
+ document.getElementById('stage').classList.remove('hidden');
+ draw(-1,0);
+ document.getElementById('stage').scrollIntoView({behavior:'smooth'});
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function geom(){var W=600,H=420,pad=50;return{W:W,H:H,pad:pad,dx:(W-pad*2)/(N-1||1),dy:(H-60)/(ROWS+1)};}
+function draw(active,prog){
+ var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),g=geom();
+ ctx.clearRect(0,0,g.W,g.H);ctx.lineWidth=4;ctx.strokeStyle='#94a3b8';ctx.lineCap='round';
+ for(var c=0;c<N;c++){ctx.beginPath();ctx.moveTo(g.pad+c*g.dx,30);ctx.lineTo(g.pad+c*g.dx,g.H-30);ctx.stroke();}
+ rungs.forEach(function(rg){var y=30+(rg.row+1)*g.dy;ctx.beginPath();ctx.moveTo(g.pad+rg.col*g.dx,y);ctx.lineTo(g.pad+(rg.col+1)*g.dx,y);ctx.stroke();});
+ if(active>=0){
+   var path=trace(active),total=path.length-1,steps=Math.floor(prog*total);
+   ctx.strokeStyle='#dc2626';ctx.lineWidth=6;ctx.beginPath();
+   ctx.moveTo(path[0][0],path[0][1]);
+   for(var i=1;i<=steps;i++)ctx.lineTo(path[i][0],path[i][1]);
+   if(steps<total){var f=prog*total-steps,a=path[steps],b=path[steps+1];ctx.lineTo(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f);}
+   ctx.stroke();
+   var last=steps<total?[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]:path[total];
+   ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(last[0],last[1],10,0,7);ctx.fill();
+ }
+}
+function trace(start){
+ var g=geom(),pos=start,pts=[[g.pad+pos*g.dx,30]];
+ for(var row=0;row<ROWS;row++){
+   var y=30+(row+1)*g.dy;
+   pts.push([g.pad+pos*g.dx,y]);
+   var moved=false;
+   rungs.forEach(function(rg){if(rg.row===row&&!moved){if(rg.col===pos){pos++;moved=true;}else if(rg.col===pos-1){pos--;moved=true;}}});
+   if(moved)pts.push([g.pad+pos*g.dx,y]);
+ }
+ pts.push([g.pad+pos*g.dx,g.H-30]);
+ return pts;
+}
+function runAll(){
+ if(animating)return;animating=true;
+ var people=vals('people'),prizes=vals('prizes'),i=0;
+ document.getElementById('results').innerHTML='';
+ function next(){
+   if(i>=N){animating=false;return;}
+   var t0=null;
+   function frame(ts){
+     if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1100);
+     draw(i,p);
+     if(p<1)requestAnimationFrame(frame);
+     else{
+       var d=document.createElement('div');
+       d.innerHTML='<span>'+esc(people[i])+'</span><b>'+esc(prizes[mapping[i]])+'</b>';
+       document.getElementById('results').appendChild(d);
+       i++;setTimeout(next,250);
+     }
+   }
+   requestAnimationFrame(frame);
+ }
+ next();
+}
+renderInputs();
+</script>
+</body>
+</html>
