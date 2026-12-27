@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>키오스크 연습 - 기차표·커피·영화·햄버거 주문 결제 연습</title>
+<meta name="description" content="키오스크 연습 페이지입니다. 기차표 예매, 커피 주문, 영화 예매, 햄버거 주문, 버스표, 병원 접수, 주차 정산, 편의점 셀프계산까지 큰 글씨와 큰 버튼으로 천천히 연습해 보세요. 실제 결제는 되지 않습니다.">
+<meta name="keywords" content="키오스크 연습, 키오스크 주문 연습, 어르신 키오스크, 기차표 예매 연습, 커피 주문 연습, 영화 예매 연습">
+<link rel="canonical" href="https://idont82.github.io/kiosk-practice.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="키오스크 연습 - 주문부터 결제까지 천천히">
+<meta property="og:description" content="부모님도 따라 할 수 있는 큰 글씨 키오스크 연습. 기차·커피·영화·햄버거·버스·병원·주차·편의점 8가지, 실제 결제 없이 연습하세요.">
+<meta property="og:url" content="https://idont82.github.io/kiosk-practice.html">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRKNJH9Z');</script>
+<!-- End Google Tag Manager -->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#eef2f7;color:#17202b;font-size:20px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+header{text-align:center;padding:18px 8px 6px}
+h1{font-size:34px;margin:0 0 6px}
+.sub{font-size:19px;color:#43536a;margin:0}
+.notice{background:#fff7e0;border:2px solid #f2c94c;border-radius:14px;padding:12px 16px;font-size:18px;margin:16px 0;text-align:center;font-weight:700}
+.card{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 4px 18px rgba(20,40,80,.08);margin:16px 0}
+.progress{height:14px;background:#dde5ef;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.progress>div{height:100%;background:#2f7de1;width:0;transition:width .3s}
+.step-label{font-size:17px;color:#43536a;font-weight:700}
+.guide{font-size:23px;font-weight:800;margin:8px 0 4px}
+.guide-sub{font-size:18px;color:#43536a;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}h1{font-size:29px}}
+.opt{border:3px solid #c9d6e6;background:#fbfdff;border-radius:16px;padding:18px 12px;font-size:21px;font-weight:800;cursor:pointer;text-align:center;min-height:92px;color:#17202b}
+.opt small{display:block;font-size:16px;font-weight:600;color:#5a6b82;margin-top:4px}
+.opt .price{display:block;font-size:17px;color:#2f7de1;margin-top:4px}
+.opt.sel{border-color:#2f7de1;background:#e3efff;box-shadow:0 0 0 3px #bcd8fb}
+.opt:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.cat{font-size:23px;min-height:118px}
+.cat .emoji{font-size:40px;display:block;margin-bottom:6px}
+.nav{display:flex;gap:12px;margin-top:20px}
+.btn{flex:1;border:0;border-radius:16px;padding:18px 10px;font-size:22px;font-weight:900;cursor:pointer}
+.btn-next{background:#2f7de1;color:#fff}
+.btn-back{background:#e6ecf4;color:#22314a;flex:.55}
+.btn-cancel{background:#fff;color:#c0392b;border:2px solid #e6b0aa;flex:.55}
+.btn:active{transform:scale(.98)}
+.totalbar{position:sticky;bottom:0;background:#17202b;color:#fff;border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;font-size:21px;font-weight:900;margin-top:16px}
+.msg{display:none;background:#fdecea;border:2px solid #e57373;color:#922b21;border-radius:12px;padding:10px 14px;font-size:18px;font-weight:700;margin-top:14px;text-align:center}
+.qtyrow{display:flex;align-items:center;justify-content:center;gap:22px;padding:14px 0}
+.qtybtn{width:72px;height:72px;border-radius:50%;border:0;background:#2f7de1;color:#fff;font-size:36px;font-weight:900;cursor:pointer}
+.qtybtn.minus{background:#e6ecf4;color:#22314a}
+.qtynum{font-size:44px;font-weight:900;min-width:70px;text-align:center}
+.seats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.seat{padding:14px 2px;font-size:17px;min-height:58px;border-radius:10px}
+.screen{background:#22314a;color:#fff;text-align:center;border-radius:10px;padding:10px;font-weight:900;letter-spacing:6px;margin-bottom:14px}
+.review{width:100%;border-collapse:collapse;font-size:19px}
+.review td{padding:10px 4px;border-bottom:1px solid #e3eaf3}
+.review td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.review .sum td{font-size:23px;border-top:3px solid #17202b;border-bottom:0}
+.paycard{border:3px dashed #2f7de1;border-radius:18px;padding:26px 16px;text-align:center;background:#f4f9ff}
+.paycard .emoji{font-size:56px}
+.receipt{background:#fffdf4;border:2px dashed #b8a86a;border-radius:14px;padding:18px;font-size:19px}
+.receipt h3{text-align:center;margin:4px 0 12px;font-size:24px}
+.orderno{text-align:center;font-size:30px;font-weight:900;color:#2f7de1}
+.shop h2{font-size:23px;margin:4px 0 6px}
+.shop p{font-size:17px;color:#43536a;margin:0 0 14px}
+.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shopitem{border:2px solid #e3eaf3;border-radius:14px;padding:16px 12px;text-align:center}
+.shopitem .emoji{font-size:38px}
+.shopitem b{display:block;font-size:18px;margin:6px 0}
+.shopitem a{display:inline-block;background:#2f7de1;color:#fff;text-decoration:none;font-weight:900;border-radius:12px;padding:12px 18px;font-size:18px}
+.disclosure{font-size:14px;color:#6b7a8f;margin-top:14px}
+footer{text-align:center;color:#6b7a8f;font-size:15px;margin-top:26px}
+footer a{color:#43536a}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MRKNJH9Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+<header>
+<h1>🖥️ 키오스크 연습</h1>
+<p class="sub">기차표·커피·영화·햄버거 주문부터 결제까지<br>천천히 눌러보며 연습하세요</p>
+</header>
+<div class="notice">⚠️ 연습용 페이지입니다. 실제 주문·결제는 되지 않고 돈도 나가지 않습니다.</div>
+
+<div id="home" class="card">
+<p class="guide">무엇을 연습하시겠어요?</p>
+<p class="guide-sub">아래에서 하나를 골라 눌러주세요. 틀려도 괜찮아요, 뒤로 가기가 있습니다.</p>
+<div class="grid" id="catGrid"></div>
+</div>
+
+<div id="flow" class="card hidden">
+<div class="step-label" id="stepLabel"></div>
+<div class="progress"><div id="progBar"></div></div>
+<p class="guide" id="guide"></p>
+<p class="guide-sub" id="guideSub"></p>
+<div id="stepBody"></div>
+<div class="msg" id="msg"></div>
+<div class="nav">
+<button class="btn btn-cancel" id="btnCancel">처음으로</button>
+<button class="btn btn-back" id="btnBack">← 뒤로</button>
+<button class="btn btn-next" id="btnNext">다음 →</button>
+</div>
+<div class="totalbar"><span>지금까지 합계</span><span id="totalNow">0원</span></div>
+</div>
+
+<section class="card shop" id="shop">
+<h2>집에서 연습할 때 있으면 편한 것</h2>
+<p>휴대폰·태블릿을 세워두고 연습하거나, 작은 글씨가 잘 안 보일 때 쓰는 물건입니다.</p>
+<div class="shopgrid">
+<div class="shopitem"><div class="emoji">📱</div><b>태블릿 거치대</b><a href="https://link.coupang.com/re/AFFSDP?lptag=AF7523287&amp;subid=kiosk-practice&amp;pageKey=6375701530" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a></div>
+<div class="shopitem"><div class="emoji">🔍</div><b>휴대용 돋보기</b><a href="https://link.coupang.com/re/AFFSDP?lptag=AF7523287&amp;subid=kiosk-practice&amp;pageKey=7458892642" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a></div>
+</div>
+<p class="disclosure">이 링크는 쿠팡파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 가격은 쿠팡에서 확인해 주세요.</p>
+</section>
+
+<footer>
+<p>키오스크 연습은 실제 매장 화면과 다를 수 있습니다. 천천히, 한 단계씩 누르는 연습이 목적입니다.</p>
+<p><a href="https://idont82.github.io/ladder-game.html">사다리타기</a> · <a href="https://idont82.github.io/christmas-gift-test.html">연말·새해 선물 성향 테스트</a> · <a href="https://idont82.github.io/claw-machine.html">인형뽑기 게임</a></p>
+</footer>
+</div>
+
+<script>
+var CATS=[
+{id:'train',emoji:'🚆',name:'기차표 예매',desc:'출발·도착·시간·좌석',steps:[
+ {t:'어디에서 출발하세요?',s:'출발역을 눌러주세요.',type:'single',key:'출발역',opts:[['서울역'],['용산역'],['대전역'],['동대구역'],['부산역'],['광주송정역']]},
+ {t:'어디로 가세요?',s:'도착역을 눌러주세요. 출발역과 같으면 안 됩니다.',type:'single',key:'도착역',opts:[['부산역'],['대전역'],['동대구역'],['광주송정역'],['강릉역'],['서울역']]},
+ {t:'몇 시 기차를 타세요?',s:'출발 시간을 눌러주세요.',type:'single',key:'출발 시간',opts:[['오전 9:00','KTX',59800],['오전 10:30','KTX',59800],['오후 1:00','KTX',59800],['오후 3:30','새마을호',42600],['오후 6:00','KTX',59800],['오후 8:00','무궁화호',28600]]},
+ {t:'좌석 등급을 골라주세요',s:'일반실이 보통 좌석입니다.',type:'single',key:'좌석 등급',opts:[['일반실','추가 요금 없음',0],['특실','넓은 좌석',21000]]},
+ {t:'몇 명이 가세요?',s:'+ 와 − 버튼으로 인원을 맞춰주세요.',type:'qty',key:'인원',unit:'명',min:1,max:6,per:'ticket'}
+]},
+{id:'coffee',emoji:'☕',name:'커피 주문',desc:'메뉴·온도·옵션',steps:[
+ {t:'어떤 음료를 드시겠어요?',s:'메뉴를 눌러주세요.',type:'single',key:'메뉴',opts:[['아메리카노','가장 기본',4500],['카페라떼','우유 들어감',5000],['카푸치노','거품 많음',5000],['바닐라라떼','달달함',5500],['녹차라떼','커피 아님',5500],['유자차','따뜻하고 달달함',5000]]},
+ {t:'뜨겁게 드릴까요, 차갑게 드릴까요?',s:'온도를 눌러주세요.',type:'single',key:'온도',opts:[['뜨겁게 (HOT)'],['차갑게 (ICE)']]},
+ {t:'추가로 넣을 것이 있나요?',s:'없으면 그냥 다음을 눌러주세요. 여러 개 골라도 됩니다.',type:'multi',key:'추가 옵션',opts:[['샷 추가','더 진하게',500],['시럽 추가','더 달게',0],['연하게','물 많이',0],['휘핑크림', '',500]]},
+ {t:'어디서 드시겠어요?',s:'매장에서 드실지, 가져가실지 눌러주세요.',type:'single',key:'수령 방법',opts:[['매장에서 먹기'],['포장해서 가기']]},
+ {t:'몇 잔 주문하세요?',s:'+ 와 − 버튼으로 잔 수를 맞춰주세요.',type:'qty',key:'수량',unit:'잔',min:1,max:10,per:'item'}
+]},
+{id:'movie',emoji:'🎬',name:'영화 예매',desc:'영화·시간·좌석',steps:[
+ {t:'어떤 영화를 보시겠어요?',s:'영화 제목을 눌러주세요. (연습용 제목입니다)',type:'single',key:'영화',opts:[['바다 마을 이야기','전체 관람가'],['웃음 가득 가족극','12세 이상'],['산속의 비밀','12세 이상'],['우리 동네 영웅','전체 관람가']]},
+ {t:'몇 시 영화를 보세요?',s:'상영 시간을 눌러주세요.',type:'single',key:'상영 시간',opts:[['오전 10:20', '',11000],['오후 1:40','',14000],['오후 4:30','',14000],['오후 7:20','',14000]]},
+ {t:'몇 명이 보세요?',s:'+ 와 − 버튼으로 인원을 맞춰주세요.',type:'qty',key:'인원',unit:'명',min:1,max:6,per:'ticket'},
+ {t:'앉을 자리를 골라주세요',s:'인원수만큼 눌러주세요. × 표시는 이미 찬 자리입니다.',type:'seat',key:'좌석'}
+]},
+{id:'burger',emoji:'🍔',name:'햄버거 주문',desc:'버거·세트·음료',steps:[
+ {t:'어떤 햄버거를 드시겠어요?',s:'메뉴를 눌러주세요.',type:'single',key:'햄버거',opts:[['불고기버거','달달한 맛',5500],['치즈버거','치즈 들어감',6000],['새우버거','새우 패티',6500],['치킨버거','닭고기 패티',6000],['더블버거','패티 두 장',8000],['감자튀김만','버거 없이',3000]]},
+ {t:'세트로 드릴까요?',s:'세트는 감자튀김과 음료가 함께 나옵니다.',type:'single',key:'세트 여부',opts:[['단품만','버거만',0],['세트','감자튀김+음료',2500]]},
+ {t:'음료는 무엇으로 하세요?',s:'세트가 아니어도 음료를 추가할 수 있습니다.',type:'single',key:'음료',opts:[['콜라','',0],['사이다','',0],['오렌지주스','',500],['음료 없음','',0]]},
+ {t:'빼거나 추가할 것이 있나요?',s:'없으면 그냥 다음을 눌러주세요.',type:'multi',key:'추가 옵션',opts:[['양파 빼기','',0],['치즈 추가','',800],['감자튀김 추가','',2500],['치킨너겟 추가','',3000]]},
+ {t:'어디서 드시겠어요?',s:'매장에서 드실지, 가져가실지 눌러주세요.',type:'single',key:'수령 방법',opts:[['매장에서 먹기'],['포장해서 가기']]},
+ {t:'몇 개 주문하세요?',s:'+ 와 − 버튼으로 개수를 맞춰주세요.',type:'qty',key:'수량',unit:'개',min:1,max:10,per:'item'}
+]},
+{id:'bus',emoji:'🚌',name:'버스표 예매',desc:'목적지·시간·좌석',steps:[
+ {t:'어디로 가는 버스를 타세요?',s:'도착지를 눌러주세요. 출발은 서울고속버스터미널입니다.',type:'single',key:'도착지',opts:[['부산'],['대구'],['광주'],['전주'],['강릉'],['대전']]},
+ {t:'몇 시 버스를 타세요?',s:'출발 시간을 눌러주세요.',type:'single',key:'출발 시간',opts:[['오전 8:00','일반',22000],['오전 10:00','우등',32000],['오후 1:00','우등',32000],['오후 4:00','프리미엄',42000],['오후 7:00','우등',32000]]},
+ {t:'몇 명이 가세요?',s:'+ 와 − 버튼으로 인원을 맞춰주세요.',type:'qty',key:'인원',unit:'명',min:1,max:6,per:'ticket'},
+ {t:'앉을 자리를 골라주세요',s:'인원수만큼 눌러주세요. × 표시는 이미 찬 자리입니다.',type:'seat',key:'좌석'}
+]},
+{id:'hospital',emoji:'🏥',name:'병원 접수·수납',desc:'진료과·접수·수납',steps:[
+ {t:'어떤 진료를 받으세요?',s:'진료과를 눌러주세요.',type:'single',key:'진료과',opts:[['내과','감기·배 아픔 등'],['정형외과','뼈·관절'],['안과','눈'],['치과','이'],['피부과','피부'],['이비인후과','귀·코·목']]},
+ {t:'처음 오셨나요?',s:'해당하는 것을 눌러주세요.',type:'single',key:'접수 종류',opts:[['처음 방문 (초진)'],['다시 방문 (재진)'],['예약하고 왔어요']]},
+ {t:'진료 순서를 받으시겠어요?',s:'번호표를 받는 단계입니다.',type:'single',key:'대기번호',opts:[['번호표 받기','대기 3번째',0]]},
+ {t:'진료비를 어떻게 내시겠어요?',s:'연습용 금액입니다. 실제 금액은 병원에서 안내합니다.',type:'single',key:'진료비',opts:[['카드로 수납','연습용 금액',8500],['현금으로 수납','연습용 금액',8500]]}
+]},
+{id:'parking',emoji:'🅿️',name:'주차 요금 정산',desc:'차량번호·요금·결제',steps:[
+ {t:'차량번호 뒤 4자리를 골라주세요',s:'연습용 번호입니다. 내 차 번호라고 생각하고 눌러주세요.',type:'single',key:'차량번호',opts:[['1234'],['5678'],['9012'],['3456']]},
+ {t:'내 차가 맞나요?',s:'주차 시간과 요금을 확인해 주세요.',type:'single',key:'주차 요금',opts:[['맞습니다','2시간 10분 주차',4000],['아닙니다','처음으로 돌아가기',0]]},
+ {t:'할인이 있나요?',s:'없으면 할인 없음을 눌러주세요.',type:'single',key:'할인',opts:[['할인 없음','',0],['매장 이용 할인','1시간 무료',-2000],['경차 할인','50% 할인',-2000]]}
+]},
+{id:'store',emoji:'🏪',name:'편의점 셀프계산',desc:'물건 담기·봉투·결제',steps:[
+ {t:'계산할 물건을 눌러주세요',s:'바코드를 찍는 대신 물건을 누르는 연습입니다. 여러 개 골라도 됩니다.',type:'multi',key:'물건',opts:[['생수','',900],['삼각김밥','',1500],['컵라면','',1800],['우유','',1600],['과자','',1700],['커피 캔','',1300]]},
+ {t:'봉투가 필요하세요?',s:'봉투는 유료입니다.',type:'single',key:'봉투',opts:[['봉투 필요','',100],['봉투 필요 없음','',0]]},
+ {t:'포인트 적립하시겠어요?',s:'휴대폰 번호 입력 대신 버튼만 눌러보세요.',type:'single',key:'포인트',opts:[['적립하기'],['적립 안 하기']]}
+]}
+];
+
+var state=null;
+function won(n){return n.toLocaleString('ko-KR')+'원';}
+function $(id){return document.getElementById(id);}
+
+function renderHome(){
+  var g=$('catGrid');g.innerHTML='';
+  CATS.forEach(function(c){
+    var b=document.createElement('button');b.className='opt cat';
+    b.innerHTML='<span class="emoji">'+c.emoji+'</span>'+c.name+'<small>'+c.desc+'</small>';
+    b.onclick=function(){startCat(c);};
+    g.appendChild(b);
+  });
+}
+function startCat(c){
+  state={cat:c,step:0,sel:{},qty:{},seats:[],phase:'steps'};
+  $('home').classList.add('hidden');$('flow').classList.remove('hidden');
+  renderStep();window.scrollTo(0,0);
+}
+function goHome(){
+  state=null;$('flow').classList.add('hidden');$('home').classList.remove('hidden');window.scrollTo(0,0);
+}
+function curStep(){return state.cat.steps[state.step];}
+function totalSteps(){return state.cat.steps.length+2;} /* +확인 +결제 */
+
+function selectionsList(){
+  var rows=[],base=0,extra=0,qty=1,ticketPrice=null;
+  state.cat.steps.forEach(function(st){
+    if(st.type==='single'&&state.sel[st.key]){
+      var o=state.sel[st.key];rows.push([st.key,o[0],o[2]||0]);
+      if(st.key==='출발 시간'||st.key==='상영 시간')ticketPrice=o[2]||0;
+      else extra+=o[2]||0;
+    }else if(st.type==='multi'&&state.sel[st.key]&&state.sel[st.key].length){
+      state.sel[st.key].forEach(function(o){rows.push([st.key,o[0],o[2]||0]);extra+=o[2]||0;});
+    }else if(st.type==='qty'){
+      qty=state.qty[st.key]||1;rows.push([st.key,qty+st.unit,null]);
+    }else if(st.type==='seat'){
+      rows.push([st.key,state.seats.length?state.seats.join(', '):'아직 안 고름',null]);
+    }
+  });
+  var total;
+  if(ticketPrice!==null){total=(ticketPrice+extra)*qty;}
+  else{total=extra*qty;}
+  if(total<0)total=0;
+  return {rows:rows,total:total,qty:qty};
+}
+function updateTotal(){$('totalNow').textContent=won(selectionsList().total);}
+function showMsg(t){var m=$('msg');if(t){m.textContent=t;m.style.display='block';}else{m.style.display='none';}}
+
+function renderStep(){
+  showMsg('');
+  var st=curStep(),body=$('stepBody');body.innerHTML='';
+  $('stepLabel').textContent=state.cat.emoji+' '+state.cat.name+' · '+(state.step+1)+'단계 / 전체 '+totalSteps()+'단계';
+  $('progBar').style.width=((state.step+1)/totalSteps()*100)+'%';
+  $('guide').textContent=st.t;$('guideSub').textContent=st.s;
+  $('btnNext').textContent='다음 →';$('btnBack').disabled=false;
+
+  if(st.type==='single'||st.type==='multi'){
+    var grid=document.createElement('div');grid.className='grid';
+    st.opts.forEach(function(o){
+      var b=document.createElement('button');b.className='opt';
+      var isSel=st.type==='single'?(state.sel[st.key]&&state.sel[st.key][0]===o[0]):(state.sel[st.key]||[]).some(function(x){return x[0]===o[0];});
+      if(isSel)b.classList.add('sel');
+      b.innerHTML=o[0]+(o[1]?'<small>'+o[1]+'</small>':'')+(o[2]?'<span class="price">'+(o[2]<0?'-':'')+won(Math.abs(o[2]))+'</span>':'');
+      b.onclick=function(){
+        if(st.type==='single'){state.sel[st.key]=o;}
+        else{
+          var arr=state.sel[st.key]||[];
+          var i=arr.findIndex(function(x){return x[0]===o[0];});
+          if(i>=0)arr.splice(i,1);else arr.push(o);
+          state.sel[st.key]=arr;
+        }
+        renderStep();
+      };
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+  }else if(st.type==='qty'){
+    if(!state.qty[st.key])state.qty[st.key]=1;
+    var row=document.createElement('div');row.className='qtyrow';
+    row.innerHTML='<button class="qtybtn minus" id="qMinus">−</button><div class="qtynum" id="qNum">'+state.qty[st.key]+'</div><button class="qtybtn" id="qPlus">+</button>';
+    body.appendChild(row);
+    var note=document.createElement('p');note.className='guide-sub';note.style.textAlign='center';
+    note.textContent=st.unit+' 단위로 골라주세요. (최대 '+st.max+st.unit+')';body.appendChild(note);
+    $('qMinus').onclick=function(){if(state.qty[st.key]>st.min)state.qty[st.key]--;renderStep();};
+    $('qPlus').onclick=function(){if(state.qty[st.key]<st.max)state.qty[st.key]++;renderStep();};
+  }else if(st.type==='seat'){
+    var need=state.qty['인원']||1;
+    var scr=document.createElement('div');scr.className='screen';
+    scr.textContent=state.cat.id==='movie'?'🎬 스크린':'🚌 앞쪽 (운전석)';body.appendChild(scr);
+    var info=document.createElement('p');info.className='guide-sub';info.style.textAlign='center';
+    info.textContent='지금 '+state.seats.length+'자리 골랐습니다. '+need+'자리까지 고를 수 있어요.';body.appendChild(info);
+    var taken={'B3':1,'C4':1,'D2':1,'A5':1};
+    var grid2=document.createElement('div');grid2.className='seats';
+    ['A','B','C','D'].forEach(function(r){
+      for(var n=1;n<=6;n++){
+        (function(label){
+          var b=document.createElement('button');b.className='opt seat';b.textContent=taken[label]?'×':label;
+          if(taken[label])b.disabled=true;
+          if(state.seats.indexOf(label)>=0)b.classList.add('sel');
+          b.onclick=function(){
+            var i=state.seats.indexOf(label);
+            if(i>=0)state.seats.splice(i,1);
+            else if(state.seats.length<need)state.seats.push(label);
+            else{showMsg('인원수만큼 다 골랐습니다. 바꾸려면 고른 자리를 다시 눌러 취소하세요.');return;}
+            renderStep();
+          };
+          grid2.appendChild(b);
+        })(r+n);
+      }
+    });
+    body.appendChild(grid2);
+  }
+  updateTotal();
+}
+
+function validateStep(){
+  var st=curStep();
+  if(st.type==='single'&&!state.sel[st.key])return '먼저 하나를 눌러 골라주세요.';
+  if(st.type==='multi'&&st.key==='물건'&&!(state.sel[st.key]||[]).length)return '계산할 물건을 하나 이상 눌러주세요.';
+  if(st.type==='seat'){
+    var need=state.qty['인원']||1;
+    if(state.seats.length<need)return need+'자리를 모두 골라주세요. (지금 '+state.seats.length+'자리)';
+  }
+  if(state.cat.id==='train'&&st.key==='도착역'&&state.sel['출발역']&&state.sel['도착역'][0]===state.sel['출발역'][0])
+    return '출발역과 도착역이 같습니다. 다른 역을 골라주세요.';
+  if(state.cat.id==='parking'&&st.key==='주차 요금'&&state.sel['주차 요금'][0]==='아닙니다')
+    return '내 차가 아니면 처음으로 돌아가 차량번호를 다시 골라주세요.';
+  return '';
+}
+
+function renderReview(){
+  showMsg('');state.phase='review';
+  var info=selectionsList(),body=$('stepBody');body.innerHTML='';
+  $('stepLabel').textContent=state.cat.emoji+' '+state.cat.name+' · 주문 확인 ('+(state.cat.steps.length+1)+'단계 / 전체 '+totalSteps()+'단계)';
+  $('progBar').style.width=((state.cat.steps.length+1)/totalSteps()*100)+'%';
+  $('guide').textContent='이대로 주문할까요?';
+  $('guideSub').textContent='잘못 고른 것이 있으면 뒤로 가서 고칠 수 있습니다.';
+  var html='<table class="review">';
+  info.rows.forEach(function(r){html+='<tr><td>'+r[0]+'<br><b>'+r[1]+'</b></td><td>'+(r[2]===null?'':(r[2]<0?'-':'')+won(Math.abs(r[2])))+'</td></tr>';});
+  html+='<tr class="sum"><td>합계</td><td>'+won(info.total)+'</td></tr></table>';
+  body.innerHTML=html;
+  $('btnNext').textContent='결제하기 →';
+  updateTotal();
+}
+function renderPay(){
+  showMsg('');state.phase='pay';
+  var info=selectionsList(),body=$('stepBody');
+  $('stepLabel').textContent=state.cat.emoji+' '+state.cat.name+' · 결제 연습 (마지막 단계)';
+  $('progBar').style.width='100%';
+  $('guide').textContent='카드를 넣어주세요 (연습)';
+  $('guideSub').textContent='실제 키오스크에서는 카드 투입구에 카드를 넣습니다. 여기서는 아래 버튼을 눌러보세요. 실제 결제는 되지 않습니다.';
+  body.innerHTML='<div class="paycard"><div class="emoji">💳</div><p style="font-size:24px;font-weight:900;margin:8px 0">결제 금액 '+won(info.total)+'</p><p style="font-size:18px;color:#43536a">카드 넣는 연습 버튼을 눌러주세요</p></div>';
+  $('btnNext').textContent='💳 카드 넣기 (연습)';
+  updateTotal();
+}
+function renderReceipt(){
+  state.phase='done';
+  var info=selectionsList(),body=$('stepBody');
+  var no=Math.floor(1000+Math.random()*9000);
+  $('stepLabel').textContent=state.cat.emoji+' '+state.cat.name+' · 완료!';
+  $('progBar').style.width='100%';
+  $('guide').textContent='🎉 주문이 완료됐습니다 (연습)';
+  $('guideSub').textContent='실제 매장에서는 영수증과 주문번호를 확인하고 기다리면 됩니다.';
+  var html='<div class="receipt"><h3>🧾 연습 영수증</h3><p class="orderno">주문번호 '+no+'</p><table class="review">';
+  info.rows.forEach(function(r){html+='<tr><td>'+r[0]+'<br><b>'+r[1]+'</b></td><td>'+(r[2]===null?'':(r[2]<0?'-':'')+won(Math.abs(r[2])))+'</td></tr>';});
+  html+='<tr class="sum"><td>합계</td><td>'+won(info.total)+'</td></tr></table><p style="text-align:center;color:#6b7a8f">실제 결제가 아닌 연습입니다.</p></div>';
+  body.innerHTML=html;
+  $('btnNext').textContent='다른 것 연습하기';
+  $('btnBack').disabled=true;
+  updateTotal();window.scrollTo(0,0);
+}
+
+$('btnNext').onclick=function(){
+  if(!state)return;
+  if(state.phase==='steps'){
+    var err=validateStep();if(err){showMsg(err);return;}
+    if(state.step<state.cat.steps.length-1){state.step++;renderStep();}
+    else renderReview();
+  }else if(state.phase==='review'){renderPay();}
+  else if(state.phase==='pay'){
+    $('btnNext').disabled=true;$('btnNext').textContent='결제 중입니다… 잠시만 기다려주세요';
+    setTimeout(function(){$('btnNext').disabled=false;renderReceipt();},1200);
+  }else if(state.phase==='done'){goHome();}
+  window.scrollTo(0,0);
+};
+$('btnBack').onclick=function(){
+  if(!state)return;
+  if(state.phase==='pay'){renderReview();}
+  else if(state.phase==='review'){state.phase='steps';state.step=state.cat.steps.length-1;renderStep();}
+  else if(state.phase==='steps'&&state.step>0){state.step--;renderStep();}
+  else goHome();
+  window.scrollTo(0,0);
+};
+$('btnCancel').onclick=function(){goHome();};
+renderHome();
+</script>
+</body>
+</html>
