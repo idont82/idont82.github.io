@@ -61,17 +61,26 @@ h1{font-size:34px;margin:0 0 6px}
 .receipt{background:#fffdf4;border:2px dashed #b8a86a;border-radius:14px;padding:18px;font-size:19px}
 .receipt h3{text-align:center;margin:4px 0 12px;font-size:24px}
 .orderno{text-align:center;font-size:30px;font-weight:900;color:#2f7de1}
-.shop h2{font-size:23px;margin:4px 0 6px}
+.shop{background:#fff8ec;border:3px dashed #d9a05b;border-radius:20px;padding:20px 18px;margin:44px 0 16px}
+.shop .adlabel{display:inline-block;background:#8a5a1d;color:#fff;font-size:14px;font-weight:900;border-radius:99px;padding:3px 12px;margin-bottom:8px}
+.shop h2{font-size:23px;margin:4px 0 6px;color:#5b3d14}
 .shop p{font-size:17px;color:#43536a;margin:0 0 14px}
 .shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.shopitem{border:2px solid #e3eaf3;border-radius:14px;padding:16px 12px;text-align:center}
+.shopitem{border:2px solid #ecd9b8;background:#fffdf7;border-radius:14px;padding:16px 12px;text-align:center}
 .shopitem .emoji{font-size:38px}
 .shopitem b{display:block;font-size:18px;margin:6px 0}
-.shopitem a{display:inline-block;background:#2f7de1;color:#fff;text-decoration:none;font-weight:900;border-radius:12px;padding:12px 18px;font-size:18px}
+.shopitem a{display:inline-block;background:#fff;color:#8a5a1d;border:2px solid #d9a05b;text-decoration:none;font-weight:800;border-radius:99px;padding:9px 16px;font-size:16px}
 .disclosure{font-size:14px;color:#6b7a8f;margin-top:14px}
 footer{text-align:center;color:#6b7a8f;font-size:15px;margin-top:26px}
 footer a{color:#43536a}
 .hidden{display:none}
+.divider{display:flex;align-items:center;gap:12px;color:#8a6a3b;font-size:15px;font-weight:800;margin:40px 0 0;text-align:center}
+.divider:before,.divider:after{content:"";flex:1;border-top:3px dashed #d9c39a}
+.paxrow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:3px solid #c9d6e6;border-radius:16px;padding:12px 14px;margin-bottom:12px;background:#fbfdff}
+.paxrow b{font-size:21px}.paxrow small{display:block;font-size:15px;color:#5a6b82;font-weight:600}
+.paxctrl{display:flex;align-items:center;gap:14px}.paxctrl .qtybtn{width:56px;height:56px;font-size:30px}
+.paxnum{font-size:32px;font-weight:900;min-width:44px;text-align:center}
+.notebox{background:#eef5ff;border-radius:12px;padding:10px 14px;font-size:16px;color:#33475f;margin-top:6px}
 </style>
 </head>
 <body>
@@ -106,12 +115,14 @@ footer a{color:#43536a}
 <div class="totalbar"><span>지금까지 합계</span><span id="totalNow">0원</span></div>
 </div>
 
-<section class="card shop" id="shop">
-<h2>집에서 연습할 때 있으면 편한 것</h2>
-<p>휴대폰·태블릿을 세워두고 연습하거나, 작은 글씨가 잘 안 보일 때 쓰는 물건입니다.</p>
+<div class="divider">여기서부터는 키오스크 연습이 아닙니다</div>
+<section class="shop" id="shop">
+<span class="adlabel">광고 · 쿠팡 상품</span>
+<h2>연습이 끝난 뒤 보는 상품</h2>
+<p>위 키오스크 연습과는 별개입니다. 휴대폰·태블릿을 세워두고 연습하거나, 작은 글씨가 잘 안 보일 때 쓰는 물건을 쿠팡에서 볼 수 있습니다. 눌러도 연습 화면은 그대로입니다.</p>
 <div class="shopgrid">
-<div class="shopitem"><div class="emoji">📱</div><b>태블릿 거치대</b><a href="https://link.coupang.com/re/AFFSDP?lptag=AF7523287&amp;subid=kiosk-practice&amp;pageKey=6375701530" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a></div>
-<div class="shopitem"><div class="emoji">🔍</div><b>휴대용 돋보기</b><a href="https://link.coupang.com/re/AFFSDP?lptag=AF7523287&amp;subid=kiosk-practice&amp;pageKey=7458892642" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a></div>
+<div class="shopitem"><div class="emoji">📱</div><b>태블릿 거치대</b><a href="https://link.coupang.com/re/AFFSDP?lptag=AF7523287&amp;subid=kiosk-practice&amp;pageKey=6375701530" target="_blank" rel="sponsored nofollow noopener">쿠팡 상품 페이지 열기 ↗</a></div>
+<div class="shopitem"><div class="emoji">🔍</div><b>휴대용 돋보기</b><a href="https://link.coupang.com/re/AFFSDP?lptag=AF7523287&amp;subid=kiosk-practice&amp;pageKey=7458892642" target="_blank" rel="sponsored nofollow noopener">쿠팡 상품 페이지 열기 ↗</a></div>
 </div>
 <p class="disclosure">이 링크는 쿠팡파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 가격은 쿠팡에서 확인해 주세요.</p>
 </section>
@@ -127,12 +138,15 @@ var CATS=[
 {id:'train',emoji:'🚆',name:'기차표 예매',desc:'출발·도착·시간·좌석',steps:[
  {t:'어디에서 출발하세요?',s:'출발역을 눌러주세요.',type:'single',key:'출발역',opts:[['서울역'],['용산역'],['대전역'],['동대구역'],['부산역'],['광주송정역']]},
  {t:'어디로 가세요?',s:'도착역을 눌러주세요. 출발역과 같으면 안 됩니다.',type:'single',key:'도착역',opts:[['부산역'],['대전역'],['동대구역'],['광주송정역'],['강릉역'],['서울역']]},
- {t:'몇 시 기차를 타세요?',s:'출발 시간을 눌러주세요.',type:'single',key:'출발 시간',opts:[['오전 9:00','KTX',59800],['오전 10:30','KTX',59800],['오후 1:00','KTX',59800],['오후 3:30','새마을호',42600],['오후 6:00','KTX',59800],['오후 8:00','무궁화호',28600]]},
- {t:'좌석 등급을 골라주세요',s:'일반실이 보통 좌석입니다.',type:'single',key:'좌석 등급',opts:[['일반실','추가 요금 없음',0],['특실','넓은 좌석',21000]]},
- {t:'몇 명이 가세요?',s:'+ 와 − 버튼으로 인원을 맞춰주세요.',type:'qty',key:'인원',unit:'명',min:1,max:6,per:'ticket'}
+ {t:'언제 가세요?',s:'출발 날짜를 눌러주세요.',type:'single',key:'출발 날짜',opts:[['오늘'],['내일'],['이번 주말']]},
+ {t:'몇 시 기차를 타세요?',s:'출발 시간을 눌러주세요. 금액은 연습용 운임입니다.',type:'single',key:'출발 시간',opts:[['오전 9:00','KTX',59800],['오전 10:30','KTX',59800],['오후 1:00','KTX',59800],['오후 3:30','새마을호',42600],['오후 6:00','KTX',59800],['오후 8:00','무궁화호',28600]]},
+ {t:'좌석 등급을 골라주세요',s:'일반실이 보통 좌석입니다.',type:'single',key:'좌석 등급',opts:[['일반실','추가 요금 없음',0],['특실','넓은 좌석 · 할인 대상 아님',21000]]},
+ {t:'누가 가세요? 승객 구분을 맞춰주세요',s:'해당하는 구분마다 + 버튼으로 인원을 맞춰주세요. 경로석·어린이 표는 여기서 고릅니다.',type:'passengers',key:'승객',opts:[['일반','할인 없음',0],['경로 우대','만 65세 이상 · 운임 30% 할인',0.3],['어린이','만 6~12세 · 운임 50% 할인',0.5],['장애인','복지카드 지참 · 연습용 30% 할인',0.3]],note:'실제 코레일에서 경로 할인은 KTX·새마을호는 평일(주말·공휴일 제외), 무궁화호는 요일 제한 없이 운임의 30%입니다. 이 연습에서는 평일 기준으로 계산합니다. 할인 표로 탈 때는 신분증을 꼭 챙기세요.'},
+ {t:'좌석 위치는 어디가 좋으세요?',s:'창가·복도 중 골라주세요. 상관없으면 자동 배정을 누르세요.',type:'single',key:'좌석 위치',opts:[['창가'],['복도'],['상관없음 (자동 배정)']]}
 ]},
 {id:'coffee',emoji:'☕',name:'커피 주문',desc:'메뉴·온도·옵션',steps:[
  {t:'어떤 음료를 드시겠어요?',s:'메뉴를 눌러주세요.',type:'single',key:'메뉴',opts:[['아메리카노','가장 기본',4500],['카페라떼','우유 들어감',5000],['카푸치노','거품 많음',5000],['바닐라라떼','달달함',5500],['녹차라떼','커피 아님',5500],['유자차','따뜻하고 달달함',5000]]},
+ {t:'크기는 어떻게 하세요?',s:'보통 크기가 기본입니다.',type:'single',key:'크기',opts:[['보통','기본 크기',0],['크게','양이 많음',1000],['작게','양이 적음',-500]]},
  {t:'뜨겁게 드릴까요, 차갑게 드릴까요?',s:'온도를 눌러주세요.',type:'single',key:'온도',opts:[['뜨겁게 (HOT)'],['차갑게 (ICE)']]},
  {t:'추가로 넣을 것이 있나요?',s:'없으면 그냥 다음을 눌러주세요. 여러 개 골라도 됩니다.',type:'multi',key:'추가 옵션',opts:[['샷 추가','더 진하게',500],['시럽 추가','더 달게',0],['연하게','물 많이',0],['휘핑크림', '',500]]},
  {t:'어디서 드시겠어요?',s:'매장에서 드실지, 가져가실지 눌러주세요.',type:'single',key:'수령 방법',opts:[['매장에서 먹기'],['포장해서 가기']]},
@@ -141,28 +155,33 @@ var CATS=[
 {id:'movie',emoji:'🎬',name:'영화 예매',desc:'영화·시간·좌석',steps:[
  {t:'어떤 영화를 보시겠어요?',s:'영화 제목을 눌러주세요. (연습용 제목입니다)',type:'single',key:'영화',opts:[['바다 마을 이야기','전체 관람가'],['웃음 가득 가족극','12세 이상'],['산속의 비밀','12세 이상'],['우리 동네 영웅','전체 관람가']]},
  {t:'몇 시 영화를 보세요?',s:'상영 시간을 눌러주세요.',type:'single',key:'상영 시간',opts:[['오전 10:20', '',11000],['오후 1:40','',14000],['오후 4:30','',14000],['오후 7:20','',14000]]},
- {t:'몇 명이 보세요?',s:'+ 와 − 버튼으로 인원을 맞춰주세요.',type:'qty',key:'인원',unit:'명',min:1,max:6,per:'ticket'},
- {t:'앉을 자리를 골라주세요',s:'인원수만큼 눌러주세요. × 표시는 이미 찬 자리입니다.',type:'seat',key:'좌석'}
+ {t:'누가 보세요? 관람객 구분을 맞춰주세요',s:'해당하는 구분마다 + 버튼으로 인원을 맞춰주세요.',type:'passengers',key:'관람객',opts:[['일반','할인 없음',0],['청소년','연습용 20% 할인',0.2],['경로 우대','만 65세 이상 · 연습용 30% 할인',0.3]],note:'영화관마다 청소년·경로 할인 금액이 다릅니다. 여기서는 연습용 할인으로 계산합니다.'},
+ {t:'앉을 자리를 골라주세요',s:'인원수만큼 눌러주세요. × 표시는 이미 찬 자리입니다.',type:'seat',key:'좌석'},
+ {t:'팝콘이나 음료도 사시겠어요?',s:'없으면 그냥 다음을 눌러주세요.',type:'multi',key:'매점',opts:[['팝콘 세트','팝콘+음료',9000,'once'],['팝콘만','',6000,'once'],['음료만','',3500,'once']]}
 ]},
 {id:'burger',emoji:'🍔',name:'햄버거 주문',desc:'버거·세트·음료',steps:[
  {t:'어떤 햄버거를 드시겠어요?',s:'메뉴를 눌러주세요.',type:'single',key:'햄버거',opts:[['불고기버거','달달한 맛',5500],['치즈버거','치즈 들어감',6000],['새우버거','새우 패티',6500],['치킨버거','닭고기 패티',6000],['더블버거','패티 두 장',8000],['감자튀김만','버거 없이',3000]]},
  {t:'세트로 드릴까요?',s:'세트는 감자튀김과 음료가 함께 나옵니다.',type:'single',key:'세트 여부',opts:[['단품만','버거만',0],['세트','감자튀김+음료',2500]]},
- {t:'음료는 무엇으로 하세요?',s:'세트가 아니어도 음료를 추가할 수 있습니다.',type:'single',key:'음료',opts:[['콜라','',0],['사이다','',0],['오렌지주스','',500],['음료 없음','',0]]},
+ {t:'음료는 무엇으로 하세요?',s:'세트면 음료가 포함돼 있습니다. 단품이면 음료 2,000원이 추가됩니다.',type:'single',key:'음료',opts:[['콜라','',0],['사이다','',0],['오렌지주스','',500],['음료 없음','',0]]},
  {t:'빼거나 추가할 것이 있나요?',s:'없으면 그냥 다음을 눌러주세요.',type:'multi',key:'추가 옵션',opts:[['양파 빼기','',0],['치즈 추가','',800],['감자튀김 추가','',2500],['치킨너겟 추가','',3000]]},
  {t:'어디서 드시겠어요?',s:'매장에서 드실지, 가져가실지 눌러주세요.',type:'single',key:'수령 방법',opts:[['매장에서 먹기'],['포장해서 가기']]},
  {t:'몇 개 주문하세요?',s:'+ 와 − 버튼으로 개수를 맞춰주세요.',type:'qty',key:'수량',unit:'개',min:1,max:10,per:'item'}
 ]},
 {id:'bus',emoji:'🚌',name:'버스표 예매',desc:'목적지·시간·좌석',steps:[
- {t:'어디로 가는 버스를 타세요?',s:'도착지를 눌러주세요. 출발은 서울고속버스터미널입니다.',type:'single',key:'도착지',opts:[['부산'],['대구'],['광주'],['전주'],['강릉'],['대전']]},
+ {t:'어디에서 출발하세요?',s:'출발 터미널을 눌러주세요.',type:'single',key:'출발 터미널',opts:[['서울고속버스터미널'],['동서울터미널'],['인천터미널']]},
+ {t:'어디로 가는 버스를 타세요?',s:'도착지를 눌러주세요.',type:'single',key:'도착지',opts:[['부산'],['대구'],['광주'],['전주'],['강릉'],['대전']]},
+ {t:'언제 가세요?',s:'출발 날짜를 눌러주세요.',type:'single',key:'출발 날짜',opts:[['오늘'],['내일'],['이번 주말']]},
  {t:'몇 시 버스를 타세요?',s:'출발 시간을 눌러주세요.',type:'single',key:'출발 시간',opts:[['오전 8:00','일반',22000],['오전 10:00','우등',32000],['오후 1:00','우등',32000],['오후 4:00','프리미엄',42000],['오후 7:00','우등',32000]]},
- {t:'몇 명이 가세요?',s:'+ 와 − 버튼으로 인원을 맞춰주세요.',type:'qty',key:'인원',unit:'명',min:1,max:6,per:'ticket'},
+ {t:'누가 가세요? 승객 구분을 맞춰주세요',s:'해당하는 구분마다 + 버튼으로 인원을 맞춰주세요.',type:'passengers',key:'승객',opts:[['일반','할인 없음',0],['어린이','초등학생 · 연습용 50% 할인',0.5]],note:'버스 회사·노선마다 어린이 할인 조건이 다릅니다. 여기서는 연습용 할인으로 계산합니다.'},
  {t:'앉을 자리를 골라주세요',s:'인원수만큼 눌러주세요. × 표시는 이미 찬 자리입니다.',type:'seat',key:'좌석'}
 ]},
 {id:'hospital',emoji:'🏥',name:'병원 접수·수납',desc:'진료과·접수·수납',steps:[
  {t:'어떤 진료를 받으세요?',s:'진료과를 눌러주세요.',type:'single',key:'진료과',opts:[['내과','감기·배 아픔 등'],['정형외과','뼈·관절'],['안과','눈'],['치과','이'],['피부과','피부'],['이비인후과','귀·코·목']]},
  {t:'처음 오셨나요?',s:'해당하는 것을 눌러주세요.',type:'single',key:'접수 종류',opts:[['처음 방문 (초진)'],['다시 방문 (재진)'],['예약하고 왔어요']]},
+ {t:'본인 확인은 어떻게 하시겠어요?',s:'실제 병원에서는 주민등록번호나 휴대폰 번호를 입력합니다. 여기서는 버튼만 눌러보세요. 번호는 입력하지 않습니다.',type:'single',key:'본인 확인',opts:[['주민등록번호로 확인'],['휴대폰 번호로 확인'],['진료카드로 확인']]},
  {t:'진료 순서를 받으시겠어요?',s:'번호표를 받는 단계입니다.',type:'single',key:'대기번호',opts:[['번호표 받기','대기 3번째',0]]},
- {t:'진료비를 어떻게 내시겠어요?',s:'연습용 금액입니다. 실제 금액은 병원에서 안내합니다.',type:'single',key:'진료비',opts:[['카드로 수납','연습용 금액',8500],['현금으로 수납','연습용 금액',8500]]}
+ {t:'필요한 서류가 있나요?',s:'없으면 그냥 다음을 눌러주세요.',type:'multi',key:'서류',opts:[['처방전 받기','',0],['진료확인서','',0],['영수증','',0]]},
+ {t:'진료비를 확인해 주세요',s:'연습용 금액입니다. 실제 금액은 병원에서 안내합니다. 다음 단계에서 결제 방법을 고릅니다.',type:'single',key:'진료비',opts:[['진료비 확인','연습용 금액',8500]]}
 ]},
 {id:'parking',emoji:'🅿️',name:'주차 요금 정산',desc:'차량번호·요금·결제',steps:[
  {t:'차량번호 뒤 4자리를 골라주세요',s:'연습용 번호입니다. 내 차 번호라고 생각하고 눌러주세요.',type:'single',key:'차량번호',opts:[['1234'],['5678'],['9012'],['3456']]},
@@ -170,7 +189,7 @@ var CATS=[
  {t:'할인이 있나요?',s:'없으면 할인 없음을 눌러주세요.',type:'single',key:'할인',opts:[['할인 없음','',0],['매장 이용 할인','1시간 무료',-2000],['경차 할인','50% 할인',-2000]]}
 ]},
 {id:'store',emoji:'🏪',name:'편의점 셀프계산',desc:'물건 담기·봉투·결제',steps:[
- {t:'계산할 물건을 눌러주세요',s:'바코드를 찍는 대신 물건을 누르는 연습입니다. 여러 개 골라도 됩니다.',type:'multi',key:'물건',opts:[['생수','',900],['삼각김밥','',1500],['컵라면','',1800],['우유','',1600],['과자','',1700],['커피 캔','',1300]]},
+ {t:'계산할 물건을 눌러주세요',s:'바코드를 찍는 대신 물건을 누르는 연습입니다. 여러 개 골라도 됩니다. 같은 물건은 1개씩만 담기는 연습입니다.',type:'multi',key:'물건',opts:[['생수','',900],['삼각김밥','',1500],['컵라면','',1800],['우유','',1600],['과자','',1700],['커피 캔','',1300]]},
  {t:'봉투가 필요하세요?',s:'봉투는 유료입니다.',type:'single',key:'봉투',opts:[['봉투 필요','',100],['봉투 필요 없음','',0]]},
  {t:'포인트 적립하시겠어요?',s:'휴대폰 번호 입력 대신 버튼만 눌러보세요.',type:'single',key:'포인트',opts:[['적립하기'],['적립 안 하기']]}
 ]}
@@ -190,7 +209,7 @@ function renderHome(){
   });
 }
 function startCat(c){
-  state={cat:c,step:0,sel:{},qty:{},seats:[],phase:'steps'};
+  state={cat:c,step:0,sel:{},qty:{},pax:{},seats:[],phase:'steps',payMethod:null};
   $('home').classList.add('hidden');$('flow').classList.remove('hidden');
   renderStep();window.scrollTo(0,0);
 }
@@ -198,26 +217,35 @@ function goHome(){
   state=null;$('flow').classList.add('hidden');$('home').classList.remove('hidden');window.scrollTo(0,0);
 }
 function curStep(){return state.cat.steps[state.step];}
-function totalSteps(){return state.cat.steps.length+2;} /* +확인 +결제 */
+function totalSteps(){return state.cat.steps.length+3;} /* +확인 +결제방법 +결제 */
+function paxTotal(st){var m=state.pax[st.key]||{};return st.opts.reduce(function(a,o){return a+(m[o[0]]||0);},0);}
+function seatNeed(){var st=state.cat.steps.filter(function(x){return x.type==='passengers'||x.type==='qty';})[0];if(!st)return 1;return st.type==='passengers'?paxTotal(st):(state.qty[st.key]||1);}
 
 function selectionsList(){
-  var rows=[],base=0,extra=0,qty=1,ticketPrice=null;
+  var rows=[],extraPer=0,extraOnce=0,qty=1,ticketPrice=null,fareFactor=null;
   state.cat.steps.forEach(function(st){
     if(st.type==='single'&&state.sel[st.key]){
-      var o=state.sel[st.key];rows.push([st.key,o[0],o[2]||0]);
+      var o=state.sel[st.key],price=o[2]||0;
+      if(state.cat.id==='burger'&&st.key==='음료'&&state.sel['세트 여부']&&state.sel['세트 여부'][0]==='단품만'&&o[0]!=='음료 없음')price=2000+(o[2]||0);
+      rows.push([st.key,o[0],price]);
       if(st.key==='출발 시간'||st.key==='상영 시간')ticketPrice=o[2]||0;
-      else extra+=o[2]||0;
+      else extraPer+=price;
     }else if(st.type==='multi'&&state.sel[st.key]&&state.sel[st.key].length){
-      state.sel[st.key].forEach(function(o){rows.push([st.key,o[0],o[2]||0]);extra+=o[2]||0;});
+      state.sel[st.key].forEach(function(o){rows.push([st.key,o[0],o[2]||0]);if(o[3]==='once')extraOnce+=o[2]||0;else extraPer+=o[2]||0;});
     }else if(st.type==='qty'){
       qty=state.qty[st.key]||1;rows.push([st.key,qty+st.unit,null]);
+    }else if(st.type==='passengers'){
+      var m=state.pax[st.key]||{},parts=[];
+      qty=paxTotal(st);fareFactor=0;
+      st.opts.forEach(function(o){var n=m[o[0]]||0;if(n){parts.push(o[0]+' '+n+'명');fareFactor+=n*(1-(o[2]||0));}});
+      rows.push([st.key,parts.length?parts.join(', '):'아직 안 고름',null]);
     }else if(st.type==='seat'){
       rows.push([st.key,state.seats.length?state.seats.join(', '):'아직 안 고름',null]);
     }
   });
   var total;
-  if(ticketPrice!==null){total=(ticketPrice+extra)*qty;}
-  else{total=extra*qty;}
+  if(ticketPrice!==null){total=Math.floor(ticketPrice*(fareFactor===null?qty:fareFactor)/100)*100+extraPer*qty+extraOnce;}
+  else{total=extraPer*qty+extraOnce;}
   if(total<0)total=0;
   return {rows:rows,total:total,qty:qty};
 }
@@ -261,8 +289,22 @@ function renderStep(){
     note.textContent=st.unit+' 단위로 골라주세요. (최대 '+st.max+st.unit+')';body.appendChild(note);
     $('qMinus').onclick=function(){if(state.qty[st.key]>st.min)state.qty[st.key]--;renderStep();};
     $('qPlus').onclick=function(){if(state.qty[st.key]<st.max)state.qty[st.key]++;renderStep();};
+  }else if(st.type==='passengers'){
+    if(!state.pax[st.key]){state.pax[st.key]={};state.pax[st.key][st.opts[0][0]]=1;}
+    st.opts.forEach(function(o){
+      var row=document.createElement('div');row.className='paxrow';
+      var n=state.pax[st.key][o[0]]||0;
+      row.innerHTML='<div><b>'+o[0]+'</b><small>'+(o[1]||'')+'</small></div><div class="paxctrl"><button class="qtybtn minus">−</button><div class="paxnum">'+n+'</div><button class="qtybtn">+</button></div>';
+      var btns=row.querySelectorAll('button');
+      btns[0].onclick=function(){if((state.pax[st.key][o[0]]||0)>0)state.pax[st.key][o[0]]--;renderStep();};
+      btns[1].onclick=function(){if(paxTotal(st)<6)state.pax[st.key][o[0]]=(state.pax[st.key][o[0]]||0)+1;else showMsg('한 번에 6명까지만 연습할 수 있습니다.');renderStep();};
+      body.appendChild(row);
+    });
+    var tot=document.createElement('p');tot.className='guide-sub';tot.style.textAlign='center';
+    tot.textContent='모두 '+paxTotal(st)+'명입니다.';body.appendChild(tot);
+    if(st.note){var nb=document.createElement('div');nb.className='notebox';nb.textContent=st.note;body.appendChild(nb);}
   }else if(st.type==='seat'){
-    var need=state.qty['인원']||1;
+    var need=seatNeed();
     var scr=document.createElement('div');scr.className='screen';
     scr.textContent=state.cat.id==='movie'?'🎬 스크린':'🚌 앞쪽 (운전석)';body.appendChild(scr);
     var info=document.createElement('p');info.className='guide-sub';info.style.textAlign='center';
@@ -295,9 +337,10 @@ function validateStep(){
   var st=curStep();
   if(st.type==='single'&&!state.sel[st.key])return '먼저 하나를 눌러 골라주세요.';
   if(st.type==='multi'&&st.key==='물건'&&!(state.sel[st.key]||[]).length)return '계산할 물건을 하나 이상 눌러주세요.';
+  if(st.type==='passengers'&&paxTotal(st)<1)return '가는 사람을 한 명 이상 맞춰주세요.';
   if(st.type==='seat'){
-    var need=state.qty['인원']||1;
-    if(state.seats.length<need)return need+'자리를 모두 골라주세요. (지금 '+state.seats.length+'자리)';
+    var need=seatNeed();
+    if(state.seats.length!==need)return need+'자리를 골라주세요. (지금 '+state.seats.length+'자리) 인원을 바꿨다면 자리도 다시 맞춰주세요.';
   }
   if(state.cat.id==='train'&&st.key==='도착역'&&state.sel['출발역']&&state.sel['도착역'][0]===state.sel['출발역'][0])
     return '출발역과 도착역이 같습니다. 다른 역을 골라주세요.';
@@ -317,6 +360,24 @@ function renderReview(){
   info.rows.forEach(function(r){html+='<tr><td>'+r[0]+'<br><b>'+r[1]+'</b></td><td>'+(r[2]===null?'':(r[2]<0?'-':'')+won(Math.abs(r[2])))+'</td></tr>';});
   html+='<tr class="sum"><td>합계</td><td>'+won(info.total)+'</td></tr></table>';
   body.innerHTML=html;
+  $('btnNext').textContent='결제 방법 고르기 →';
+  updateTotal();
+}
+function renderPayMethod(){
+  showMsg('');state.phase='paymethod';
+  var body=$('stepBody');body.innerHTML='';
+  $('stepLabel').textContent=state.cat.emoji+' '+state.cat.name+' · 결제 방법 ('+(state.cat.steps.length+2)+'단계 / 전체 '+totalSteps()+'단계)';
+  $('progBar').style.width=((state.cat.steps.length+2)/totalSteps()*100)+'%';
+  $('guide').textContent='어떻게 결제하시겠어요?';
+  $('guideSub').textContent='실제 키오스크에서는 카드·현금·휴대폰 중 하나를 고릅니다.';
+  var grid=document.createElement('div');grid.className='grid';
+  [['💳 카드','신용·체크카드'],['💵 현금','지폐·동전'],['📱 휴대폰 간편결제','휴대폰을 대는 방식']].forEach(function(o){
+    var b=document.createElement('button');b.className='opt'+(state.payMethod===o[0]?' sel':'');
+    b.innerHTML=o[0]+'<small>'+o[1]+'</small>';
+    b.onclick=function(){state.payMethod=o[0];renderPayMethod();};
+    grid.appendChild(b);
+  });
+  body.appendChild(grid);
   $('btnNext').textContent='결제하기 →';
   updateTotal();
 }
@@ -325,10 +386,11 @@ function renderPay(){
   var info=selectionsList(),body=$('stepBody');
   $('stepLabel').textContent=state.cat.emoji+' '+state.cat.name+' · 결제 연습 (마지막 단계)';
   $('progBar').style.width='100%';
-  $('guide').textContent='카드를 넣어주세요 (연습)';
-  $('guideSub').textContent='실제 키오스크에서는 카드 투입구에 카드를 넣습니다. 여기서는 아래 버튼을 눌러보세요. 실제 결제는 되지 않습니다.';
-  body.innerHTML='<div class="paycard"><div class="emoji">💳</div><p style="font-size:24px;font-weight:900;margin:8px 0">결제 금액 '+won(info.total)+'</p><p style="font-size:18px;color:#43536a">카드 넣는 연습 버튼을 눌러주세요</p></div>';
-  $('btnNext').textContent='💳 카드 넣기 (연습)';
+  var m=state.payMethod||'💳 카드';
+  $('guide').textContent=m.indexOf('현금')>=0?'현금을 넣어주세요 (연습)':(m.indexOf('휴대폰')>=0?'휴대폰을 대주세요 (연습)':'카드를 넣어주세요 (연습)');
+  $('guideSub').textContent='실제 키오스크에서는 투입구에 넣거나 단말기에 댑니다. 여기서는 아래 버튼을 눌러보세요. 실제 결제는 되지 않습니다.';
+  body.innerHTML='<div class="paycard"><div class="emoji">'+m.split(' ')[0]+'</div><p style="font-size:24px;font-weight:900;margin:8px 0">결제 금액 '+won(info.total)+'</p><p style="font-size:18px;color:#43536a">'+m+' 결제 연습 버튼을 눌러주세요</p></div>';
+  $('btnNext').textContent=m+' 결제하기 (연습)';
   updateTotal();
 }
 function renderReceipt(){
@@ -341,6 +403,7 @@ function renderReceipt(){
   $('guideSub').textContent='실제 매장에서는 영수증과 주문번호를 확인하고 기다리면 됩니다.';
   var html='<div class="receipt"><h3>🧾 연습 영수증</h3><p class="orderno">주문번호 '+no+'</p><table class="review">';
   info.rows.forEach(function(r){html+='<tr><td>'+r[0]+'<br><b>'+r[1]+'</b></td><td>'+(r[2]===null?'':(r[2]<0?'-':'')+won(Math.abs(r[2])))+'</td></tr>';});
+  html+='<tr><td>결제 방법</td><td>'+(state.payMethod||'💳 카드')+'</td></tr>';
   html+='<tr class="sum"><td>합계</td><td>'+won(info.total)+'</td></tr></table><p style="text-align:center;color:#6b7a8f">실제 결제가 아닌 연습입니다.</p></div>';
   body.innerHTML=html;
   $('btnNext').textContent='다른 것 연습하기';
@@ -354,7 +417,8 @@ $('btnNext').onclick=function(){
     var err=validateStep();if(err){showMsg(err);return;}
     if(state.step<state.cat.steps.length-1){state.step++;renderStep();}
     else renderReview();
-  }else if(state.phase==='review'){renderPay();}
+  }else if(state.phase==='review'){renderPayMethod();}
+  else if(state.phase==='paymethod'){if(!state.payMethod){showMsg('결제 방법을 먼저 골라주세요.');return;}renderPay();}
   else if(state.phase==='pay'){
     $('btnNext').disabled=true;$('btnNext').textContent='결제 중입니다… 잠시만 기다려주세요';
     setTimeout(function(){$('btnNext').disabled=false;renderReceipt();},1200);
@@ -363,7 +427,8 @@ $('btnNext').onclick=function(){
 };
 $('btnBack').onclick=function(){
   if(!state)return;
-  if(state.phase==='pay'){renderReview();}
+  if(state.phase==='pay'){renderPayMethod();}
+  else if(state.phase==='paymethod'){renderReview();}
   else if(state.phase==='review'){state.phase='steps';state.step=state.cat.steps.length-1;renderStep();}
   else if(state.phase==='steps'&&state.step>0){state.step--;renderStep();}
   else goHome();
