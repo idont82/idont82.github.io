@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나는 소영이냐? 편의점 먹방 게임</title>
+<meta name="description" content="편의점 먹방 게임. 예산 15,000원으로 편의점 음식을 골라 쟁반에 담고, 90초 방송 동안 꿀조합을 먹으며 시청자와 좋아요를 모아보세요.">
+<meta property="og:title" content="나는 소영이냐? 편의점 먹방 게임">
+<meta property="og:description" content="편의점 음식 골라 담고 90초 먹방 방송! 꿀조합을 찾으면 시청자가 몰려와요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://idont82.github.io/convenience-mukbang-game.html">
+<link rel="canonical" href="https://idont82.github.io/convenience-mukbang-game.html">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRKNJH9Z');</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#fff7ed;color:#1f2937}
+.wrap{max-width:680px;margin:0 auto;padding:16px 14px 44px}
+h1{font-size:26px;margin:8px 0 4px}.sub{color:#6b7280;margin:0 0 14px;font-size:15px;line-height:1.55}
+.scene{border-radius:18px;overflow:hidden;background:#fef3c7;box-shadow:0 8px 24px rgba(217,119,6,.25);margin-bottom:12px}
+.scene svg{display:block;width:100%;height:auto}
+.sceneMsg{text-align:center;font-weight:800;font-size:15px;padding:9px 10px 11px;background:#78350f;color:#fff;min-height:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border:2px solid #fed7aa;border-radius:14px;padding:9px 4px;text-align:center}
+.stat b{display:block;font-size:16px}.stat span{font-size:11px;color:#9a3412;font-weight:700}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.card h2{font-size:18px;margin:0 0 6px}.hint{font-size:13px;color:#6b7280;line-height:1.55;margin:0 0 10px}
+.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.food{border:2px solid #ffedd5;background:#fffbeb;border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.food:active{transform:scale(.97)}.food:disabled{opacity:.38;cursor:default}
+.food .nm{font-weight:800;font-size:14px;display:block;margin-top:4px}
+.food .pr{font-size:13px;color:#ea580c;font-weight:800;display:block}
+.food .meta{font-size:11px;color:#6b7280;display:block;line-height:1.45}
+.trayItem{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #fff7ed;font-size:15px}
+.trayItem .grow{flex:1}.trayItem button{padding:6px 10px;font-size:13px;background:#fee2e2;color:#b91c1c}
+button{font-size:16px;font-weight:700;border:none;border-radius:12px;padding:12px 14px;cursor:pointer;background:#f97316;color:#fff;touch-action:manipulation;font-family:inherit}
+button:disabled{background:#d1d5db;cursor:default}
+.big{width:100%;font-size:20px;padding:16px;background:#dc2626;margin-top:10px}
+.ghost{background:#fff;color:#c2410c;border:2px solid #fdba74}
+.livebar{display:none;background:#111827;color:#fff;border-radius:16px;padding:12px;margin-bottom:12px}
+.livebar.on{display:block}
+.livebar .top{display:flex;align-items:center;gap:8px}
+.liveDot{background:#dc2626;color:#fff;font-weight:900;border-radius:8px;padding:3px 9px;font-size:13px}
+.livebar .time{font-size:24px;font-weight:800;margin-left:auto}
+.track{background:#374151;border-radius:99px;height:12px;overflow:hidden;margin:8px 0}
+.fill{background:#f97316;height:100%;width:100%;transition:width .2s linear}
+.fill.full{background:linear-gradient(90deg,#84cc16,#eab308,#dc2626);width:0}
+.rowline{display:flex;gap:6px;flex-wrap:wrap}
+.rowline button{background:#374151;padding:9px 12px;font-size:14px}
+.rowline button.on{background:#f97316}
+.timing{margin:10px 0 2px}
+.timing .bar{position:relative;height:18px;border-radius:99px;background:#374151;overflow:hidden}
+.timing .sweet{position:absolute;left:40%;width:20%;top:0;bottom:0;background:#22c55e}
+.timing .good{position:absolute;left:25%;width:50%;top:0;bottom:0;background:#a3e635;opacity:.45}
+.timing .needle{position:absolute;top:0;bottom:0;width:5px;background:#fff;border-radius:3px;left:0}
+.timing p{margin:5px 0 0;font-size:12px;color:#d1d5db;text-align:center}
+.eatGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eatBtn{background:#fffbeb;border:2px solid #fdba74;color:#1f2937;padding:10px 6px;border-radius:14px}
+.eatBtn.done{opacity:.35}.eatBtn .nm{display:block;font-size:14px;margin-top:3px}
+.eatBtn .bites{display:block;font-size:11px;color:#9a3412}
+.comments{min-height:96px}
+.comment{background:#fff7ed;border-radius:12px;padding:8px 11px;margin:6px 0;font-size:14px;animation:pop .3s ease}
+.comment b{color:#c2410c}.comment.special{background:#fef9c3;border:2px solid #facc15;font-weight:700}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.result{display:none;background:#ecfdf5;border:2px solid #6ee7b7;border-radius:16px;padding:16px;margin-bottom:12px;text-align:center}
+.result.on{display:block}.result h2{margin:0 0 4px;font-size:22px}
+.result table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0;text-align:left}
+.result td{padding:5px 0}.result td:last-child{text-align:right;font-weight:800}
+.result .btns{display:flex;gap:8px}.result .btns button{flex:1}
+.best{text-align:center;font-size:13px;color:#9a3412;font-weight:700;margin:8px 0}
+.back{display:block;text-align:center;margin:16px 0;font-weight:700;color:#c2410c}
+#mouth{transform-box:fill-box;transform-origin:50% 50%}
+.chewing #mouth{animation:chew .28s infinite alternate ease-in-out}
+@keyframes chew{from{transform:scaleY(.35)}to{transform:scaleY(1.25)}}
+#armR{transform-box:fill-box;transform-origin:15% 10%}
+.chewing #armR{animation:armUp .28s infinite alternate ease-in-out}
+@keyframes armUp{from{transform:rotate(0)}to{transform:rotate(-14deg)}}
+.heart{animation:floatUp 1.2s ease forwards}
+@keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-46px);opacity:0}}
+@media(max-width:420px){.foods,.eatGrid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>나는 소영이냐? 편의점 먹방 게임</h1>
+<p class="sub">편의점 먹방 게임에 오신 걸 환영해요. 예산 <b>15,000원</b>으로 음식을 골라 쟁반에 담고, 90초 방송 동안 눌러서 먹어보세요. 꿀조합을 먹으면 시청자가 몰려와요!</p>
+
+<div class="scene">
+<svg viewBox="0 0 640 360" role="img" aria-label="편의점 안에서 먹방 방송을 하는 소영이 그림">
+<rect width="640" height="360" fill="#fef3c7"/>
+<rect y="286" width="640" height="74" fill="#fde68a"/>
+<!-- 선반 -->
+<g>
+<rect x="18" y="52" width="168" height="196" rx="8" fill="#fff" stroke="#f59e0b" stroke-width="4"/>
+<rect x="18" y="52" width="168" height="30" fill="#f97316"/>
+<text x="102" y="73" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">편의점</text>
+<g id="shelfItems"></g>
+<line x1="26" y1="132" x2="178" y2="132" stroke="#fdba74" stroke-width="5"/>
+<line x1="26" y1="188" x2="178" y2="188" stroke="#fdba74" stroke-width="5"/>
+</g>
+<!-- 냉장고 -->
+<g>
+<rect x="466" y="52" width="156" height="196" rx="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="4"/>
+<rect x="466" y="52" width="156" height="30" fill="#0284c7"/>
+<text x="544" y="73" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">음료 · 디저트</text>
+<g id="fridgeItems"></g>
+<line x1="474" y1="140" x2="614" y2="140" stroke="#7dd3fc" stroke-width="5"/>
+<line x1="474" y1="196" x2="614" y2="196" stroke="#7dd3fc" stroke-width="5"/>
+</g>
+<!-- 계산대 -->
+<g>
+<rect x="196" y="216" width="92" height="52" rx="6" fill="#a8a29e"/>
+<rect x="206" y="188" width="52" height="34" rx="4" fill="#111827"/>
+<rect x="211" y="193" width="42" height="24" fill="#a7f3d0"/>
+<text x="242" y="252" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">계산대</text>
+</g>
+<!-- 카메라 -->
+<g>
+<rect x="356" y="196" width="54" height="36" rx="7" fill="#111827"/>
+<circle cx="383" cy="214" r="11" fill="#374151"/><circle cx="383" cy="214" r="6" fill="#60a5fa"/>
+<circle id="recDot" cx="402" cy="204" r="4" fill="#6b7280"/>
+<line x1="383" y1="232" x2="364" y2="292" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+<line x1="383" y1="232" x2="402" y2="292" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+<line x1="383" y1="232" x2="383" y2="292" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+</g>
+<!-- 소영 캐릭터 -->
+<g id="soyoung">
+<ellipse cx="320" cy="332" rx="86" ry="12" fill="#f59e0b" opacity=".35"/>
+<path d="M272 268 Q320 238 368 268 L378 330 L262 330 Z" fill="#ec4899"/>
+<path d="M272 268 Q320 238 368 268 L372 292 Q320 268 268 292 Z" fill="#f9a8d4"/>
+<g id="armL"><path d="M278 272 Q244 292 238 316" stroke="#fbbf24" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M278 272 Q258 284 250 298" stroke="#ec4899" stroke-width="20" fill="none" stroke-linecap="round"/></g>
+<g id="armR"><path d="M362 272 Q396 292 402 316" stroke="#fbbf24" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M362 272 Q382 284 390 298" stroke="#ec4899" stroke-width="20" fill="none" stroke-linecap="round"/></g>
+<circle cx="320" cy="196" r="56" fill="#fde68a"/>
+<path d="M262 198 Q258 118 320 116 Q382 118 378 198 Q384 252 366 262 Q374 196 356 160 Q320 138 284 160 Q266 196 274 262 Q256 252 262 198Z" fill="#78350f"/>
+<circle cx="320" cy="122" r="17" fill="#78350f"/><circle cx="320" cy="122" r="8" fill="#ec4899"/>
+<circle cx="298" cy="196" r="6" fill="#1f2937"/><circle cx="342" cy="196" r="6" fill="#1f2937"/>
+<circle cx="300" cy="194" r="2" fill="#fff"/><circle cx="344" cy="194" r="2" fill="#fff"/>
+<ellipse cx="282" cy="216" rx="11" ry="7" fill="#fda4af" opacity=".8"/>
+<ellipse cx="358" cy="216" rx="11" ry="7" fill="#fda4af" opacity=".8"/>
+<ellipse id="mouth" cx="320" cy="222" rx="11" ry="8" fill="#be123c"/>
+<path d="M292 178 Q298 172 306 178 M334 178 Q342 172 348 178" stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<g id="hearts"></g>
+<!-- 먹방 테이블 -->
+<g>
+<rect x="212" y="306" width="216" height="18" rx="8" fill="#92400e"/>
+<rect x="232" y="324" width="14" height="30" fill="#78350f"/><rect x="394" y="324" width="14" height="30" fill="#78350f"/>
+<g id="tableFoods"></g>
+</g>
+</svg>
+<div class="sceneMsg" id="sceneMsg">쟁반에 음식을 담아 방송을 준비해요!</div>
+</div>
+
+<div class="stats">
+<div class="stat"><b id="stBudget">15,000원</b><span>남은 예산</span></div>
+<div class="stat"><b id="stViewers">0</b><span>시청자</span></div>
+<div class="stat"><b id="stLikes">0</b><span>좋아요</span></div>
+<div class="stat"><b id="stFull">0%</b><span>배부름</span></div>
+</div>
+<div class="best" id="bestLine"></div>
+
+<div class="livebar" id="livebar">
+<div class="top"><span class="liveDot">● LIVE</span><span>소영이의 편의점 먹방</span><span class="time" id="timeLeft">1:30</span></div>
+<div class="track"><div class="fill" id="timeFill"></div></div>
+<div style="font-size:13px">배부름 <span id="fullText">0%</span> — 배가 부를수록 천천히 먹어요. 무리하지 마세요!</div>
+<div class="track"><div class="fill full" id="fullFill"></div></div>
+<div class="timing"><div class="bar"><div class="good"></div><div class="sweet"></div><div class="needle" id="needle"></div></div>
+<p>바늘이 초록 구간에 올 때 음식을 누르면 “꿀맛!” 보너스</p></div>
+<div class="rowline">
+<button id="pauseBtn">일시정지</button>
+<button id="speed1" class="on">1배속</button>
+<button id="speed2">2배속</button>
+<button id="endBtn">방송 마치기</button>
+</div>
+</div>
+
+<div class="result" id="result">
+<h2 id="resultTitle">방송 종료!</h2>
+<div id="resultGrade" style="font-size:19px;font-weight:900;color:#c2410c"></div>
+<table>
+<tr><td>최종 시청자</td><td id="rViewers"></td></tr>
+<tr><td>좋아요</td><td id="rLikes"></td></tr>
+<tr><td>먹은 음식</td><td id="rEaten"></td></tr>
+<tr><td>찾은 꿀조합</td><td id="rCombos"></td></tr>
+<tr><td>배부름</td><td id="rFull"></td></tr>
+</table>
+<div class="btns"><button id="copyBtn">결과 복사하기</button><button id="againBtn" class="ghost">다시 하기</button></div>
+<p class="hint" id="copyMsg" style="margin-top:8px"></p>
+</div>
+
+<div class="card" id="shopCard">
+<h2>1. 편의점에서 음식 고르기</h2>
+<p class="hint">음식을 누르면 쟁반에 담겨요. 꿀조합 힌트: 컵라면+삼각김밥, 떡볶이+핫바, 치킨+음료, 아이스크림+디저트, 김밥+만두</p>
+<div class="foods" id="foodGrid"></div>
+<h2 style="margin-top:16px">내 쟁반 <span id="trayTotal" style="color:#ea580c"></span></h2>
+<div id="trayList"><p class="hint">아직 비어 있어요. 맛있는 걸 골라보세요!</p></div>
+<button class="big" id="startBtn" disabled>방송 시작하기</button>
+</div>
+
+<div class="card" id="eatCard" style="display:none">
+<h2>2. 눌러서 먹기</h2>
+<p class="hint">쟁반 위 음식을 눌러 한 입씩 먹어요. 타이밍이 좋으면 시청자와 좋아요가 더 늘어요.</p>
+<div class="eatGrid" id="eatGrid"></div>
+</div>
+
+<div class="card">
+<h2>실시간 댓글</h2>
+<div class="comments" id="comments"><p class="hint">방송을 시작하면 댓글이 올라와요.</p></div>
+</div>
+
+<a class="back" href="https://idont82.github.io/claw-shop-game.html">인형뽑기 가게 운영 게임도 해보기</a>
+</div>
+
+<script>
+//PURE-START
+var BUDGET=15000, GAME_SECONDS=90;
+var FOODS=[
+{id:'triangle',name:'삼각김밥',price:1500,taste:7,full:14,color:'#14532d',shape:'triangle'},
+{id:'ramen',name:'컵라면',price:1800,taste:9,full:20,color:'#dc2626',shape:'cup'},
+{id:'tteok',name:'떡볶이',price:3500,taste:10,full:24,color:'#ea580c',shape:'bowl'},
+{id:'hotbar',name:'핫바',price:2000,taste:8,full:15,color:'#b45309',shape:'stick'},
+{id:'gimbap',name:'김밥',price:3200,taste:8,full:22,color:'#166534',shape:'roll'},
+{id:'chicken',name:'치킨',price:5900,taste:12,full:30,color:'#d97706',shape:'drum'},
+{id:'ice',name:'아이스크림',price:1500,taste:9,full:8,color:'#f9a8d4',shape:'cone'},
+{id:'drink',name:'음료',price:1700,taste:6,full:6,color:'#0284c7',shape:'can'},
+{id:'dessert',name:'디저트',price:2800,taste:10,full:12,color:'#a21caf',shape:'cake'},
+{id:'mandu',name:'만두',price:3000,taste:9,full:20,color:'#f59e0b',shape:'mandu'},
+{id:'sandwich',name:'샌드위치',price:2900,taste:7,full:17,color:'#65a30d',shape:'sand'},
+{id:'snack',name:'과자',price:1600,taste:7,full:9,color:'#7c3aed',shape:'bag'}
+];
+var COMBOS=[
+{pair:['ramen','triangle'],name:'라면 국물에 삼각김밥 꿀조합',bonus:320},
+{pair:['tteok','hotbar'],name:'떡볶이 국물에 핫바 찍먹 꿀조합',bonus:340},
+{pair:['chicken','drink'],name:'치킨에 음료 꿀조합',bonus:380},
+{pair:['ice','dessert'],name:'아이스크림 디저트 꿀조합',bonus:300},
+{pair:['gimbap','mandu'],name:'김밥에 만두 꿀조합',bonus:300}
+];
+function foodById(id){for(var i=0;i<FOODS.length;i++)if(FOODS[i].id===id)return FOODS[i];return null;}
+function trayTotal(tray){return tray.reduce(function(s,id){return s+foodById(id).price;},0);}
+function bitesFor(food){return Math.max(2,Math.round(food.full/7));}
+function timingQuality(pos){ // pos 0..100, sweet 40..60
+  if(pos>=40&&pos<=60)return{label:'꿀맛!',mult:2.2};
+  if(pos>=25&&pos<=75)return{label:'맛있어요!',mult:1.4};
+  return{label:'냠냠',mult:1};
+}
+function chewCooldown(full){return full>=90?1100:full>=70?700:350;}
+function newlyFoundCombos(bittenIds,foundNames){
+  var out=[];
+  COMBOS.forEach(function(c){
+    if(foundNames.indexOf(c.name)>=0)return;
+    if(bittenIds.indexOf(c.pair[0])>=0&&bittenIds.indexOf(c.pair[1])>=0)out.push(c);
+  });
+  return out;
+}
+function gradeFor(viewers,likes,eaten){
+  var score=viewers+likes*2+eaten*80;
+  if(score>=4200)return'전설의 편의점 먹방러';
+  if(score>=2800)return'인기 먹방 방송인';
+  if(score>=1700)return'동네 편의점 스타';
+  if(score>=900)return'성장하는 먹방러';
+  if(score>=350)return'편의점 먹방 새내기';
+  return'편의점 먹방 신입';
+}
+//PURE-END
+
+function iconSVG(f,size){
+  var c=f.color,s=size||54;
+  var inner='';
+  if(f.shape==='triangle')inner='<polygon points="27,6 48,44 6,44" fill="#1f2937"/><polygon points="27,14 40,38 14,38" fill="#fff"/><circle cx="27" cy="32" r="6" fill="'+c+'"/>';
+  else if(f.shape==='cup')inner='<path d="M12 14 L42 14 L38 46 L16 46Z" fill="#fff" stroke="'+c+'" stroke-width="3"/><rect x="10" y="8" width="34" height="8" rx="3" fill="'+c+'"/><path d="M20 26 q7-6 14 0" stroke="#f59e0b" stroke-width="4" fill="none"/>';
+  else if(f.shape==='bowl')inner='<path d="M6 24 L48 24 Q44 46 27 46 Q10 46 6 24Z" fill="'+c+'"/><ellipse cx="27" cy="24" rx="21" ry="6" fill="#fdba74"/><circle cx="18" cy="22" r="5" fill="#fff"/><circle cx="30" cy="21" r="5" fill="#fff"/><circle cx="39" cy="23" r="4" fill="#65a30d"/>';
+  else if(f.shape==='stick')inner='<line x1="27" y1="30" x2="27" y2="50" stroke="#92400e" stroke-width="4"/><rect x="17" y="5" width="20" height="28" rx="10" fill="'+c+'"/><path d="M20 13 q7 5 14 0 M20 22 q7 5 14 0" stroke="#fde68a" stroke-width="3" fill="none"/>';
+  else if(f.shape==='roll')inner='<circle cx="18" cy="28" r="13" fill="#14532d"/><circle cx="18" cy="28" r="9" fill="#fff"/><circle cx="18" cy="28" r="4" fill="#f97316"/><circle cx="38" cy="28" r="13" fill="#14532d"/><circle cx="38" cy="28" r="9" fill="#fff"/><circle cx="38" cy="28" r="4" fill="#65a30d"/>';
+  else if(f.shape==='drum')inner='<ellipse cx="24" cy="22" rx="16" ry="14" fill="'+c+'" transform="rotate(-25 24 22)"/><line x1="34" y1="32" x2="44" y2="44" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="46" cy="46" r="5" fill="#fff" stroke="#d1d5db"/>';
+  else if(f.shape==='cone')inner='<polygon points="16,26 38,26 27,50" fill="#d97706"/><circle cx="27" cy="19" r="13" fill="'+c+'"/><circle cx="27" cy="10" r="4" fill="#dc2626"/>';
+  else if(f.shape==='can')inner='<rect x="16" y="7" width="22" height="40" rx="5" fill="'+c+'"/><rect x="16" y="20" width="22" height="12" fill="#fff" opacity=".85"/><ellipse cx="27" cy="9" rx="9" ry="3" fill="#d1d5db"/>';
+  else if(f.shape==='cake')inner='<rect x="9" y="26" width="36" height="18" rx="3" fill="#fbcfe8"/><rect x="9" y="26" width="36" height="7" fill="'+c+'"/><circle cx="27" cy="19" r="7" fill="#dc2626"/><path d="M27 12 q4-6 9-5" stroke="#65a30d" stroke-width="3" fill="none"/>';
+  else if(f.shape==='mandu')inner='<path d="M8 36 Q10 16 27 15 Q44 16 46 36 Q27 44 8 36Z" fill="#fef3c7" stroke="'+c+'" stroke-width="3"/><path d="M16 22 q4 5 0 9 M27 20 q4 5 0 10 M38 22 q4 5 0 9" stroke="'+c+'" stroke-width="3" fill="none"/>';
+  else if(f.shape==='sand')inner='<polygon points="8,42 46,42 46,14" fill="#fde68a"/><polygon points="8,42 46,14 8,14" fill="#fff7ed"/><path d="M8 36 L40 36" stroke="'+c+'" stroke-width="5"/>';
+  else inner='<rect x="13" y="8" width="28" height="38" rx="5" fill="'+c+'"/><rect x="13" y="8" width="28" height="7" fill="#000" opacity=".18"/><circle cx="27" cy="29" r="9" fill="#fff" opacity=".9"/>';
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 54 54" aria-hidden="true">'+inner+'</svg>';
+}
+
+var tray=[], phase='shop', viewers=0, likes=0, full=0, timeLeft=GAME_SECONDS, speed=1, paused=false;
+var eatItems=[], bittenIds=[], foundCombos=[], timerId=null, needlePos=0, needleDir=1, needleId=null, chewing=false, eatenCount=0;
+var $=function(id){return document.getElementById(id);};
+function fmt(n){return n.toLocaleString('ko-KR');}
+function msg(t){$('sceneMsg').textContent=t;}
+function renderStats(){
+  $('stBudget').textContent=fmt(BUDGET-trayTotal(tray))+'원';
+  $('stViewers').textContent=fmt(Math.round(viewers));
+  $('stLikes').textContent=fmt(Math.round(likes));
+  $('stFull').textContent=Math.min(100,Math.round(full))+'%';
+  $('fullText').textContent=Math.min(100,Math.round(full))+'%';
+  $('fullFill').style.width=Math.min(100,full)+'%';
+}
+function renderBest(){
+  try{var b=JSON.parse(localStorage.getItem('mukbangBest')||'null');
+    $('bestLine').textContent=b?('내 최고 기록: 시청자 '+fmt(b.viewers)+'명 · 좋아요 '+fmt(b.likes)+'개 ('+b.grade+')'):'';
+  }catch(e){}
+}
+function renderShop(){
+  var grid=$('foodGrid');grid.innerHTML='';
+  FOODS.forEach(function(f){
+    var b=document.createElement('button');b.className='food';
+    b.innerHTML=iconSVG(f)+'<span class="nm">'+f.name+'</span><span class="pr">'+fmt(f.price)+'원</span><span class="meta">맛 '+f.taste+' · 배부름 '+f.full+'</span>';
+    b.disabled=phase!=='shop'||trayTotal(tray)+f.price>BUDGET||tray.length>=10;
+    b.onclick=function(){tray.push(f.id);msg(f.name+'을(를) 쟁반에 담았어요!');renderShop();};
+    grid.appendChild(b);
+  });
+  var list=$('trayList');
+  if(!tray.length){list.innerHTML='<p class="hint">아직 비어 있어요. 맛있는 걸 골라보세요!</p>';}
+  else{
+    list.innerHTML='';
+    tray.forEach(function(id,i){
+      var f=foodById(id),row=document.createElement('div');row.className='trayItem';
+      row.innerHTML=iconSVG(f,34)+'<span class="grow">'+f.name+'</span><b>'+fmt(f.price)+'원</b>';
+      var del=document.createElement('button');del.textContent='빼기';
+      del.onclick=function(){tray.splice(i,1);renderShop();};
+      row.appendChild(del);list.appendChild(row);
+    });
+  }
+  $('trayTotal').textContent=tray.length?('· 합계 '+fmt(trayTotal(tray))+'원'):'';
+  $('startBtn').disabled=!tray.length;
+  renderTable();renderStats();
+}
+function renderTable(){
+  var g=$('tableFoods');g.innerHTML='';
+  var ids=phase==='live'||phase==='done'?eatItems.filter(function(e){return e.bitesLeft>0;}).map(function(e){return e.id;}):tray;
+  ids.slice(0,6).forEach(function(id,i){
+    var f=foodById(id);
+    var el=document.createElementNS('http://www.w3.org/2000/svg','g');
+    el.setAttribute('transform','translate('+(222+i*34)+',262) scale(0.72)');
+    el.innerHTML=iconSVG(f,54).replace(/<\/?svg[^>]*>/g,'');
+    g.appendChild(el);
+  });
+}
+function addComment(text,special){
+  var box=$('comments');
+  if(box.querySelector('.hint'))box.innerHTML='';
+  var names=['별빛이','냠냠친구','편의점단골','구름이','맛탐험가','주말요리사','간식러버'];
+  var d=document.createElement('div');d.className='comment'+(special?' special':'');
+  d.innerHTML='<b>'+names[Math.floor(Math.random()*names.length)]+'</b> '+text;
+  box.prepend(d);
+  while(box.children.length>5)box.removeChild(box.lastChild);
+}
+var COMMENTS=['맛있게 먹는 모습 보기 좋아요!','그 조합 궁금했는데 잘 보네요','편의점 신메뉴 같아요','소리까지 맛있어 보여요','천천히 맛있게 드세요','쟁반 구성이 알차네요','다음엔 어떤 조합일까요?','보기만 해도 기분 좋아요'];
+function spawnHearts(){
+  var g=$('hearts');
+  for(var i=0;i<3;i++){
+    var t=document.createElementNS('http://www.w3.org/2000/svg','path');
+    var x=290+Math.random()*70,y=150+Math.random()*20;
+    t.setAttribute('d','M'+x+' '+y+' c-6-10-22-4-16 7 c3 7 10 10 16 16 c6-6 13-9 16-16 c6-11-10-17-16-7z');
+    t.setAttribute('fill','#ec4899');t.setAttribute('class','heart');
+    g.appendChild(t);
+    (function(el){setTimeout(function(){el.remove();},1250);})(t);
+  }
+}
+function renderEat(){
+  var grid=$('eatGrid');grid.innerHTML='';
+  eatItems.forEach(function(e,idx){
+    var f=foodById(e.id),b=document.createElement('button');b.className='eatBtn'+(e.bitesLeft<=0?' done':'');
+    b.innerHTML=iconSVG(f)+'<span class="nm">'+f.name+'</span><span class="bites">'+(e.bitesLeft>0?('남은 한 입 '+e.bitesLeft):'다 먹었어요!')+'</span>';
+    b.disabled=e.bitesLeft<=0||chewing||paused||phase!=='live';
+    b.onclick=function(){takeBite(idx);};
+    grid.appendChild(b);
+  });
+  renderTable();
+}
+function takeBite(idx){
+  if(phase!=='live'||paused||chewing)return;
+  var e=eatItems[idx],f=foodById(e.id);
+  if(e.bitesLeft<=0)return;
+  chewing=true;
+  document.querySelector('.scene').classList.add('chewing');
+  var q=timingQuality(needlePos);
+  e.bitesLeft--;e.bitesTaken++;
+  if(bittenIds.indexOf(f.id)<0)bittenIds.push(f.id);
+  full=Math.min(100,full+f.full/bitesFor(f));
+  var gain=Math.round((f.taste*6+Math.random()*30)*q.mult);
+  viewers+=gain;likes+=Math.round(f.taste*q.mult+Math.random()*8);
+  msg(f.name+' 한 입! '+q.label+' 시청자 +'+gain+'명');
+  if(q.mult>=2.2){spawnHearts();addComment('꿀맛 타이밍! 표정이 말해주네요');}
+  else if(Math.random()<0.45)addComment(COMMENTS[Math.floor(Math.random()*COMMENTS.length)]);
+  var fresh=newlyFoundCombos(bittenIds,foundCombos);
+  fresh.forEach(function(c){
+    foundCombos.push(c.name);viewers+=c.bonus;likes+=60;
+    addComment(c.name+' 발견! 시청자가 몰려와요!',true);
+    msg('꿀조합 발견! '+c.name+' 시청자 +'+c.bonus+'명');
+    spawnHearts();
+  });
+  if(e.bitesLeft===0){eatenCount++;addComment(f.name+' 완식! 잘 먹었어요');}
+  renderStats();renderEat();
+  setTimeout(function(){
+    chewing=false;
+    document.querySelector('.scene').classList.remove('chewing');
+    if(phase!=='live')return;
+    if(full>=100){endGame('배가 불러서 방송을 마쳤어요');return;}
+    if(eatItems.every(function(x){return x.bitesLeft<=0;})){endGame('쟁반을 깨끗이 비웠어요!');return;}
+    renderEat();
+  },chewCooldown(full));
+}
+function tick(){
+  if(paused||phase!=='live')return;
+  timeLeft-=0.25*speed;
+  viewers+=Math.random()*4*speed;
+  if(Math.random()<0.12*speed)addComment(COMMENTS[Math.floor(Math.random()*COMMENTS.length)]);
+  if(timeLeft<=0){timeLeft=0;renderTime();endGame('방송 시간이 끝났어요');return;}
+  renderTime();renderStats();
+}
+function renderTime(){
+  var s=Math.ceil(timeLeft);
+  $('timeLeft').textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
+  $('timeFill').style.width=(timeLeft/GAME_SECONDS*100)+'%';
+}
+function startGame(){
+  if(!tray.length)return;
+  phase='live';viewers=12;likes=0;full=0;timeLeft=GAME_SECONDS;speed=1;paused=false;
+  bittenIds=[];foundCombos=[];eatenCount=0;chewing=false;
+  eatItems=tray.map(function(id){return{id:id,bitesLeft:bitesFor(foodById(id)),bitesTaken:0};});
+  $('shopCard').style.display='none';$('eatCard').style.display='block';
+  $('livebar').classList.add('on');$('result').classList.remove('on');
+  $('comments').innerHTML='';
+  $('recDot').setAttribute('fill','#dc2626');
+  $('speed1').classList.add('on');$('speed2').classList.remove('on');$('pauseBtn').textContent='일시정지';
+  msg('방송 시작! 음식을 눌러 먹어보세요!');
+  addComment('방송 시작했네요! 반가워요');
+  renderTime();renderStats();renderEat();
+  clearInterval(timerId);timerId=setInterval(tick,250);
+  clearInterval(needleId);
+  needleId=setInterval(function(){
+    if(paused||phase!=='live')return;
+    needlePos+=needleDir*2.2*speed;
+    if(needlePos>=100){needlePos=100;needleDir=-1;}
+    if(needlePos<=0){needlePos=0;needleDir=1;}
+    $('needle').style.left='calc('+needlePos+'% - 2px)';
+  },30);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function endGame(reason){
+  if(phase!=='live')return;
+  phase='done';clearInterval(timerId);clearInterval(needleId);
+  document.querySelector('.scene').classList.remove('chewing');
+  $('recDot').setAttribute('fill','#6b7280');
+  var grade=gradeFor(Math.round(viewers),Math.round(likes),eatenCount);
+  $('resultTitle').textContent=reason;
+  $('resultGrade').textContent='등급: '+grade;
+  $('rViewers').textContent=fmt(Math.round(viewers))+'명';
+  $('rLikes').textContent=fmt(Math.round(likes))+'개';
+  $('rEaten').textContent=eatenCount+'개';
+  $('rCombos').textContent=foundCombos.length?foundCombos.join(', '):'없음';
+  $('rFull').textContent=Math.round(full)+'%';
+  $('result').classList.add('on');$('eatCard').style.display='none';$('livebar').classList.remove('on');
+  msg('방송 종료! 수고했어요, 소영이!');
+  addComment('오늘 방송도 즐거웠어요. 다음에 또 만나요!');
+  try{
+    var prev=JSON.parse(localStorage.getItem('mukbangBest')||'null');
+    if(!prev||viewers>prev.viewers)localStorage.setItem('mukbangBest',JSON.stringify({viewers:Math.round(viewers),likes:Math.round(likes),grade:grade}));
+  }catch(e){}
+  renderBest();renderStats();renderTable();
+  $('result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetGame(){
+  phase='shop';tray=[];viewers=0;likes=0;full=0;eatItems=[];foundCombos=[];bittenIds=[];eatenCount=0;
+  $('result').classList.remove('on');$('shopCard').style.display='block';$('eatCard').style.display='none';
+  $('comments').innerHTML='<p class="hint">방송을 시작하면 댓글이 올라와요.</p>';
+  msg('쟁반에 음식을 담아 방송을 준비해요!');
+  renderShop();
+}
+// 장면 장식: 선반·냉장고 음식 그림
+(function decorate(){
+  var shelf=['triangle','ramen','snack','gimbap','hotbar','mandu'],fridge=['drink','ice','dessert','drink','ice','dessert'];
+  function fill(id,ids,x0,y0){
+    var g=$(id);
+    ids.forEach(function(fid,i){
+      var el=document.createElementNS('http://www.w3.org/2000/svg','g');
+      el.setAttribute('transform','translate('+(x0+(i%3)*48)+','+(y0+Math.floor(i/3)*56)+') scale(0.8)');
+      el.innerHTML=iconSVG(foodById(fid),54).replace(/<\/?svg[^>]*>/g,'');
+      g.appendChild(el);
+    });
+  }
+  fill('shelfItems',shelf,34,86);fill('fridgeItems',fridge,482,86);
+})();
+$('startBtn').onclick=startGame;
+$('againBtn').onclick=resetGame;
+$('endBtn').onclick=function(){endGame('방송을 마쳤어요');};
+$('pauseBtn').onclick=function(){paused=!paused;$('pauseBtn').textContent=paused?'계속하기':'일시정지';msg(paused?'잠시 쉬는 중이에요':'방송 계속!');renderEat();};
+$('speed1').onclick=function(){speed=1;$('speed1').classList.add('on');$('speed2').classList.remove('on');};
+$('speed2').onclick=function(){speed=2;$('speed2').classList.add('on');$('speed1').classList.remove('on');};
+$('copyBtn').onclick=function(){
+  var text='나는 소영이냐? 편의점 먹방 게임 결과: 시청자 '+fmt(Math.round(viewers))+'명, 좋아요 '+fmt(Math.round(likes))+'개, 등급 '+gradeFor(Math.round(viewers),Math.round(likes),eatenCount)+' https://idont82.github.io/convenience-mukbang-game.html';
+  function done(){$('copyMsg').textContent='결과가 복사됐어요. 친구들에게 붙여넣어 자랑해보세요!';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){$('copyMsg').textContent=text;});}
+  else{$('copyMsg').textContent=text;}
+};
+renderBest();renderShop();
+</script>
+</body>
+</html>
