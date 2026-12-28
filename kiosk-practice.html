@@ -141,7 +141,7 @@ var CATS=[
  {t:'언제 가세요?',s:'출발 날짜를 눌러주세요.',type:'single',key:'출발 날짜',opts:[['오늘'],['내일'],['이번 주말']]},
  {t:'몇 시 기차를 타세요?',s:'출발 시간을 눌러주세요. 금액은 연습용 운임입니다.',type:'single',key:'출발 시간',opts:[['오전 9:00','KTX',59800],['오전 10:30','KTX',59800],['오후 1:00','KTX',59800],['오후 3:30','새마을호',42600],['오후 6:00','KTX',59800],['오후 8:00','무궁화호',28600]]},
  {t:'좌석 등급을 골라주세요',s:'일반실이 보통 좌석입니다.',type:'single',key:'좌석 등급',opts:[['일반실','추가 요금 없음',0],['특실','넓은 좌석 · 할인 대상 아님',21000]]},
- {t:'누가 가세요? 승객 구분을 맞춰주세요',s:'해당하는 구분마다 + 버튼으로 인원을 맞춰주세요. 경로석·어린이 표는 여기서 고릅니다.',type:'passengers',key:'승객',opts:[['일반','할인 없음',0],['경로 우대','만 65세 이상 · 운임 30% 할인',0.3],['어린이','만 6~12세 · 운임 50% 할인',0.5],['장애인','복지카드 지참 · 연습용 30% 할인',0.3]],note:'실제 코레일에서 경로 할인은 KTX·새마을호는 평일(주말·공휴일 제외), 무궁화호는 요일 제한 없이 운임의 30%입니다. 이 연습에서는 평일 기준으로 계산합니다. 할인 표로 탈 때는 신분증을 꼭 챙기세요.'},
+ {t:'누가 가세요? 승객 구분을 맞춰주세요',s:'해당하는 구분마다 + 버튼으로 인원을 맞춰주세요. 경로석·어린이 표는 여기서 고릅니다.',type:'passengers',key:'승객',opts:[['일반','할인 없음',0],['경로 우대','만 65세 이상 · 운임 30% 할인',0.3],['어린이','만 6~12세 · 운임 50% 할인',0.5],['장애인','복지카드 지참 · 연습용 30% 할인',0.3]],note:'실제 코레일에서 경로 할인은 KTX·새마을호는 평일(주말·공휴일 제외), 무궁화호는 요일 제한 없이 운임의 30%입니다. 이 연습에서는 오늘·내일은 평일로 보고 계산하고, 이번 주말을 고르면 KTX·새마을호 경로 할인은 적용하지 않습니다. 할인 표로 탈 때는 신분증을 꼭 챙기세요.'},
  {t:'좌석 위치는 어디가 좋으세요?',s:'창가·복도 중 골라주세요. 상관없으면 자동 배정을 누르세요.',type:'single',key:'좌석 위치',opts:[['창가'],['복도'],['상관없음 (자동 배정)']]}
 ]},
 {id:'coffee',emoji:'☕',name:'커피 주문',desc:'메뉴·온도·옵션',steps:[
@@ -180,13 +180,13 @@ var CATS=[
  {t:'처음 오셨나요?',s:'해당하는 것을 눌러주세요.',type:'single',key:'접수 종류',opts:[['처음 방문 (초진)'],['다시 방문 (재진)'],['예약하고 왔어요']]},
  {t:'본인 확인은 어떻게 하시겠어요?',s:'실제 병원에서는 주민등록번호나 휴대폰 번호를 입력합니다. 여기서는 버튼만 눌러보세요. 번호는 입력하지 않습니다.',type:'single',key:'본인 확인',opts:[['주민등록번호로 확인'],['휴대폰 번호로 확인'],['진료카드로 확인']]},
  {t:'진료 순서를 받으시겠어요?',s:'번호표를 받는 단계입니다.',type:'single',key:'대기번호',opts:[['번호표 받기','대기 3번째',0]]},
- {t:'필요한 서류가 있나요?',s:'없으면 그냥 다음을 눌러주세요.',type:'multi',key:'서류',opts:[['처방전 받기','',0],['진료확인서','',0],['영수증','',0]]},
+ {t:'필요한 서류가 있나요?',s:'진료가 끝난 뒤 수납할 때 받는 서류입니다. 없으면 그냥 다음을 눌러주세요.',type:'multi',key:'서류',opts:[['처방전 받기','',0],['진료확인서','',0],['영수증','',0]]},
  {t:'진료비를 확인해 주세요',s:'연습용 금액입니다. 실제 금액은 병원에서 안내합니다. 다음 단계에서 결제 방법을 고릅니다.',type:'single',key:'진료비',opts:[['진료비 확인','연습용 금액',8500]]}
 ]},
 {id:'parking',emoji:'🅿️',name:'주차 요금 정산',desc:'차량번호·요금·결제',steps:[
  {t:'차량번호 뒤 4자리를 골라주세요',s:'연습용 번호입니다. 내 차 번호라고 생각하고 눌러주세요.',type:'single',key:'차량번호',opts:[['1234'],['5678'],['9012'],['3456']]},
  {t:'내 차가 맞나요?',s:'주차 시간과 요금을 확인해 주세요.',type:'single',key:'주차 요금',opts:[['맞습니다','2시간 10분 주차',4000],['아닙니다','처음으로 돌아가기',0]]},
- {t:'할인이 있나요?',s:'없으면 할인 없음을 눌러주세요.',type:'single',key:'할인',opts:[['할인 없음','',0],['매장 이용 할인','1시간 무료',-2000],['경차 할인','50% 할인',-2000]]}
+ {t:'할인이 있나요?',s:'없으면 할인 없음을 눌러주세요.',type:'single',key:'할인',opts:[['할인 없음','',0],['매장 이용 할인','1시간 무료 · 2,000원 할인',-2000],['경차 할인','50% · 2,000원 할인',-2000]]}
 ]},
 {id:'store',emoji:'🏪',name:'편의점 셀프계산',desc:'물건 담기·봉투·결제',steps:[
  {t:'계산할 물건을 눌러주세요',s:'바코드를 찍는 대신 물건을 누르는 연습입니다. 여러 개 골라도 됩니다. 같은 물건은 1개씩만 담기는 연습입니다.',type:'multi',key:'물건',opts:[['생수','',900],['삼각김밥','',1500],['컵라면','',1800],['우유','',1600],['과자','',1700],['커피 캔','',1300]]},
@@ -210,6 +210,8 @@ function renderHome(){
 }
 function startCat(c){
   state={cat:c,step:0,sel:{},qty:{},pax:{},seats:[],phase:'steps',payMethod:null};
+  c.steps.forEach(function(st){if(st.type==='passengers'){state.pax[st.key]={};state.pax[st.key][st.opts[0][0]]=1;}});
+  $('btnNext').disabled=false;$('btnBack').disabled=false;$('btnCancel').disabled=false;
   $('home').classList.add('hidden');$('flow').classList.remove('hidden');
   renderStep();window.scrollTo(0,0);
 }
@@ -227,26 +229,39 @@ function selectionsList(){
     if(st.type==='single'&&state.sel[st.key]){
       var o=state.sel[st.key],price=o[2]||0;
       if(state.cat.id==='burger'&&st.key==='음료'&&state.sel['세트 여부']&&state.sel['세트 여부'][0]==='단품만'&&o[0]!=='음료 없음')price=2000+(o[2]||0);
-      rows.push([st.key,o[0],price]);
-      if(st.key==='출발 시간'||st.key==='상영 시간')ticketPrice=o[2]||0;
+      var isTicket=(st.key==='출발 시간'||st.key==='상영 시간');
+      rows.push([st.key,o[0],price,isTicket?'ticket':'per']);
+      if(isTicket)ticketPrice=o[2]||0;
       else extraPer+=price;
     }else if(st.type==='multi'&&state.sel[st.key]&&state.sel[st.key].length){
-      state.sel[st.key].forEach(function(o){rows.push([st.key,o[0],o[2]||0]);if(o[3]==='once')extraOnce+=o[2]||0;else extraPer+=o[2]||0;});
+      state.sel[st.key].forEach(function(o){rows.push([st.key,o[0],o[2]||0,o[3]==='once'?'once':'per']);if(o[3]==='once')extraOnce+=o[2]||0;else extraPer+=o[2]||0;});
     }else if(st.type==='qty'){
-      qty=state.qty[st.key]||1;rows.push([st.key,qty+st.unit,null]);
+      qty=state.qty[st.key]||1;rows.push([st.key,qty+st.unit,null,'none']);
     }else if(st.type==='passengers'){
       var m=state.pax[st.key]||{},parts=[];
       qty=paxTotal(st);fareFactor=0;
-      st.opts.forEach(function(o){var n=m[o[0]]||0;if(n){parts.push(o[0]+' '+n+'명');fareFactor+=n*(1-(o[2]||0));}});
-      rows.push([st.key,parts.length?parts.join(', '):'아직 안 고름',null]);
+      var weekend=state.cat.id==='train'&&state.sel['출발 날짜']&&state.sel['출발 날짜'][0]==='이번 주말';
+      var trainType=state.sel['출발 시간']?state.sel['출발 시간'][1]:'';
+      st.opts.forEach(function(o){
+        var n=m[o[0]]||0;if(!n)return;
+        var disc=o[2]||0,label=o[0]+' '+n+'명';
+        if(weekend&&o[0]==='경로 우대'&&trainType!=='무궁화호'){disc=0;label+=' (주말이라 경로 할인 없음)';}
+        parts.push(label);fareFactor+=n*(1-disc);
+      });
+      rows.push([st.key,parts.length?parts.join(', '):'아직 안 고름',null,'none']);
     }else if(st.type==='seat'){
-      rows.push([st.key,state.seats.length?state.seats.join(', '):'아직 안 고름',null]);
+      rows.push([st.key,state.seats.length?state.seats.join(', '):'아직 안 고름',null,'none']);
     }
   });
-  var total;
-  if(ticketPrice!==null){total=Math.floor(ticketPrice*(fareFactor===null?qty:fareFactor)/100)*100+extraPer*qty+extraOnce;}
-  else{total=extraPer*qty+extraOnce;}
+  var fareTotal=ticketPrice===null?0:Math.floor(ticketPrice*(fareFactor===null?qty:fareFactor)/100)*100;
+  var total=fareTotal+extraPer*qty+extraOnce;
   if(total<0)total=0;
+  /* 확인 화면의 줄별 금액이 합계와 맞도록 인원·수량을 곱한 금액으로 바꾼다 */
+  rows=rows.map(function(r){
+    if(r[3]==='ticket')return [r[0],r[1]+(qty>1?' ('+qty+'명 운임·관람료 합계)':''),fareTotal];
+    if(r[3]==='per')return [r[0],r[1]+(qty>1&&r[2]?' × '+qty:''),r[2]*qty];
+    return [r[0],r[1],r[2]];
+  });
   return {rows:rows,total:total,qty:qty};
 }
 function updateTotal(){$('totalNow').textContent=won(selectionsList().total);}
@@ -287,8 +302,8 @@ function renderStep(){
     body.appendChild(row);
     var note=document.createElement('p');note.className='guide-sub';note.style.textAlign='center';
     note.textContent=st.unit+' 단위로 골라주세요. (최대 '+st.max+st.unit+')';body.appendChild(note);
-    $('qMinus').onclick=function(){if(state.qty[st.key]>st.min)state.qty[st.key]--;renderStep();};
-    $('qPlus').onclick=function(){if(state.qty[st.key]<st.max)state.qty[st.key]++;renderStep();};
+    $('qMinus').onclick=function(){if(state.qty[st.key]>st.min){state.qty[st.key]--;renderStep();}else showMsg('최소 '+st.min+st.unit+'부터 주문할 수 있습니다.');};
+    $('qPlus').onclick=function(){if(state.qty[st.key]<st.max){state.qty[st.key]++;renderStep();}else showMsg('한 번에 '+st.max+st.unit+'까지만 연습할 수 있습니다.');};
   }else if(st.type==='passengers'){
     if(!state.pax[st.key]){state.pax[st.key]={};state.pax[st.key][st.opts[0][0]]=1;}
     st.opts.forEach(function(o){
@@ -297,7 +312,7 @@ function renderStep(){
       row.innerHTML='<div><b>'+o[0]+'</b><small>'+(o[1]||'')+'</small></div><div class="paxctrl"><button class="qtybtn minus">−</button><div class="paxnum">'+n+'</div><button class="qtybtn">+</button></div>';
       var btns=row.querySelectorAll('button');
       btns[0].onclick=function(){if((state.pax[st.key][o[0]]||0)>0)state.pax[st.key][o[0]]--;renderStep();};
-      btns[1].onclick=function(){if(paxTotal(st)<6)state.pax[st.key][o[0]]=(state.pax[st.key][o[0]]||0)+1;else showMsg('한 번에 6명까지만 연습할 수 있습니다.');renderStep();};
+      btns[1].onclick=function(){if(paxTotal(st)<6){state.pax[st.key][o[0]]=(state.pax[st.key][o[0]]||0)+1;renderStep();}else showMsg('한 번에 6명까지만 연습할 수 있습니다.');};
       body.appendChild(row);
     });
     var tot=document.createElement('p');tot.className='guide-sub';tot.style.textAlign='center';
@@ -345,7 +360,13 @@ function validateStep(){
   if(state.cat.id==='train'&&st.key==='도착역'&&state.sel['출발역']&&state.sel['도착역'][0]===state.sel['출발역'][0])
     return '출발역과 도착역이 같습니다. 다른 역을 골라주세요.';
   if(state.cat.id==='parking'&&st.key==='주차 요금'&&state.sel['주차 요금'][0]==='아닙니다')
-    return '내 차가 아니면 처음으로 돌아가 차량번호를 다시 골라주세요.';
+    return '내 차가 아니면 뒤로 가서 차량번호를 다시 골라주세요.';
+  if(state.cat.id==='burger'&&st.key==='세트 여부'&&state.sel['햄버거']&&state.sel['햄버거'][0]==='감자튀김만'&&state.sel['세트 여부'][0]==='세트')
+    return '감자튀김만 고르셨습니다. 단품만을 골라주세요. 음료는 다음 단계에서 고를 수 있습니다.';
+  if(state.cat.id==='burger'&&st.key==='음료'&&state.sel['세트 여부']&&state.sel['세트 여부'][0]==='세트'&&state.sel['음료'][0]==='음료 없음')
+    return '세트에는 음료가 포함돼 있습니다. 음료를 고르거나, 뒤로 가서 단품만으로 바꿔주세요.';
+  if(state.cat.id==='burger'&&st.key==='추가 옵션'&&state.sel['햄버거']&&state.sel['햄버거'][0]==='감자튀김만'&&(state.sel[st.key]||[]).some(function(o){return o[0]==='양파 빼기'||o[0]==='치즈 추가';}))
+    return '감자튀김만 고르셨습니다. 양파 빼기와 치즈 추가는 햄버거를 고를 때만 됩니다.';
   return '';
 }
 
@@ -369,7 +390,7 @@ function renderPayMethod(){
   $('stepLabel').textContent=state.cat.emoji+' '+state.cat.name+' · 결제 방법 ('+(state.cat.steps.length+2)+'단계 / 전체 '+totalSteps()+'단계)';
   $('progBar').style.width=((state.cat.steps.length+2)/totalSteps()*100)+'%';
   $('guide').textContent='어떻게 결제하시겠어요?';
-  $('guideSub').textContent='실제 키오스크에서는 카드·현금·휴대폰 중 하나를 고릅니다.';
+  $('guideSub').textContent='실제 키오스크에서는 카드·현금·휴대폰 중 하나를 고릅니다. 카드만 되는 키오스크도 많으니 실제 매장에서는 화면 안내를 확인하세요.';
   var grid=document.createElement('div');grid.className='grid';
   [['💳 카드','신용·체크카드'],['💵 현금','지폐·동전'],['📱 휴대폰 간편결제','휴대폰을 대는 방식']].forEach(function(o){
     var b=document.createElement('button');b.className='opt'+(state.payMethod===o[0]?' sel':'');
@@ -399,9 +420,18 @@ function renderReceipt(){
   var no=Math.floor(1000+Math.random()*9000);
   $('stepLabel').textContent=state.cat.emoji+' '+state.cat.name+' · 완료!';
   $('progBar').style.width='100%';
-  $('guide').textContent='🎉 주문이 완료됐습니다 (연습)';
-  $('guideSub').textContent='실제 매장에서는 영수증과 주문번호를 확인하고 기다리면 됩니다.';
-  var html='<div class="receipt"><h3>🧾 연습 영수증</h3><p class="orderno">주문번호 '+no+'</p><table class="review">';
+  var doneMap={
+    train:['🎉 예매가 완료됐습니다 (연습)','실제로는 승차권의 날짜·시간·좌석을 확인하세요. 할인 표는 신분증을 꼭 챙기세요.','예매번호'],
+    bus:['🎉 예매가 완료됐습니다 (연습)','실제로는 승차권의 날짜·시간·좌석을 확인하고, 출발 전에 터미널에 도착하세요.','예매번호'],
+    movie:['🎉 예매가 완료됐습니다 (연습)','실제로는 영화 시간과 좌석을 확인하세요. 매점에서 산 것이 있으면 함께 챙기세요.','예매번호'],
+    hospital:['🎉 수납이 완료됐습니다 (연습)','실제로는 영수증과 처방전을 챙겼는지 확인하세요.','수납 완료'],
+    parking:['🎉 정산이 완료됐습니다 (연습)','실제로는 정산 후 바로 출차하세요. 시간이 지나면 추가 요금이 나올 수 있습니다.','정산 완료'],
+    store:['🎉 계산이 완료됐습니다 (연습)','실제로는 물건과 영수증을 챙겼는지 확인하세요.','주문번호']
+  };
+  var done=doneMap[state.cat.id]||['🎉 주문이 완료됐습니다 (연습)','실제 매장에서는 영수증과 주문번호를 확인하고 기다리면 됩니다.','주문번호'];
+  $('guide').textContent=done[0];
+  $('guideSub').textContent=done[1];
+  var html='<div class="receipt"><h3>🧾 연습 영수증</h3><p class="orderno">'+done[2]+(done[2]==='주문번호'||done[2]==='예매번호'?' '+no:'')+'</p><table class="review">';
   info.rows.forEach(function(r){html+='<tr><td>'+r[0]+'<br><b>'+r[1]+'</b></td><td>'+(r[2]===null?'':(r[2]<0?'-':'')+won(Math.abs(r[2])))+'</td></tr>';});
   html+='<tr><td>결제 방법</td><td>'+(state.payMethod||'💳 카드')+'</td></tr>';
   html+='<tr class="sum"><td>합계</td><td>'+won(info.total)+'</td></tr></table><p style="text-align:center;color:#6b7a8f">실제 결제가 아닌 연습입니다.</p></div>';
@@ -420,8 +450,12 @@ $('btnNext').onclick=function(){
   }else if(state.phase==='review'){renderPayMethod();}
   else if(state.phase==='paymethod'){if(!state.payMethod){showMsg('결제 방법을 먼저 골라주세요.');return;}renderPay();}
   else if(state.phase==='pay'){
-    $('btnNext').disabled=true;$('btnNext').textContent='결제 중입니다… 잠시만 기다려주세요';
-    setTimeout(function(){$('btnNext').disabled=false;renderReceipt();},1200);
+    $('btnNext').disabled=true;$('btnBack').disabled=true;$('btnCancel').disabled=true;
+    $('btnNext').textContent='결제 중입니다… 잠시만 기다려주세요';
+    setTimeout(function(){
+      $('btnNext').disabled=false;$('btnCancel').disabled=false;
+      if(state&&state.phase==='pay')renderReceipt();else $('btnBack').disabled=false;
+    },1200);
   }else if(state.phase==='done'){goHome();}
   window.scrollTo(0,0);
 };
