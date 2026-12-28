@@ -2,232 +2,411 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>나는 소영이냐? 편의점 먹방 게임</title>
-<meta name="description" content="편의점 먹방 게임. 실제 편의점처럼 생긴 통로에서 53가지 편의점 음식을 골라 쟁반에 담고, 90초 방송 동안 꿀조합을 먹으며 시청자와 좋아요를 모아보세요.">
+<meta name="description" content="편의점 먹방 게임. 실제 편의점처럼 생긴 통로에서 53가지 편의점 음식을 골라 쟁반에 담고, 90초 방송 동안 꿀조합을 먹으며 시청자와 좋아요를 모아보세요. 캐릭터 머리·옷·액세서리도 직접 꾸밀 수 있어요.">
 <meta property="og:title" content="나는 소영이냐? 편의점 먹방 게임">
-<meta property="og:description" content="편의점 음식 53종 골라 담고 90초 먹방 방송! 꿀조합을 찾으면 시청자가 몰려와요.">
+<meta property="og:description" content="편의점 음식 53종 골라 담고 90초 먹방 방송! 캐릭터도 직접 꾸며보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://idont82.github.io/convenience-mukbang-game.html">
 <link rel="canonical" href="https://idont82.github.io/convenience-mukbang-game.html">
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRKNJH9Z');</script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#fff7ed;color:#1f2937}
-.wrap{max-width:680px;margin:0 auto;padding:16px 14px 44px}
-h1{font-size:26px;margin:8px 0 4px}.sub{color:#6b7280;margin:0 0 14px;font-size:15px;line-height:1.55}
-.scene{border-radius:18px;overflow:hidden;background:#e5e7eb;box-shadow:0 8px 24px rgba(0,0,0,.28);margin-bottom:12px}
-.scene svg{display:block;width:100%;height:auto}
-.sceneMsg{text-align:center;font-weight:800;font-size:15px;padding:9px 10px 11px;background:#111827;color:#fff;min-height:20px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.stat{background:#fff;border:2px solid #fed7aa;border-radius:14px;padding:9px 4px;text-align:center}
-.stat b{display:block;font-size:16px}.stat span{font-size:11px;color:#9a3412;font-weight:700}
-.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
-.card h2{font-size:18px;margin:0 0 6px}.hint{font-size:13px;color:#6b7280;line-height:1.55;margin:0 0 10px}
-.seg{display:flex;gap:6px;margin:8px 0}
-.seg button{flex:1;background:#ffedd5;color:#9a3412;padding:10px 4px;font-size:15px}
-.seg button.on{background:#f97316;color:#fff}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
-.tabs button{flex:0 0 auto;background:#f3f4f6;color:#374151;padding:9px 13px;font-size:14px;border-radius:99px}
-.tabs button.on{background:#111827;color:#fff}
-.search{width:100%;font-size:16px;padding:12px;border:2px solid #fed7aa;border-radius:12px;margin-bottom:10px;font-family:inherit}
-.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:520px;overflow-y:auto;padding-right:2px}
-.food{border:2px solid #ffedd5;background:#fffbeb;border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;font:inherit;color:inherit}
-.food:active{transform:scale(.97)}.food:disabled{opacity:.38;cursor:default}
-.food .nm{font-weight:800;font-size:14px;display:block;margin-top:4px}
-.food .pr{font-size:13px;color:#ea580c;font-weight:800;display:block}
-.food .meta{font-size:11px;color:#6b7280;display:block;line-height:1.45}
-.trayItem{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #fff7ed;font-size:15px}
-.trayItem .grow{flex:1}.trayItem button{padding:6px 10px;font-size:13px;background:#fee2e2;color:#b91c1c}
-button{font-size:16px;font-weight:700;border:none;border-radius:12px;padding:12px 14px;cursor:pointer;background:#f97316;color:#fff;touch-action:manipulation;font-family:inherit}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#1f2937;color:#1f2937;overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage{position:fixed;inset:0;height:100dvh;background:linear-gradient(#e5e7eb,#d1d5db)}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+button{font:inherit;font-weight:700;border:none;border-radius:12px;padding:10px 13px;cursor:pointer;background:#f97316;color:#fff;touch-action:manipulation}
 button:disabled{background:#d1d5db;cursor:default}
-.big{width:100%;font-size:20px;padding:16px;background:#dc2626;margin-top:10px}
-.ghost{background:#fff;color:#c2410c;border:2px solid #fdba74}
-.livebar{display:none;background:#111827;color:#fff;border-radius:16px;padding:12px;margin-bottom:12px}
-.livebar.on{display:block}
-.livebar .top{display:flex;align-items:center;gap:8px}
-.liveDot{background:#dc2626;color:#fff;font-weight:900;border-radius:8px;padding:3px 9px;font-size:13px}
-.livebar .time{font-size:24px;font-weight:800;margin-left:auto}
-.track{background:#374151;border-radius:99px;height:12px;overflow:hidden;margin:8px 0}
-.fill{background:#f97316;height:100%;width:100%;transition:width .2s linear}
-.fill.full{background:linear-gradient(90deg,#84cc16,#eab308,#dc2626);width:0}
-.rowline{display:flex;gap:6px;flex-wrap:wrap}
-.rowline button{background:#374151;padding:9px 12px;font-size:14px}
-.rowline button.on{background:#f97316}
-.timing{margin:10px 0 2px}
-.timing .bar{position:relative;height:18px;border-radius:99px;background:#374151;overflow:hidden}
+/* 상단 HUD */
+.hud{position:absolute;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:linear-gradient(rgba(17,24,39,.72),rgba(17,24,39,0));color:#fff;z-index:5}
+.hudRow{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
+.liveDot{background:#dc2626;color:#fff;font-weight:900;border-radius:8px;padding:4px 9px;font-size:13px;letter-spacing:.5px}
+.hudTitle{font-weight:900;font-size:16px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.chip{background:rgba(17,24,39,.62);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 8px;font-size:13px;white-space:nowrap;font-weight:800;backdrop-filter:blur(3px)}
+.chip b{color:#fdba74}
+#customBtn{margin-left:auto;background:#ec4899;font-size:14px;padding:8px 11px;white-space:nowrap;border-radius:99px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.fullWrap{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:13px;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.track{flex:1;background:rgba(255,255,255,.28);border-radius:99px;height:12px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#84cc16,#eab308,#dc2626);transition:width .25s}
+.timeFill{background:#fb923c;width:100%}
+.msg{position:absolute;top:calc(116px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;background:rgba(17,24,39,.78);color:#fff;font-weight:800;font-size:15px;padding:8px 15px;border-radius:99px;max-width:94vw;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+/* 댓글 오버레이 */
+body[data-phase="live"] .msg,body[data-phase="done"] .msg{top:calc(146px + env(safe-area-inset-top))}
+body.custom-open #frontWrap{transform:translate(-18px,-172px) scale(.806)}
+.comments{position:absolute;left:10px;bottom:calc(292px + env(safe-area-inset-bottom));width:min(74vw,350px);z-index:4;pointer-events:none;display:flex;flex-direction:column;gap:6px}
+body[data-phase="shop"] .comments{display:none}
+.comment{background:rgba(17,24,39,.66);color:#fff;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.4;animation:pop .3s ease;backdrop-filter:blur(3px)}
+.comment b{color:#fda4af;margin-right:4px}
+.comment.special{background:rgba(250,204,21,.92);color:#713f12;font-weight:800}
+.comment.special b{color:#b45309}
+@keyframes pop{from{transform:translateY(8px) scale(.95);opacity:0}to{transform:none;opacity:1}}
+/* 하단 시트 공통 */
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:rgba(255,251,245,.97);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.35);padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.grab{width:52px;height:5px;border-radius:99px;background:#d6c7b8;margin:0 auto 8px}
+.sheet h2{font-size:18px;margin:0 0 4px}
+.hint{font-size:13px;color:#6b7280;line-height:1.5;margin:0 0 8px}
+#shopSheet{height:min(54dvh,580px)}
+body[data-phase="live"] #shopSheet,body[data-phase="done"] #shopSheet{display:none}
+.seg{display:flex;gap:6px;margin:4px 0 8px}
+.seg button{flex:1;background:#ffedd5;color:#9a3412;padding:9px 4px;font-size:14px}
+.seg button.on{background:#f97316;color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;background:#f3f4f6;color:#374151;padding:8px 13px;font-size:14px;border-radius:99px}
+.tabs button.on{background:#111827;color:#fff}
+.search{width:100%;font-size:16px;padding:11px;border:2px solid #fed7aa;border-radius:12px;margin-bottom:8px;font-family:inherit}
+.foods{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-right:2px}
+.food{border:2px solid #ffedd5;background:#fffbeb;border-radius:14px;padding:9px 5px;text-align:center;color:inherit}
+.food:active{transform:scale(.97)}.food:disabled{opacity:.38}
+.food .nm{font-weight:800;font-size:14px;display:block;margin-top:3px}
+.food .pr{font-size:13px;color:#ea580c;font-weight:800;display:block}
+.food .meta{font-size:11px;color:#6b7280;display:block}
+.trayBar{display:flex;align-items:center;gap:8px;margin-top:9px}
+.trayChips{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-height:38px;align-items:center}
+.trayChips::-webkit-scrollbar{display:none}
+.trayChip{flex:0 0 auto;display:flex;align-items:center;gap:5px;background:#fff;border:2px solid #fdba74;border-radius:99px;padding:4px 6px 4px 10px;font-size:13px;font-weight:800}
+.trayChip button{background:#fee2e2;color:#b91c1c;border-radius:99px;padding:2px 8px;font-size:13px}
+#startBtn{flex:0 0 auto;font-size:18px;padding:14px 18px;background:#dc2626;border-radius:16px}
+.best{font-size:12px;color:#9a3412;font-weight:800;text-align:center;margin-top:6px;min-height:15px}
+/* 방송 중 하단 바 */
+#eatBar{display:none}
+body[data-phase="live"] #eatBar{display:flex}
+.timing .bar{position:relative;height:18px;border-radius:99px;background:#e5e7eb;overflow:hidden}
+.timing .good{position:absolute;left:25%;width:50%;top:0;bottom:0;background:#a3e635;opacity:.5}
 .timing .sweet{position:absolute;left:40%;width:20%;top:0;bottom:0;background:#22c55e}
-.timing .good{position:absolute;left:25%;width:50%;top:0;bottom:0;background:#a3e635;opacity:.45}
-.timing .needle{position:absolute;top:0;bottom:0;width:5px;background:#fff;border-radius:3px;left:0}
-.timing p{margin:5px 0 0;font-size:12px;color:#d1d5db;text-align:center}
-.eatGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.eatBtn{background:#fffbeb;border:2px solid #fdba74;color:#1f2937;padding:10px 6px;border-radius:14px}
-.eatBtn.done{opacity:.35}.eatBtn .nm{display:block;font-size:14px;margin-top:3px}
+.timing .needle{position:absolute;top:0;bottom:0;width:5px;background:#111827;border-radius:3px;left:0}
+.timing p{margin:4px 0 8px;font-size:12px;color:#6b7280;text-align:center;font-weight:700}
+.eatGrid{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.eatGrid::-webkit-scrollbar{display:none}
+.eatBtn{flex:0 0 auto;width:92px;background:#fffbeb;border:2px solid #fdba74;color:#1f2937;padding:8px 4px;border-radius:14px}
+.eatBtn.done{opacity:.35}.eatBtn .nm{display:block;font-size:13px;margin-top:2px}
 .eatBtn .bites{display:block;font-size:11px;color:#9a3412}
-.comments{min-height:96px}
-.comment{background:#fff7ed;border-radius:12px;padding:8px 11px;margin:6px 0;font-size:14px;animation:pop .3s ease}
-.comment b{color:#c2410c}.comment.special{background:#fef9c3;border:2px solid #facc15;font-weight:700}
-@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-.result{display:none;background:#ecfdf5;border:2px solid #6ee7b7;border-radius:16px;padding:16px;margin-bottom:12px;text-align:center}
-.result.on{display:block}.result h2{margin:0 0 4px;font-size:22px}
+.controls{display:flex;gap:6px;margin-top:8px}
+.controls button{flex:1;background:#374151;padding:10px 4px;font-size:14px}
+.controls button.on{background:#f97316}
+/* 꾸미기 패널 */
+#customPanel{height:min(64dvh,620px);transform:translateY(105%);transition:transform .32s ease;z-index:8}
+#customPanel.open{transform:none}
+#customBody{flex:1;min-height:0;overflow-y:auto;padding-right:2px}
+.lookSec{margin:10px 0}
+.lookSec h3{font-size:15px;margin:0 0 7px}
+.lookOpts{display:flex;gap:7px;flex-wrap:wrap}
+.lookOpt{background:#f3f4f6;color:#374151;padding:10px 14px;font-size:15px;border-radius:99px;border:2px solid transparent}
+.lookOpt.on{background:#111827;color:#fff;border-color:#ec4899}
+.swatch{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #d1d5db}
+.swatch.on{box-shadow:0 0 0 3px #ec4899;transform:scale(1.1)}
+.customBtns{display:flex;gap:8px;margin-top:10px}
+.customBtns button{flex:1;padding:13px 4px;font-size:15px}
+#randomBtn{background:#7c3aed}#resetLookBtn{background:#fff;color:#c2410c;border:2px solid #fdba74}#closeCustomBtn{background:#111827}
+/* 결과 오버레이 */
+#resultWrap{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(17,24,39,.45);padding:18px}
+#resultWrap.on{display:flex}
+.result{background:#fff;border-radius:22px;padding:20px;width:min(430px,100%);text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.4);max-height:92dvh;overflow-y:auto}
+.result h2{margin:0 0 4px;font-size:23px}
 .result table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0;text-align:left}
-.result td{padding:5px 0}.result td:last-child{text-align:right;font-weight:800}
-.result .btns{display:flex;gap:8px}.result .btns button{flex:1}
-.best{text-align:center;font-size:13px;color:#9a3412;font-weight:700;margin:8px 0}
-.back{display:block;text-align:center;margin:16px 0;font-weight:700;color:#c2410c}
+.result td{padding:6px 0;border-bottom:1px solid #f3f4f6}.result td:last-child{text-align:right;font-weight:800}
+.result .btns{display:flex;gap:8px}.result .btns button{flex:1;padding:13px 4px}
+.ghost{background:#fff;color:#c2410c;border:2px solid #fdba74}
+.back{display:block;margin-top:14px;font-weight:800;color:#c2410c}
+/* 캐릭터 애니메이션 */
 #mouth{transform-box:fill-box;transform-origin:50% 50%}
-.chewing #mouth{animation:chew .28s infinite alternate ease-in-out}
-@keyframes chew{from{transform:scaleY(.35)}to{transform:scaleY(1.25)}}
-#armR{transform-box:fill-box;transform-origin:15% 10%}
-.chewing #armR{animation:armUp .28s infinite alternate ease-in-out}
-@keyframes armUp{from{transform:rotate(0)}to{transform:rotate(-16deg)}}
+.chewing #mouth{animation:chew .26s infinite alternate ease-in-out}
+@keyframes chew{from{transform:scaleY(.3)}to{transform:scaleY(1.35)}}
+#armR{transform-box:fill-box;transform-origin:12% 8%}
+.chewing #armR{animation:armUp .26s infinite alternate ease-in-out}
+@keyframes armUp{from{transform:rotate(0)}to{transform:rotate(-17deg)}}
+#frontWrap{transform:translate(-18px,-118px) scale(.806);transform-origin:0 0;transition:transform .45s ease}
+body[data-phase="live"] #frontWrap,body[data-phase="done"] #frontWrap{transform:translate(-18px,-28px) scale(.806)}
+#soyoung{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .heart{animation:floatUp 1.2s ease forwards}
-@keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-46px);opacity:0}}
-@media(max-width:420px){.foods,.eatGrid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
+@keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-52px);opacity:0}}
+.tableFood{cursor:pointer}
+@media(min-width:760px){
+  .foods{grid-template-columns:repeat(5,1fr)}
+  #shopSheet{left:auto;width:min(560px,58vw);border-radius:22px 0 0 0}
+  #eatBar{left:auto;width:min(560px,58vw);border-radius:22px 0 0 0}
+  #customPanel{left:auto;width:400px;height:100dvh;border-radius:22px 0 0 22px;transform:translateX(105%)}
+  #customPanel.open{transform:none}
+  .comments{bottom:26px}
+  .msg{top:calc(104px + env(safe-area-inset-top))}
+}
+@media(max-width:420px){.foods{grid-template-columns:repeat(2,1fr)}.hudTitle{display:none}.chip{font-size:13px;padding:4px 9px}}
 </style>
 </head>
-<body>
-<div class="wrap">
-<h1>나는 소영이냐? 편의점 먹방 게임</h1>
-<p class="sub">편의점 먹방 게임에 오신 걸 환영해요. 진짜 편의점 같은 통로에서 <b>53가지 음식</b> 중 골라 쟁반에 담고, 90초 방송 동안 눌러서 먹어보세요. 꿀조합을 먹으면 시청자가 몰려와요!</p>
-
-<div class="scene">
-<svg viewBox="0 0 640 400" role="img" aria-label="양쪽 선반과 가운데 통로, 안쪽 음료 냉장고가 있는 편의점에서 먹방 방송을 하는 소영이 그림">
+<body data-phase="shop">
+<h1 class="sr-only">나는 소영이냐? 편의점 먹방 게임</h1>
+<p class="sr-only">편의점 먹방 게임. 53가지 편의점 음식을 골라 쟁반에 담고 90초 방송 동안 꿀조합을 먹으며 시청자와 좋아요를 모아보세요. 캐릭터 머리 모양과 색, 옷, 액세서리를 직접 꾸밀 수 있습니다.</p>
+<div class="stage" id="stage">
+<svg viewBox="0 0 480 800" id="sceneSvg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="양쪽 선반과 가운데 통로, 안쪽 음료 냉장고가 있는 편의점에서 먹방 방송을 하는 소영이 그림">
 <defs>
-<linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d1d5db"/><stop offset="1" stop-color="#f9fafb"/></linearGradient>
-<linearGradient id="ceilG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9fafb"/><stop offset="1" stop-color="#e5e7eb"/></linearGradient>
+<linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ced6"/><stop offset="1" stop-color="#f9fafb"/></linearGradient>
+<linearGradient id="ceilG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e5e7eb"/></linearGradient>
+<radialGradient id="skinG" cx="0.5" cy="0.38" r="0.85"><stop offset="0" stop-color="#ffe9d6"/><stop offset="0.7" stop-color="#ffd9bd"/><stop offset="1" stop-color="#f4bd93"/></radialGradient>
+<linearGradient id="hairSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
-<rect width="640" height="400" fill="#e5e7eb"/>
-<!-- 천장 -->
-<polygon points="0,0 640,0 430,86 210,86" fill="url(#ceilG)"/>
-<g stroke="#fff" stroke-width="7" stroke-linecap="round">
-<line x1="150" y1="2" x2="262" y2="82"/><line x1="320" y1="2" x2="320" y2="82"/><line x1="490" y1="2" x2="378" y2="82"/>
+<rect width="480" height="800" fill="#e5e7eb"/>
+<polygon points="0,0 480,0 352,142 128,142" fill="url(#ceilG)"/>
+<g stroke="#fef9c3" stroke-width="16" stroke-linecap="round" opacity=".6">
+<line x1="92" y1="0" x2="192" y2="136"/><line x1="240" y1="0" x2="240" y2="136"/><line x1="388" y1="0" x2="288" y2="136"/>
 </g>
-<g stroke="#fef9c3" stroke-width="13" stroke-linecap="round" opacity=".55">
-<line x1="150" y1="2" x2="262" y2="82"/><line x1="320" y1="2" x2="320" y2="82"/><line x1="490" y1="2" x2="378" y2="82"/>
+<g stroke="#ffffff" stroke-width="7" stroke-linecap="round">
+<line x1="92" y1="0" x2="192" y2="136"/><line x1="240" y1="0" x2="240" y2="136"/><line x1="388" y1="0" x2="288" y2="136"/>
 </g>
-<!-- 안쪽 벽과 냉장고 -->
-<rect x="210" y="86" width="220" height="176" fill="#f3f4f6"/>
-<circle cx="320" cy="104" r="13" fill="#14b8a6"/>
-<text x="320" y="110" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">24</text>
-<g>
-<rect x="248" y="122" width="144" height="140" fill="#111827"/>
+<rect x="128" y="142" width="224" height="310" fill="#f3f4f6"/>
+<circle cx="240" cy="170" r="17" fill="#14b8a6"/>
+<text x="240" y="177" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">24</text>
+<rect x="168" y="196" width="144" height="256" fill="#111827"/>
 <g id="fridgeDoors"></g>
+<polygon points="66,800 414,800 332,452 148,452" fill="url(#floorG)"/>
+<g stroke="#9ca3af" stroke-width="2" opacity=".75">
+<line x1="152" y1="800" x2="202" y2="452"/><line x1="240" y1="800" x2="240" y2="452"/><line x1="328" y1="800" x2="278" y2="452"/>
+<line x1="98" y1="700" x2="382" y2="700"/><line x1="118" y1="610" x2="362" y2="610"/><line x1="134" y1="540" x2="346" y2="540"/><line x1="144" y1="492" x2="336" y2="492"/>
 </g>
-<!-- 타일 바닥 통로 -->
-<polygon points="150,400 490,400 392,262 248,262" fill="url(#floorG)"/>
-<g stroke="#9ca3af" stroke-width="2" opacity=".8">
-<line x1="235" y1="400" x2="285" y2="262"/><line x1="320" y1="400" x2="320" y2="262"/><line x1="405" y1="400" x2="355" y2="262"/>
-<line x1="178" y1="356" x2="462" y2="356"/><line x1="205" y1="320" x2="435" y2="320"/><line x1="228" y1="292" x2="412" y2="292"/><line x1="243" y1="272" x2="397" y2="272"/>
-</g>
-<polygon points="285,400 330,400 335,262 305,262" fill="#fff" opacity=".45"/>
-<polygon points="360,400 385,400 360,262 345,262" fill="#fff" opacity=".35"/>
-<!-- 양쪽 선반 (JS로 포장지 채움) -->
+<polygon points="202,800 242,800 248,452 226,452" fill="#fff" opacity=".4"/>
 <g id="leftShelf"></g>
 <g id="rightShelf"></g>
-<!-- 소영 캐릭터: 통로 앞 테이블에 앉음 -->
+
+<g id="frontWrap">
+<!-- ===== 소영 캐릭터 ===== -->
 <g id="soyoung">
-<path d="M272 322 Q320 296 368 322 L376 368 L264 368 Z" fill="#ec4899"/>
-<path d="M272 322 Q320 296 368 322 L370 340 Q320 318 270 340 Z" fill="#f9a8d4"/>
-<g id="armL"><path d="M280 326 Q250 342 244 360" stroke="#fbbf24" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M280 326 Q262 336 254 348" stroke="#ec4899" stroke-width="18" fill="none" stroke-linecap="round"/></g>
-<g id="armR"><path d="M360 326 Q390 342 396 360" stroke="#fbbf24" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M360 326 Q378 336 386 348" stroke="#ec4899" stroke-width="18" fill="none" stroke-linecap="round"/></g>
-<circle cx="320" cy="262" r="46" fill="#fde68a"/>
-<path d="M272 264 Q268 196 320 194 Q372 196 368 264 Q373 308 358 316 Q365 262 350 232 Q320 214 290 232 Q275 262 282 316 Q267 308 272 264Z" fill="#78350f"/>
-<circle cx="320" cy="198" r="14" fill="#78350f"/><circle cx="320" cy="198" r="7" fill="#ec4899"/>
-<circle cx="302" cy="262" r="5" fill="#1f2937"/><circle cx="338" cy="262" r="5" fill="#1f2937"/>
-<circle cx="304" cy="260" r="1.8" fill="#fff"/><circle cx="340" cy="260" r="1.8" fill="#fff"/>
-<ellipse cx="289" cy="279" rx="9" ry="6" fill="#fda4af" opacity=".85"/>
-<ellipse cx="351" cy="279" rx="9" ry="6" fill="#fda4af" opacity=".85"/>
-<ellipse id="mouth" cx="320" cy="284" rx="9" ry="7" fill="#be123c"/>
-<path d="M296 247 Q302 242 309 247 M331 247 Q338 242 344 247" stroke="#78350f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <!-- 뒤쪽 머리 -->
+  <g data-hairback="long">
+    <path class="hairMain" d="M320 372 C246 372 222 438 228 520 C232 590 224 648 240 686 C258 668 262 640 264 600 L376 600 C378 640 382 668 400 686 C416 648 408 590 412 520 C418 438 394 372 320 372Z" fill="#6b3f22"/>
+    <path d="M262 410 C244 470 248 580 258 650" stroke="url(#hairSheen)" stroke-width="26" fill="none"/>
+    <path class="hairDark" d="M386 420 C400 490 396 590 388 652 C398 600 402 500 392 432Z" fill="#472812" opacity=".55"/>
+  </g>
+  <g data-hairback="twin" style="display:none">
+    <path class="hairMain" d="M252 430 C196 452 182 548 200 648 C206 682 232 690 244 660 C258 624 252 540 262 478Z" fill="#6b3f22"/>
+    <path class="hairMain" d="M388 430 C444 452 458 548 440 648 C434 682 408 690 396 660 C382 624 388 540 378 478Z" fill="#6b3f22"/>
+    <path d="M222 480 C210 550 214 616 224 656 M418 480 C430 550 426 616 416 656" stroke="url(#hairSheen)" stroke-width="18" fill="none"/>
+  </g>
+  <g data-hairback="bob" style="display:none">
+    <path class="hairMain" d="M320 370 C240 370 218 442 226 528 C230 578 246 606 272 612 C262 570 262 520 268 478 L372 478 C378 520 378 570 368 612 C394 606 410 578 414 528 C422 442 400 370 320 370Z" fill="#6b3f22"/>
+    <path d="M258 412 C242 470 246 548 258 596" stroke="url(#hairSheen)" stroke-width="24" fill="none"/>
+  </g>
+  <g data-hairback="bun" style="display:none">
+    <circle class="hairMain" cx="320" cy="362" r="34" fill="#6b3f22"/>
+    <path d="M298 344 Q320 328 342 344" stroke="url(#hairSheen)" stroke-width="12" fill="none"/>
+  </g>
+
+  <!-- 목과 몸통 -->
+  <path d="M298 536 L342 536 L346 592 Q320 606 294 592Z" fill="#f4bd93"/>
+  <path d="M298 536 L342 536 L344 562 Q320 574 296 562Z" fill="#e8a678" opacity=".7"/>
+
+  <g data-outfit="hoodie">
+    <path class="clothMain" d="M320 578 C262 578 228 606 218 660 L212 716 L428 716 L422 660 C412 606 378 578 320 578Z" fill="#f472b6"/>
+    <path class="clothDark" d="M282 580 Q320 612 358 580 Q352 626 320 632 Q288 626 282 580Z" fill="#db2777"/>
+    <path d="M304 624 L298 662 M336 624 L342 662" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="298" cy="666" r="5" fill="#fff"/><circle cx="342" cy="666" r="5" fill="#fff"/>
+    <path class="clothDark" d="M272 716 L282 668 L358 668 L368 716Z" fill="#db2777" opacity=".55"/>
+    <path d="M240 630 Q252 672 248 712 M400 630 Q388 672 392 712" stroke="#000" stroke-opacity=".12" stroke-width="7" fill="none"/>
+  </g>
+  <g data-outfit="dress" style="display:none">
+    <path class="clothMain" d="M320 578 C268 578 240 600 230 640 L206 716 L434 716 L410 640 C400 600 372 578 320 578Z" fill="#f472b6"/>
+    <path d="M288 580 Q320 606 352 580 L344 560 Q320 574 296 560Z" fill="#ffffff"/>
+    <g fill="#ffffff" opacity=".75"><circle cx="268" cy="648" r="7"/><circle cx="320" cy="672" r="7"/><circle cx="372" cy="648" r="7"/><circle cx="294" cy="700" r="6"/><circle cx="350" cy="700" r="6"/></g>
+    <path class="clothDark" d="M232 640 Q320 664 408 640 L412 660 Q320 684 228 660Z" fill="#db2777" opacity=".6"/>
+  </g>
+  <g data-outfit="tee" style="display:none">
+    <path class="clothMain" d="M320 578 C264 578 232 604 222 652 L216 716 L424 716 L418 652 C408 604 376 578 320 578Z" fill="#f472b6"/>
+    <path d="M290 578 Q320 600 350 578 Q344 606 320 608 Q296 606 290 578Z" fill="#ffffff"/>
+    <rect x="216" y="656" width="208" height="20" fill="#ffffff" opacity=".85"/>
+    <path class="clothDark" d="M216 700 L424 700 L424 716 L216 716Z" fill="#db2777" opacity=".5"/>
+  </g>
+
+  <!-- 팔: 왼쪽은 테이블 위, 오른쪽은 젓가락 -->
+  <g id="armL">
+    <path class="clothMain" d="M238 606 Q202 640 198 684 L238 692 Q244 650 262 624Z" fill="#f472b6"/>
+    <path d="M214 678 Q206 700 224 706 L268 706 Q276 694 262 686 L232 676Z" fill="#ffd9bd"/>
+    <path d="M238 690 L262 692 M240 698 L264 700" stroke="#e8a678" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="armR">
+    <path class="clothMain" d="M402 606 Q438 638 442 676 L404 688 Q396 648 378 624Z" fill="#f472b6"/>
+    <path d="M428 668 Q446 660 450 642 Q452 626 436 622 Q420 620 414 640 Q410 662 428 668Z" fill="#ffd9bd"/>
+    <path d="M424 640 Q434 632 444 638 M422 652 Q434 646 446 650" stroke="#e8a678" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <line x1="438" y1="634" x2="392" y2="556" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+    <line x1="450" y1="644" x2="406" y2="560" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="398" cy="552" r="11" fill="#f59e0b"/><circle cx="394" cy="548" r="4" fill="#fde68a"/>
+  </g>
+
+  <!-- 얼굴 -->
+  <ellipse cx="247" cy="486" rx="14" ry="20" fill="#f4bd93"/>
+  <ellipse cx="393" cy="486" rx="14" ry="20" fill="#f4bd93"/>
+  <path d="M320 388 C272 388 250 424 250 478 C250 534 282 574 320 574 C358 574 390 534 390 478 C390 424 368 388 320 388Z" fill="url(#skinG)"/>
+  <ellipse cx="320" cy="556" rx="34" ry="14" fill="#f4bd93" opacity=".45"/>
+  <!-- 눈썹 -->
+  <path d="M268 452 Q287 442 304 450" stroke="#5b3a24" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M336 450 Q353 442 372 452" stroke="#5b3a24" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- 눈 -->
+  <g>
+    <ellipse cx="287" cy="480" rx="15" ry="11" fill="#fff"/>
+    <circle cx="287" cy="481" r="8" fill="#5b3a24"/><circle cx="287" cy="481" r="4" fill="#1f130c"/>
+    <circle cx="290" cy="477" r="2.6" fill="#fff"/><circle cx="283" cy="485" r="1.4" fill="#fff" opacity=".8"/>
+    <path d="M271 476 Q287 464 303 476" stroke="#2b1a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M273 473 L267 468 M302 473 L308 468" stroke="#2b1a10" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M276 492 Q287 497 298 492" stroke="#d99a6c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <g>
+    <ellipse cx="353" cy="480" rx="15" ry="11" fill="#fff"/>
+    <circle cx="353" cy="481" r="8" fill="#5b3a24"/><circle cx="353" cy="481" r="4" fill="#1f130c"/>
+    <circle cx="356" cy="477" r="2.6" fill="#fff"/><circle cx="349" cy="485" r="1.4" fill="#fff" opacity=".8"/>
+    <path d="M337 476 Q353 464 369 476" stroke="#2b1a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M339 473 L333 468 M367 473 L373 468" stroke="#2b1a10" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M342 492 Q353 497 364 492" stroke="#d99a6c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 코와 입 -->
+  <path d="M322 486 Q316 506 312 514 Q320 522 330 518" stroke="#dd9663" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="274" cy="516" rx="15" ry="9" fill="#fda4af" opacity=".55"/>
+  <ellipse cx="366" cy="516" rx="15" ry="9" fill="#fda4af" opacity=".55"/>
+  <g id="mouth">
+    <ellipse cx="320" cy="540" rx="14" ry="9" fill="#9f1239"/>
+    <path d="M306 538 Q313 530 320 536 Q327 530 334 538 Q327 544 320 543 Q313 544 306 538Z" fill="#e11d63"/>
+    <ellipse cx="320" cy="546" rx="8" ry="3.4" fill="#fb7185"/>
+  </g>
+
+  <!-- 앞머리 -->
+  <g data-hairfront="long">
+    <path class="hairMain" d="M320 372 C258 372 236 420 240 478 C250 436 276 412 320 410 C364 412 390 436 400 478 C404 420 382 372 320 372Z" fill="#6b3f22"/><path d="M258 446 Q320 414 382 446 L378 460 Q320 432 262 460Z" fill="#000" opacity=".10"/>
+    <path class="hairMain" d="M250 452 C246 530 250 606 260 650 C268 606 266 528 262 470Z" fill="#6b3f22"/>
+    <path class="hairMain" d="M390 452 C394 530 390 606 380 650 C372 606 374 528 378 470Z" fill="#6b3f22"/>
+    <path d="M268 398 Q320 378 372 398" stroke="url(#hairSheen)" stroke-width="16" fill="none"/>
+  </g>
+  <g data-hairfront="twin" style="display:none">
+    <path class="hairMain" d="M320 374 C262 374 240 418 244 466 C262 428 292 410 320 410 C348 410 378 428 396 466 C400 418 378 374 320 374Z" fill="#6b3f22"/>
+    <path d="M262 436 Q320 404 378 436 L372 452 Q320 424 268 452Z" fill="#000" opacity=".12"/>
+    <circle cx="250" cy="440" r="13" fill="#ec4899"/><circle cx="390" cy="440" r="13" fill="#ec4899"/>
+    <path d="M272 396 Q320 378 368 396" stroke="url(#hairSheen)" stroke-width="15" fill="none"/>
+  </g>
+  <g data-hairfront="bob" style="display:none">
+    <path class="hairMain" d="M320 372 C256 372 234 422 240 492 C254 448 276 424 306 414 L306 446 L334 446 L334 414 C364 424 386 448 400 492 C406 422 384 372 320 372Z" fill="#6b3f22"/>
+    <path d="M268 398 Q320 378 372 398" stroke="url(#hairSheen)" stroke-width="16" fill="none"/>
+  </g>
+  <g data-hairfront="bun" style="display:none">
+    <path class="hairMain" d="M320 376 C264 376 242 416 246 462 C268 420 296 402 320 402 C344 402 372 420 394 462 C398 416 376 376 320 376Z" fill="#6b3f22"/>
+    <path class="hairMain" d="M250 448 C246 500 250 540 260 566 C266 524 264 486 260 456Z" fill="#6b3f22"/>
+    <path class="hairMain" d="M390 448 C394 500 390 540 380 566 C374 524 376 486 380 456Z" fill="#6b3f22"/>
+    <circle cx="320" cy="392" r="9" fill="#ec4899"/>
+  </g>
+
+  <!-- 액세서리 -->
+  <g data-acc="ribbon" style="display:none">
+    <path d="M368 392 L326 368 L332 414Z" fill="#ec4899"/>
+    <path d="M368 392 L410 368 L404 414Z" fill="#f472b6"/>
+    <circle cx="368" cy="392" r="11" fill="#be185d"/>
+  </g>
+  <g data-acc="glasses" style="display:none">
+    <circle cx="287" cy="480" r="25" fill="#fff" opacity=".14" stroke="#374151" stroke-width="5"/>
+    <circle cx="353" cy="480" r="25" fill="#fff" opacity=".14" stroke="#374151" stroke-width="5"/>
+    <path d="M312 476 Q320 468 328 476 M262 474 L248 466 M378 474 L392 466" stroke="#374151" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g data-acc="cap" style="display:none">
+    <path d="M248 430 C254 378 386 378 392 430Z" fill="#0284c7"/>
+    <path d="M232 430 Q320 404 408 430 Q396 452 320 450 Q244 452 232 430Z" fill="#0369a1"/>
+    <circle cx="320" cy="384" r="9" fill="#facc15"/>
+    <path d="M286 392 Q320 380 354 392" stroke="#7dd3fc" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
 </g>
 <g id="hearts"></g>
 <!-- 카메라 -->
 <g>
-<rect x="468" y="300" width="50" height="34" rx="7" fill="#111827"/>
-<circle cx="493" cy="317" r="10" fill="#374151"/><circle cx="493" cy="317" r="5.5" fill="#60a5fa"/>
-<circle id="recDot" cx="510" cy="308" r="4" fill="#6b7280"/>
-<line x1="493" y1="334" x2="476" y2="388" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
-<line x1="493" y1="334" x2="510" y2="388" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+<rect x="500" y="612" width="62" height="42" rx="9" fill="#111827"/>
+<circle cx="531" cy="633" r="13" fill="#374151"/><circle cx="531" cy="633" r="7" fill="#60a5fa"/>
+<circle id="recDot" cx="552" cy="622" r="5" fill="#6b7280"/>
+<line x1="531" y1="654" x2="510" y2="724" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+<line x1="531" y1="654" x2="552" y2="724" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
 </g>
 <!-- 먹방 테이블 -->
 <g>
-<rect x="168" y="356" width="304" height="20" rx="9" fill="#92400e"/>
-<rect x="188" y="376" width="14" height="24" fill="#78350f"/><rect x="438" y="376" width="14" height="24" fill="#78350f"/>
+<rect x="128" y="700" width="384" height="26" rx="11" fill="#92400e"/>
+<rect x="128" y="700" width="384" height="9" rx="4" fill="#b45309"/>
+<rect x="156" y="726" width="18" height="74" fill="#78350f"/><rect x="466" y="726" width="18" height="74" fill="#78350f"/>
 <g id="tableFoods"></g>
 </g>
+</g>
 </svg>
-<div class="sceneMsg" id="sceneMsg">쟁반에 음식을 담아 방송을 준비해요!</div>
-</div>
 
-<div class="stats">
-<div class="stat"><b id="stBudget">30,000원</b><span>남은 예산</span></div>
-<div class="stat"><b id="stViewers">0</b><span>시청자</span></div>
-<div class="stat"><b id="stLikes">0</b><span>좋아요</span></div>
-<div class="stat"><b id="stFull">0%</b><span>배부름</span></div>
+<div class="hud">
+  <div class="hudRow">
+    <span class="liveDot">● LIVE</span>
+    <span class="hudTitle">소영이의 편의점 먹방</span>
+    <span class="chip">⏱ <b id="timeLeft">1:30</b></span>
+    <span class="chip">시청자 <b id="stViewers">0</b></span>
+    <span class="chip">좋아요 <b id="stLikes">0</b></span>
+    <button id="customBtn" type="button">🎨 꾸미기</button>
+  </div>
+  <div class="fullWrap"><span>배부름 <span id="stFull">0%</span></span><div class="track"><div class="fill" id="fullFill"></div></div><span class="chip">예산 <b id="stBudget">30,000원</b></span></div>
+  <div class="fullWrap" id="timeWrap" style="display:none"><span>방송 시간</span><div class="track"><div class="fill timeFill" id="timeFill"></div></div></div>
 </div>
-<div class="best" id="bestLine"></div>
+<div class="msg" id="sceneMsg">쟁반에 음식을 담아 방송을 준비해요!</div>
+<div class="comments" id="comments"></div>
 
-<div class="livebar" id="livebar">
-<div class="top"><span class="liveDot">● LIVE</span><span>소영이의 편의점 먹방</span><span class="time" id="timeLeft">1:30</span></div>
-<div class="track"><div class="fill" id="timeFill"></div></div>
-<div style="font-size:13px">배부름 <span id="fullText">0%</span> — 배가 부를수록 천천히 먹어요. 무리하지 마세요!</div>
-<div class="track"><div class="fill full" id="fullFill"></div></div>
-<div class="timing"><div class="bar"><div class="good"></div><div class="sweet"></div><div class="needle" id="needle"></div></div>
-<p>바늘이 초록 구간에 올 때 음식을 누르면 “꿀맛!” 보너스</p></div>
-<div class="rowline">
-<button id="pauseBtn">일시정지</button>
-<button id="speed1" class="on">1배속</button>
-<button id="speed2">2배속</button>
-<button id="endBtn">방송 마치기</button>
-</div>
-</div>
+<section class="sheet" id="shopSheet" aria-label="음식 고르기">
+  <div class="grab"></div>
+  <h2>편의점에서 음식 고르기 <span id="trayTotal" style="color:#ea580c;font-size:15px"></span></h2>
+  <p class="hint">음식을 눌러 쟁반에 담아요. 꿀조합 힌트: 컵라면+삼각김밥, 떡볶이+핫바, 치킨+콜라, 크림빵+우유</p>
+  <div class="seg" id="budgetSeg">
+    <button data-budget="10000" type="button">예산 1만원</button>
+    <button data-budget="30000" class="on" type="button">예산 3만원</button>
+    <button data-budget="50000" type="button">예산 5만원</button>
+  </div>
+  <div class="tabs" id="catTabs"></div>
+  <input class="search" id="searchInput" type="search" placeholder="음식 이름 검색 (예: 라면, 빵, 콜라)">
+  <div class="foods" id="foodGrid"></div>
+  <div class="trayBar">
+    <div class="trayChips" id="trayList"><span class="hint" style="margin:0">쟁반이 비어 있어요</span></div>
+    <button id="startBtn" type="button" disabled>방송 시작</button>
+  </div>
+  <div class="best" id="bestLine"></div>
+</section>
 
-<div class="result" id="result">
-<h2 id="resultTitle">방송 종료!</h2>
-<div id="resultGrade" style="font-size:19px;font-weight:900;color:#c2410c"></div>
-<table>
-<tr><td>최종 시청자</td><td id="rViewers"></td></tr>
-<tr><td>좋아요</td><td id="rLikes"></td></tr>
-<tr><td>먹은 음식</td><td id="rEaten"></td></tr>
-<tr><td>찾은 꿀조합</td><td id="rCombos"></td></tr>
-<tr><td>배부름</td><td id="rFull"></td></tr>
-</table>
-<div class="btns"><button id="copyBtn">결과 복사하기</button><button id="againBtn" class="ghost">다시 하기</button></div>
-<p class="hint" id="copyMsg" style="margin-top:8px"></p>
-</div>
+<section class="sheet" id="eatBar" aria-label="먹기">
+  <div class="grab"></div>
+  <div class="timing"><div class="bar"><div class="good"></div><div class="sweet"></div><div class="needle" id="needle"></div></div>
+  <p>테이블 위 음식이나 아래 버튼을 눌러 먹어요. 바늘이 초록 구간일 때 누르면 “꿀맛!” 보너스</p></div>
+  <div class="eatGrid" id="eatGrid"></div>
+  <div class="controls">
+    <button id="pauseBtn" type="button">일시정지</button>
+    <button id="speed1" class="on" type="button">1배속</button>
+    <button id="speed2" type="button">2배속</button>
+    <button id="endBtn" type="button">방송 마치기</button>
+  </div>
+</section>
 
-<div class="card" id="shopCard">
-<h2>1. 편의점에서 음식 고르기</h2>
-<p class="hint">카테고리를 고르거나 검색해서 음식을 누르면 쟁반에 담겨요. 꿀조합 힌트: 컵라면+삼각김밥, 떡볶이+핫바, 치킨+콜라, 햄버거+콜라, 크림빵+우유, 감자칩+콜라</p>
-<div class="seg" id="budgetSeg">
-<button data-budget="10000">예산 1만원</button>
-<button data-budget="30000" class="on">예산 3만원</button>
-<button data-budget="50000">예산 5만원</button>
-</div>
-<div class="tabs" id="catTabs"></div>
-<input class="search" id="searchInput" type="search" placeholder="음식 이름 검색 (예: 라면, 빵, 콜라)">
-<div class="foods" id="foodGrid"></div>
-<h2 style="margin-top:16px">내 쟁반 <span id="trayTotal" style="color:#ea580c"></span></h2>
-<div id="trayList"><p class="hint">아직 비어 있어요. 맛있는 걸 골라보세요!</p></div>
-<button class="big" id="startBtn" disabled>방송 시작하기</button>
-</div>
+<section class="sheet" id="customPanel" aria-label="캐릭터 꾸미기">
+  <div class="grab"></div>
+  <h2>소영이 꾸미기</h2>
+  <p class="hint">고르면 바로 바뀌고, 다음에 와도 그대로 유지돼요.</p>
+  <div id="customBody"></div>
+  <div class="customBtns">
+    <button id="randomBtn" type="button">랜덤 꾸미기</button>
+    <button id="resetLookBtn" type="button">기본으로</button>
+    <button id="closeCustomBtn" type="button">닫기</button>
+  </div>
+</section>
 
-<div class="card" id="eatCard" style="display:none">
-<h2>2. 눌러서 먹기</h2>
-<p class="hint">쟁반 위 음식을 눌러 한 입씩 먹어요. 타이밍이 좋으면 시청자와 좋아요가 더 늘어요.</p>
-<div class="eatGrid" id="eatGrid"></div>
+<div id="resultWrap">
+  <div class="result" id="result">
+    <h2 id="resultTitle">방송 종료!</h2>
+    <div id="resultGrade" style="font-size:20px;font-weight:900;color:#c2410c"></div>
+    <table>
+      <tr><td>최종 시청자</td><td id="rViewers"></td></tr>
+      <tr><td>좋아요</td><td id="rLikes"></td></tr>
+      <tr><td>먹은 음식</td><td id="rEaten"></td></tr>
+      <tr><td>찾은 꿀조합</td><td id="rCombos"></td></tr>
+      <tr><td>배부름</td><td id="rFull"></td></tr>
+    </table>
+    <div class="btns"><button id="copyBtn" type="button">결과 복사하기</button><button id="againBtn" class="ghost" type="button">다시 하기</button></div>
+    <p class="hint" id="copyMsg" style="margin-top:8px"></p>
+    <a class="back" href="https://idont82.github.io/claw-shop-game.html">인형뽑기 가게 운영 게임도 해보기</a>
+  </div>
 </div>
-
-<div class="card">
-<h2>실시간 댓글</h2>
-<div class="comments" id="comments"><p class="hint">방송을 시작하면 댓글이 올라와요.</p></div>
-</div>
-
-<a class="back" href="https://idont82.github.io/claw-shop-game.html">인형뽑기 가게 운영 게임도 해보기</a>
 </div>
 
 <script>
-//PURE-START
 var GAME_SECONDS=90;
 var CATEGORIES=['간편식','면·국물','즉석·튀김','빵·디저트','과자','아이스크림','음료','기타'];
 // [id,이름,카테고리,가격,맛,배부름,색,모양]
@@ -334,8 +513,37 @@ function gradeFor(viewers,likes,eaten){
   if(score>=350)return'편의점 먹방 새내기';
   return'편의점 먹방 신입';
 }
-//PURE-END
-
+//LOOK-START
+var LOOK_OPTIONS={
+  hair:[['long','긴 생머리'],['twin','양갈래'],['bob','단발머리'],['bun','똥머리']],
+  hairColor:[['black','검정','#26201f','#100d0c'],['brown','갈색','#6b3f22','#472812'],['pink','분홍','#f472b6','#db2777'],['blue','파랑','#3b82f6','#1d4ed8'],['yellow','노랑','#eab308','#a16207'],['purple','보라','#a855f7','#7e22ce']],
+  outfit:[['hoodie','후드티'],['dress','원피스'],['tee','티셔츠']],
+  clothColor:[['pink','분홍','#f472b6','#db2777'],['mint','민트','#2dd4bf','#0f766e'],['sky','하늘','#38bdf8','#0369a1'],['yellow','노랑','#facc15','#ca8a04'],['lavender','연보라','#c4b5fd','#7c3aed'],['red','빨강','#f87171','#b91c1c']],
+  accessory:[['none','없음'],['ribbon','리본'],['glasses','안경'],['cap','모자']]
+};
+var LOOK_DEFAULT={hair:'long',hairColor:'brown',outfit:'hoodie',clothColor:'pink',accessory:'none'};
+function validLook(look){
+  var out={},k;
+  for(k in LOOK_DEFAULT){
+    var ok=LOOK_OPTIONS[k].some(function(o){return o[0]===(look&&look[k]);});
+    out[k]=ok?look[k]:LOOK_DEFAULT[k];
+  }
+  return out;
+}
+function randomLook(rng){
+  var out={},k;
+  for(k in LOOK_DEFAULT){
+    var opts=LOOK_OPTIONS[k];
+    out[k]=opts[Math.floor(rng()*opts.length)][0];
+  }
+  return out;
+}
+function lookColor(kind,id){
+  var opts=LOOK_OPTIONS[kind];
+  for(var i=0;i<opts.length;i++)if(opts[i][0]===id)return{main:opts[i][2],dark:opts[i][3]};
+  return{main:opts[0][2],dark:opts[0][3]};
+}
+//LOOK-END
 function iconSVG(f,size){
   var c=f.color,s=size||54,inner='';
   if(f.shape==='triangle')inner='<polygon points="27,6 48,44 6,44" fill="#1f2937"/><polygon points="27,14 40,38 14,38" fill="#fff"/><circle cx="27" cy="32" r="6" fill="'+c+'"/>';
@@ -361,19 +569,20 @@ function iconSVG(f,size){
   else inner='<rect x="13" y="8" width="28" height="38" rx="5" fill="'+c+'"/><rect x="13" y="8" width="28" height="7" fill="#000" opacity=".18"/><circle cx="27" cy="29" r="9" fill="#fff" opacity=".9"/>';
   return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 54 54" aria-hidden="true">'+inner+'</svg>';
 }
-
 var budget=30000, tray=[], phase='shop', viewers=0, likes=0, full=0, timeLeft=GAME_SECONDS, speed=1, paused=false;
 var eatItems=[], bittenIds=[], foundCombos=[], timerId=null, needlePos=0, needleDir=1, needleId=null, chewing=false, eatenCount=0;
 var activeCat='전체', query='';
+var look=validLook(null);
+try{look=validLook(JSON.parse(localStorage.getItem('mukbangLook')||'null'));}catch(e){}
 var $=function(id){return document.getElementById(id);};
 function fmt(n){return n.toLocaleString('ko-KR');}
 function msg(t){$('sceneMsg').textContent=t;}
+function setPhase(p){phase=p;document.body.setAttribute('data-phase',p);$('timeWrap').style.display=p==='live'?'flex':'none';}
 function renderStats(){
   $('stBudget').textContent=fmt(budget-trayTotal(tray))+'원';
   $('stViewers').textContent=fmt(Math.round(viewers));
   $('stLikes').textContent=fmt(Math.round(likes));
   $('stFull').textContent=Math.min(100,Math.round(full))+'%';
-  $('fullText').textContent=Math.min(100,Math.round(full))+'%';
   $('fullFill').style.width=Math.min(100,full)+'%';
 }
 function renderBest(){
@@ -381,10 +590,49 @@ function renderBest(){
     $('bestLine').textContent=b?('내 최고 기록: 시청자 '+fmt(b.viewers)+'명 · 좋아요 '+fmt(b.likes)+'개 ('+b.grade+')'):'';
   }catch(e){}
 }
+/* 꾸미기 */
+function applyLook(){
+  document.querySelectorAll('[data-hairback]').forEach(function(g){g.style.display=g.getAttribute('data-hairback')===look.hair?'':'none';});
+  document.querySelectorAll('[data-hairfront]').forEach(function(g){g.style.display=g.getAttribute('data-hairfront')===look.hair?'':'none';});
+  document.querySelectorAll('[data-outfit]').forEach(function(g){g.style.display=g.getAttribute('data-outfit')===look.outfit?'':'none';});
+  document.querySelectorAll('[data-acc]').forEach(function(g){g.style.display=g.getAttribute('data-acc')===look.accessory?'':'none';});
+  var hc=lookColor('hairColor',look.hairColor),cc=lookColor('clothColor',look.clothColor);
+  document.querySelectorAll('.hairMain').forEach(function(el){el.setAttribute('fill',hc.main);});
+  document.querySelectorAll('.hairDark').forEach(function(el){el.setAttribute('fill',hc.dark);});
+  document.querySelectorAll('.clothMain').forEach(function(el){el.setAttribute('fill',cc.main);});
+  document.querySelectorAll('.clothDark').forEach(function(el){el.setAttribute('fill',cc.dark);});
+  document.querySelectorAll('[data-look-key]').forEach(function(b){
+    b.classList.toggle('on',look[b.getAttribute('data-look-key')]===b.getAttribute('data-look-val'));
+  });
+  try{localStorage.setItem('mukbangLook',JSON.stringify(look));}catch(e){}
+}
+function buildCustom(){
+  var sections=[['hair','머리 모양'],['hairColor','머리 색'],['outfit','옷 종류'],['clothColor','옷 색'],['accessory','액세서리']];
+  var body=$('customBody');body.innerHTML='';
+  sections.forEach(function(sec){
+    var key=sec[0],div=document.createElement('div');div.className='lookSec';
+    div.innerHTML='<h3>'+sec[1]+'</h3>';
+    var opts=document.createElement('div');opts.className='lookOpts';
+    LOOK_OPTIONS[key].forEach(function(o){
+      var b=document.createElement('button');b.type='button';
+      b.setAttribute('data-look-key',key);b.setAttribute('data-look-val',o[0]);
+      if(o[2]){b.className='swatch';b.style.background=o[2];b.title=o[1];b.setAttribute('aria-label',o[1]);}
+      else{b.className='lookOpt';b.textContent=o[1];}
+      b.onclick=function(){look[key]=o[0];applyLook();};
+      opts.appendChild(b);
+    });
+    div.appendChild(opts);body.appendChild(div);
+  });
+}
+$('customBtn').onclick=function(){$('customPanel').classList.add('open');document.body.classList.add('custom-open');};
+$('closeCustomBtn').onclick=function(){$('customPanel').classList.remove('open');document.body.classList.remove('custom-open');};
+$('randomBtn').onclick=function(){look=randomLook(Math.random);applyLook();msg('새 모습으로 변신했어요!');};
+$('resetLookBtn').onclick=function(){look=validLook(null);applyLook();};
+/* 상점 */
 function renderTabs(){
   var box=$('catTabs');box.innerHTML='';
   ['전체'].concat(CATEGORIES).forEach(function(cat){
-    var b=document.createElement('button');b.textContent=cat;
+    var b=document.createElement('button');b.type='button';b.textContent=cat;
     if(cat===activeCat)b.className='on';
     b.onclick=function(){activeCat=cat;renderTabs();renderShop();};
     box.appendChild(b);
@@ -395,53 +643,61 @@ function renderShop(){
   var list=filterFoods(activeCat,query);
   if(!list.length)grid.innerHTML='<p class="hint">찾는 음식이 없어요. 다른 이름으로 검색해보세요.</p>';
   list.forEach(function(f){
-    var b=document.createElement('button');b.className='food';
+    var b=document.createElement('button');b.type='button';b.className='food';
     b.innerHTML=iconSVG(f)+'<span class="nm">'+f.name+'</span><span class="pr">'+fmt(f.price)+'원</span><span class="meta">'+f.cat+' · 맛 '+f.taste+' · 배부름 '+f.full+'</span>';
     b.disabled=phase!=='shop'||trayTotal(tray)+f.price>budget||tray.length>=12;
     b.onclick=function(){tray.push(f.id);msg(f.name+'을(를) 쟁반에 담았어요! ('+tray.length+'개)');renderShop();};
     grid.appendChild(b);
   });
   var tl=$('trayList');
-  if(!tray.length){tl.innerHTML='<p class="hint">아직 비어 있어요. 맛있는 걸 골라보세요!</p>';}
+  if(!tray.length){tl.innerHTML='<span class="hint" style="margin:0">쟁반이 비어 있어요</span>';}
   else{
     tl.innerHTML='';
     tray.forEach(function(id,i){
-      var f=foodById(id),row=document.createElement('div');row.className='trayItem';
-      row.innerHTML=iconSVG(f,34)+'<span class="grow">'+f.name+'</span><b>'+fmt(f.price)+'원</b>';
-      var del=document.createElement('button');del.textContent='빼기';
+      var f=foodById(id),chip=document.createElement('span');chip.className='trayChip';
+      chip.innerHTML=f.name;
+      var del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label',f.name+' 빼기');
       del.onclick=function(){tray.splice(i,1);renderShop();};
-      row.appendChild(del);tl.appendChild(row);
+      chip.appendChild(del);tl.appendChild(chip);
     });
   }
-  $('trayTotal').textContent=tray.length?('· '+tray.length+'개 합계 '+fmt(trayTotal(tray))+'원'):'';
+  $('trayTotal').textContent=tray.length?('· '+tray.length+'개 '+fmt(trayTotal(tray))+'원'):'';
   $('startBtn').disabled=!tray.length;
   renderTable();renderStats();
 }
 function renderTable(){
   var g=$('tableFoods');g.innerHTML='';
-  var ids=phase==='live'||phase==='done'?eatItems.filter(function(e){return e.bitesLeft>0;}).map(function(e){return e.id;}):tray;
-  ids.slice(0,8).forEach(function(id,i){
+  var items=[];
+  if(phase==='live'||phase==='done'){
+    eatItems.forEach(function(e,idx){if(e.bitesLeft>0)items.push({id:e.id,idx:idx});});
+  }else{
+    tray.forEach(function(id){items.push({id:id,idx:-1});});
+  }
+  items.slice(0,8).forEach(function(it,i){
     var el=document.createElementNS('http://www.w3.org/2000/svg','g');
-    el.setAttribute('transform','translate('+(178+i*36)+',314) scale(0.78)');
-    el.innerHTML=iconSVG(foodById(id),54).replace(/<\/?svg[^>]*>/g,'');
+    el.setAttribute('transform','translate('+(148+i*52)+',638) scale(1.02)');
+    el.innerHTML=iconSVG(foodById(it.id),54).replace(/<\/?svg[^>]*>/g,'');
+    if(phase==='live'&&it.idx>=0){
+      el.setAttribute('class','tableFood');
+      (function(idx){el.addEventListener('click',function(){takeBite(idx);});})(it.idx);
+    }
     g.appendChild(el);
   });
 }
 function addComment(text,special){
   var box=$('comments');
-  if(box.querySelector('.hint'))box.innerHTML='';
   var names=['별빛이','냠냠친구','편의점단골','구름이','맛탐험가','주말요리사','간식러버'];
   var d=document.createElement('div');d.className='comment'+(special?' special':'');
-  d.innerHTML='<b>'+names[Math.floor(Math.random()*names.length)]+'</b> '+text;
-  box.prepend(d);
-  while(box.children.length>5)box.removeChild(box.lastChild);
+  d.innerHTML='<b>'+names[Math.floor(Math.random()*names.length)]+'</b>'+text;
+  box.appendChild(d);
+  while(box.children.length>3)box.removeChild(box.firstChild);
 }
 var COMMENTS=['맛있게 먹는 모습 보기 좋아요!','그 조합 궁금했는데 잘 보네요','편의점 신메뉴 같아요','소리까지 맛있어 보여요','천천히 맛있게 드세요','쟁반 구성이 알차네요','다음엔 어떤 조합일까요?','보기만 해도 기분 좋아요'];
 function spawnHearts(){
   var g=$('hearts');
   for(var i=0;i<3;i++){
     var t=document.createElementNS('http://www.w3.org/2000/svg','path');
-    var x=292+Math.random()*56,y=205+Math.random()*16;
+    var x=288+Math.random()*64,y=360+Math.random()*20;
     t.setAttribute('d','M'+x+' '+y+' c-6-10-22-4-16 7 c3 7 10 10 16 16 c6-6 13-9 16-16 c6-11-10-17-16-7z');
     t.setAttribute('fill','#ec4899');t.setAttribute('class','heart');
     g.appendChild(t);
@@ -451,8 +707,8 @@ function spawnHearts(){
 function renderEat(){
   var grid=$('eatGrid');grid.innerHTML='';
   eatItems.forEach(function(e,idx){
-    var f=foodById(e.id),b=document.createElement('button');b.className='eatBtn'+(e.bitesLeft<=0?' done':'');
-    b.innerHTML=iconSVG(f)+'<span class="nm">'+f.name+'</span><span class="bites">'+(e.bitesLeft>0?('남은 한 입 '+e.bitesLeft):'다 먹었어요!')+'</span>';
+    var f=foodById(e.id),b=document.createElement('button');b.type='button';b.className='eatBtn'+(e.bitesLeft<=0?' done':'');
+    b.innerHTML=iconSVG(f,46)+'<span class="nm">'+f.name+'</span><span class="bites">'+(e.bitesLeft>0?('남은 한 입 '+e.bitesLeft):'다 먹었어요!')+'</span>';
     b.disabled=e.bitesLeft<=0||chewing||paused||phase!=='live';
     b.onclick=function(){takeBite(idx);};
     grid.appendChild(b);
@@ -464,7 +720,7 @@ function takeBite(idx){
   var e=eatItems[idx],f=foodById(e.id);
   if(e.bitesLeft<=0)return;
   chewing=true;
-  document.querySelector('.scene').classList.add('chewing');
+  $('stage').classList.add('chewing');
   var q=timingQuality(needlePos);
   e.bitesLeft--;e.bitesTaken++;
   if(bittenIds.indexOf(f.id)<0)bittenIds.push(f.id);
@@ -484,7 +740,7 @@ function takeBite(idx){
   renderStats();renderEat();
   setTimeout(function(){
     chewing=false;
-    document.querySelector('.scene').classList.remove('chewing');
+    $('stage').classList.remove('chewing');
     if(phase!=='live')return;
     if(full>=100){endGame('배가 불러서 방송을 마쳤어요');return;}
     if(eatItems.every(function(x){return x.bitesLeft<=0;})){endGame('쟁반을 깨끗이 비웠어요!');return;}
@@ -506,15 +762,14 @@ function renderTime(){
 }
 function startGame(){
   if(!tray.length)return;
-  phase='live';viewers=12;likes=0;full=0;timeLeft=GAME_SECONDS;speed=1;paused=false;
+  setPhase('live');viewers=12;likes=0;full=0;timeLeft=GAME_SECONDS;speed=1;paused=false;
   bittenIds=[];foundCombos=[];eatenCount=0;chewing=false;
   eatItems=tray.map(function(id){return{id:id,bitesLeft:bitesFor(foodById(id)),bitesTaken:0};});
-  $('shopCard').style.display='none';$('eatCard').style.display='block';
-  $('livebar').classList.add('on');$('result').classList.remove('on');
+  $('resultWrap').classList.remove('on');$('customPanel').classList.remove('open');document.body.classList.remove('custom-open');
   $('comments').innerHTML='';
   $('recDot').setAttribute('fill','#dc2626');
   $('speed1').classList.add('on');$('speed2').classList.remove('on');$('pauseBtn').textContent='일시정지';
-  msg('방송 시작! 음식을 눌러 먹어보세요!');
+  msg('방송 시작! 테이블 위 음식을 눌러 먹어보세요!');
   addComment('방송 시작했네요! 반가워요');
   renderTime();renderStats();renderEat();
   clearInterval(timerId);timerId=setInterval(tick,250);
@@ -526,12 +781,11 @@ function startGame(){
     if(needlePos<=0){needlePos=0;needleDir=1;}
     $('needle').style.left='calc('+needlePos+'% - 2px)';
   },30);
-  window.scrollTo({top:0,behavior:'smooth'});
 }
 function endGame(reason){
   if(phase!=='live')return;
-  phase='done';clearInterval(timerId);clearInterval(needleId);
-  document.querySelector('.scene').classList.remove('chewing');
+  setPhase('done');clearInterval(timerId);clearInterval(needleId);
+  $('stage').classList.remove('chewing');
   $('recDot').setAttribute('fill','#6b7280');
   var grade=gradeFor(Math.round(viewers),Math.round(likes),eatenCount);
   $('resultTitle').textContent=reason;
@@ -541,7 +795,7 @@ function endGame(reason){
   $('rEaten').textContent=eatenCount+'개';
   $('rCombos').textContent=foundCombos.length?foundCombos.join(', '):'없음';
   $('rFull').textContent=Math.round(full)+'%';
-  $('result').classList.add('on');$('eatCard').style.display='none';$('livebar').classList.remove('on');
+  $('resultWrap').classList.add('on');
   msg('방송 종료! 수고했어요, 소영이!');
   addComment('오늘 방송도 즐거웠어요. 다음에 또 만나요!');
   try{
@@ -549,16 +803,13 @@ function endGame(reason){
     if(!prev||viewers>prev.viewers)localStorage.setItem('mukbangBest',JSON.stringify({viewers:Math.round(viewers),likes:Math.round(likes),grade:grade}));
   }catch(e){}
   renderBest();renderStats();renderTable();
-  $('result').scrollIntoView({behavior:'smooth',block:'center'});
 }
 function resetGame(){
-  phase='shop';tray=[];viewers=0;likes=0;full=0;eatItems=[];foundCombos=[];bittenIds=[];eatenCount=0;
-  $('result').classList.remove('on');$('shopCard').style.display='block';$('eatCard').style.display='none';
-  $('comments').innerHTML='<p class="hint">방송을 시작하면 댓글이 올라와요.</p>';
+  setPhase('shop');tray=[];viewers=0;likes=0;full=0;eatItems=[];foundCombos=[];bittenIds=[];eatenCount=0;timeLeft=GAME_SECONDS;
+  $('resultWrap').classList.remove('on');$('comments').innerHTML='';
   msg('쟁반에 음식을 담아 방송을 준비해요!');
-  renderShop();
+  renderTime();renderShop();
 }
-// 실제 편의점처럼: 양쪽 선반에 포장지를 원근감 있게 빽빽히 채우기 (브랜드 없는 generic 포장지)
 (function decorate(){
   var palette=['#dc2626','#f97316','#eab308','#22c55e','#0284c7','#7c3aed','#ec4899','#14b8a6','#f43f5e','#65a30d','#2563eb','#d97706'];
   var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
@@ -570,44 +821,41 @@ function resetGame(){
   }
   function shelf(gid,mirror){
     var g=$(gid);
-    function X(x){return mirror?640-x:x;}
-    // 선반 몸통
-    poly(g,[[X(0),64],[X(248),118],[X(248),262],[X(0),400]],'#374151');
-    var levelsFront=[118,172,228,286,348],levelsBack=[150,178,206,234,262];
+    function X(x){return mirror?480-x:x;}
+    poly(g,[[X(0),84],[X(150),168],[X(150),452],[X(0),800]],'#374151');
+    var levelsFront=[210,340,480,630,790],levelsBack=[240,300,362,410,452];
+    var topsFront=[92,210,340,480,630],topsBack=[172,240,300,362,410];
     for(var r=0;r<5;r++){
-      var cols=8;
+      var cols=7;
       for(var cix=0;cix<cols;cix++){
         var t0=cix/cols,t1=(cix+0.92)/cols;
-        function px(t){return 4+244*t;}
-        function py(t,lv){return levelsFront[lv]+(levelsBack[lv]-levelsFront[lv])*t;}
-        var h=(levelsFront[r]-(r?levelsFront[r-1]:64))*0.82*(1-0.55*t0);
+        function px(t){return 3+147*t;}
+        function pyB(t){return levelsFront[r]+(levelsBack[r]-levelsFront[r])*t;}
+        function pyT(t){return topsFront[r]+(topsBack[r]-topsFront[r])*t;}
         var x0=X(px(t0)),x1=X(px(t1));
-        var yb0=py(t0,r),yb1=py(t1,r);
+        var yb0=pyB(t0),yb1=pyB(t1);
+        var h0=(yb0-pyT(t0))*0.86,h1=(yb1-pyT(t1))*0.86;
         var col=palette[Math.floor(rnd()*palette.length)];
-        poly(g,[[x0,yb0-h],[x1,yb1-h*0.92],[x1,yb1],[x0,yb0]],col);
-        // 포장지 라벨 띠
-        poly(g,[[x0,yb0-h*0.62],[x1,yb1-h*0.57],[x1,yb1-h*0.34],[x0,yb0-h*0.38]],'#ffffff',0.85);
-        if(rnd()<0.5)poly(g,[[x0,yb0-h],[x1,yb1-h*0.92],[x1,yb1-h*0.8],[x0,yb0-h*0.86]],'#111827',0.18);
+        poly(g,[[x0,yb0-h0],[x1,yb1-h1],[x1,yb1],[x0,yb0]],col);
+        poly(g,[[x0,yb0-h0*0.62],[x1,yb1-h1*0.62],[x1,yb1-h1*0.34],[x0,yb0-h0*0.34]],'#ffffff',0.85);
+        if(rnd()<0.5)poly(g,[[x0,yb0-h0],[x1,yb1-h1],[x1,yb1-h1*0.84],[x0,yb0-h0*0.84]],'#111827',0.18);
       }
-      // 선반판
-      poly(g,[[X(0),levelsFront[r]],[X(248),levelsBack[r]],[X(248),levelsBack[r]+5],[X(0),levelsFront[r]+8]],'#f9fafb');
-      poly(g,[[X(0),levelsFront[r]+8],[X(248),levelsBack[r]+5],[X(248),levelsBack[r]+9],[X(0),levelsFront[r]+13]],'#9ca3af');
+      poly(g,[[X(0),levelsFront[r]],[X(150),levelsBack[r]],[X(150),levelsBack[r]+6],[X(0),levelsFront[r]+10]],'#f9fafb');
+      poly(g,[[X(0),levelsFront[r]+10],[X(150),levelsBack[r]+6],[X(150),levelsBack[r]+11],[X(0),levelsFront[r]+16]],'#9ca3af');
     }
-    // 앞쪽 기둥
-    poly(g,[[X(0),56],[X(16),60],[X(16),400],[X(0),400]],'#111827');
+    poly(g,[[X(0),76],[X(18),80],[X(18),800],[X(0),800]],'#111827');
   }
   shelf('leftShelf',false);shelf('rightShelf',true);
-  // 냉장고 문 3개 + 음료 줄
   var fg=$('fridgeDoors');
   for(var d=0;d<3;d++){
-    var x=252+d*47;
+    var x=172+d*47;
     var door=document.createElementNS('http://www.w3.org/2000/svg','rect');
-    door.setAttribute('x',x);door.setAttribute('y',126);door.setAttribute('width',43);door.setAttribute('height',132);
+    door.setAttribute('x',x);door.setAttribute('y',200);door.setAttribute('width',43);door.setAttribute('height',248);
     door.setAttribute('fill','#e0f2fe');door.setAttribute('stroke','#38bdf8');door.setAttribute('stroke-width','2');
     fg.appendChild(door);
-    for(var row=0;row<5;row++)for(var col2=0;col2<5;col2++){
+    for(var row=0;row<8;row++)for(var col2=0;col2<5;col2++){
       var can=document.createElementNS('http://www.w3.org/2000/svg','rect');
-      can.setAttribute('x',x+4+col2*8);can.setAttribute('y',132+row*25);can.setAttribute('width',6);can.setAttribute('height',17);
+      can.setAttribute('x',x+4+col2*8);can.setAttribute('y',208+row*29);can.setAttribute('width',6);can.setAttribute('height',19);
       can.setAttribute('rx',2);can.setAttribute('fill',palette[Math.floor(rnd()*palette.length)]);
       fg.appendChild(can);
     }
@@ -635,7 +883,10 @@ $('copyBtn').onclick=function(){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){$('copyMsg').textContent=text;});}
   else{$('copyMsg').textContent=text;}
 };
-renderTabs();renderBest();renderShop();
+function fitScene(){var wide=window.innerWidth/window.innerHeight>0.95;$('sceneSvg').setAttribute('preserveAspectRatio',wide?'xMidYMid meet':'xMidYMid slice');}
+window.addEventListener('resize',fitScene);fitScene();
+buildCustom();applyLook();
+renderTabs();renderBest();renderTime();renderShop();
 </script>
 </body>
 </html>
