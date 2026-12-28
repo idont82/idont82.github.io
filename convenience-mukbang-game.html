@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>나는 소영이냐? 편의점 먹방 게임</title>
-<meta name="description" content="편의점 먹방 게임. 예산 15,000원으로 편의점 음식을 골라 쟁반에 담고, 90초 방송 동안 꿀조합을 먹으며 시청자와 좋아요를 모아보세요.">
+<meta name="description" content="편의점 먹방 게임. 실제 편의점처럼 생긴 통로에서 53가지 편의점 음식을 골라 쟁반에 담고, 90초 방송 동안 꿀조합을 먹으며 시청자와 좋아요를 모아보세요.">
 <meta property="og:title" content="나는 소영이냐? 편의점 먹방 게임">
-<meta property="og:description" content="편의점 음식 골라 담고 90초 먹방 방송! 꿀조합을 찾으면 시청자가 몰려와요.">
+<meta property="og:description" content="편의점 음식 53종 골라 담고 90초 먹방 방송! 꿀조합을 찾으면 시청자가 몰려와요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://idont82.github.io/convenience-mukbang-game.html">
 <link rel="canonical" href="https://idont82.github.io/convenience-mukbang-game.html">
@@ -15,15 +15,22 @@
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#fff7ed;color:#1f2937}
 .wrap{max-width:680px;margin:0 auto;padding:16px 14px 44px}
 h1{font-size:26px;margin:8px 0 4px}.sub{color:#6b7280;margin:0 0 14px;font-size:15px;line-height:1.55}
-.scene{border-radius:18px;overflow:hidden;background:#fef3c7;box-shadow:0 8px 24px rgba(217,119,6,.25);margin-bottom:12px}
+.scene{border-radius:18px;overflow:hidden;background:#e5e7eb;box-shadow:0 8px 24px rgba(0,0,0,.28);margin-bottom:12px}
 .scene svg{display:block;width:100%;height:auto}
-.sceneMsg{text-align:center;font-weight:800;font-size:15px;padding:9px 10px 11px;background:#78350f;color:#fff;min-height:20px}
+.sceneMsg{text-align:center;font-weight:800;font-size:15px;padding:9px 10px 11px;background:#111827;color:#fff;min-height:20px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .stat{background:#fff;border:2px solid #fed7aa;border-radius:14px;padding:9px 4px;text-align:center}
 .stat b{display:block;font-size:16px}.stat span{font-size:11px;color:#9a3412;font-weight:700}
 .card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
 .card h2{font-size:18px;margin:0 0 6px}.hint{font-size:13px;color:#6b7280;line-height:1.55;margin:0 0 10px}
-.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg{display:flex;gap:6px;margin:8px 0}
+.seg button{flex:1;background:#ffedd5;color:#9a3412;padding:10px 4px;font-size:15px}
+.seg button.on{background:#f97316;color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:0 0 auto;background:#f3f4f6;color:#374151;padding:9px 13px;font-size:14px;border-radius:99px}
+.tabs button.on{background:#111827;color:#fff}
+.search{width:100%;font-size:16px;padding:12px;border:2px solid #fed7aa;border-radius:12px;margin-bottom:10px;font-family:inherit}
+.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:520px;overflow-y:auto;padding-right:2px}
 .food{border:2px solid #ffedd5;background:#fffbeb;border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;font:inherit;color:inherit}
 .food:active{transform:scale(.97)}.food:disabled{opacity:.38;cursor:default}
 .food .nm{font-weight:800;font-size:14px;display:block;margin-top:4px}
@@ -72,7 +79,7 @@ button:disabled{background:#d1d5db;cursor:default}
 @keyframes chew{from{transform:scaleY(.35)}to{transform:scaleY(1.25)}}
 #armR{transform-box:fill-box;transform-origin:15% 10%}
 .chewing #armR{animation:armUp .28s infinite alternate ease-in-out}
-@keyframes armUp{from{transform:rotate(0)}to{transform:rotate(-14deg)}}
+@keyframes armUp{from{transform:rotate(0)}to{transform:rotate(-16deg)}}
 .heart{animation:floatUp 1.2s ease forwards}
 @keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-46px);opacity:0}}
 @media(max-width:420px){.foods,.eatGrid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
@@ -81,68 +88,71 @@ button:disabled{background:#d1d5db;cursor:default}
 <body>
 <div class="wrap">
 <h1>나는 소영이냐? 편의점 먹방 게임</h1>
-<p class="sub">편의점 먹방 게임에 오신 걸 환영해요. 예산 <b>15,000원</b>으로 음식을 골라 쟁반에 담고, 90초 방송 동안 눌러서 먹어보세요. 꿀조합을 먹으면 시청자가 몰려와요!</p>
+<p class="sub">편의점 먹방 게임에 오신 걸 환영해요. 진짜 편의점 같은 통로에서 <b>53가지 음식</b> 중 골라 쟁반에 담고, 90초 방송 동안 눌러서 먹어보세요. 꿀조합을 먹으면 시청자가 몰려와요!</p>
 
 <div class="scene">
-<svg viewBox="0 0 640 360" role="img" aria-label="편의점 안에서 먹방 방송을 하는 소영이 그림">
-<rect width="640" height="360" fill="#fef3c7"/>
-<rect y="286" width="640" height="74" fill="#fde68a"/>
-<!-- 선반 -->
-<g>
-<rect x="18" y="52" width="168" height="196" rx="8" fill="#fff" stroke="#f59e0b" stroke-width="4"/>
-<rect x="18" y="52" width="168" height="30" fill="#f97316"/>
-<text x="102" y="73" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">편의점</text>
-<g id="shelfItems"></g>
-<line x1="26" y1="132" x2="178" y2="132" stroke="#fdba74" stroke-width="5"/>
-<line x1="26" y1="188" x2="178" y2="188" stroke="#fdba74" stroke-width="5"/>
+<svg viewBox="0 0 640 400" role="img" aria-label="양쪽 선반과 가운데 통로, 안쪽 음료 냉장고가 있는 편의점에서 먹방 방송을 하는 소영이 그림">
+<defs>
+<linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d1d5db"/><stop offset="1" stop-color="#f9fafb"/></linearGradient>
+<linearGradient id="ceilG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9fafb"/><stop offset="1" stop-color="#e5e7eb"/></linearGradient>
+</defs>
+<rect width="640" height="400" fill="#e5e7eb"/>
+<!-- 천장 -->
+<polygon points="0,0 640,0 430,86 210,86" fill="url(#ceilG)"/>
+<g stroke="#fff" stroke-width="7" stroke-linecap="round">
+<line x1="150" y1="2" x2="262" y2="82"/><line x1="320" y1="2" x2="320" y2="82"/><line x1="490" y1="2" x2="378" y2="82"/>
 </g>
-<!-- 냉장고 -->
-<g>
-<rect x="466" y="52" width="156" height="196" rx="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="4"/>
-<rect x="466" y="52" width="156" height="30" fill="#0284c7"/>
-<text x="544" y="73" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">음료 · 디저트</text>
-<g id="fridgeItems"></g>
-<line x1="474" y1="140" x2="614" y2="140" stroke="#7dd3fc" stroke-width="5"/>
-<line x1="474" y1="196" x2="614" y2="196" stroke="#7dd3fc" stroke-width="5"/>
+<g stroke="#fef9c3" stroke-width="13" stroke-linecap="round" opacity=".55">
+<line x1="150" y1="2" x2="262" y2="82"/><line x1="320" y1="2" x2="320" y2="82"/><line x1="490" y1="2" x2="378" y2="82"/>
 </g>
-<!-- 계산대 -->
+<!-- 안쪽 벽과 냉장고 -->
+<rect x="210" y="86" width="220" height="176" fill="#f3f4f6"/>
+<circle cx="320" cy="104" r="13" fill="#14b8a6"/>
+<text x="320" y="110" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">24</text>
 <g>
-<rect x="196" y="216" width="92" height="52" rx="6" fill="#a8a29e"/>
-<rect x="206" y="188" width="52" height="34" rx="4" fill="#111827"/>
-<rect x="211" y="193" width="42" height="24" fill="#a7f3d0"/>
-<text x="242" y="252" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">계산대</text>
+<rect x="248" y="122" width="144" height="140" fill="#111827"/>
+<g id="fridgeDoors"></g>
 </g>
-<!-- 카메라 -->
-<g>
-<rect x="356" y="196" width="54" height="36" rx="7" fill="#111827"/>
-<circle cx="383" cy="214" r="11" fill="#374151"/><circle cx="383" cy="214" r="6" fill="#60a5fa"/>
-<circle id="recDot" cx="402" cy="204" r="4" fill="#6b7280"/>
-<line x1="383" y1="232" x2="364" y2="292" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
-<line x1="383" y1="232" x2="402" y2="292" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
-<line x1="383" y1="232" x2="383" y2="292" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+<!-- 타일 바닥 통로 -->
+<polygon points="150,400 490,400 392,262 248,262" fill="url(#floorG)"/>
+<g stroke="#9ca3af" stroke-width="2" opacity=".8">
+<line x1="235" y1="400" x2="285" y2="262"/><line x1="320" y1="400" x2="320" y2="262"/><line x1="405" y1="400" x2="355" y2="262"/>
+<line x1="178" y1="356" x2="462" y2="356"/><line x1="205" y1="320" x2="435" y2="320"/><line x1="228" y1="292" x2="412" y2="292"/><line x1="243" y1="272" x2="397" y2="272"/>
 </g>
-<!-- 소영 캐릭터 -->
+<polygon points="285,400 330,400 335,262 305,262" fill="#fff" opacity=".45"/>
+<polygon points="360,400 385,400 360,262 345,262" fill="#fff" opacity=".35"/>
+<!-- 양쪽 선반 (JS로 포장지 채움) -->
+<g id="leftShelf"></g>
+<g id="rightShelf"></g>
+<!-- 소영 캐릭터: 통로 앞 테이블에 앉음 -->
 <g id="soyoung">
-<ellipse cx="320" cy="332" rx="86" ry="12" fill="#f59e0b" opacity=".35"/>
-<path d="M272 268 Q320 238 368 268 L378 330 L262 330 Z" fill="#ec4899"/>
-<path d="M272 268 Q320 238 368 268 L372 292 Q320 268 268 292 Z" fill="#f9a8d4"/>
-<g id="armL"><path d="M278 272 Q244 292 238 316" stroke="#fbbf24" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M278 272 Q258 284 250 298" stroke="#ec4899" stroke-width="20" fill="none" stroke-linecap="round"/></g>
-<g id="armR"><path d="M362 272 Q396 292 402 316" stroke="#fbbf24" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M362 272 Q382 284 390 298" stroke="#ec4899" stroke-width="20" fill="none" stroke-linecap="round"/></g>
-<circle cx="320" cy="196" r="56" fill="#fde68a"/>
-<path d="M262 198 Q258 118 320 116 Q382 118 378 198 Q384 252 366 262 Q374 196 356 160 Q320 138 284 160 Q266 196 274 262 Q256 252 262 198Z" fill="#78350f"/>
-<circle cx="320" cy="122" r="17" fill="#78350f"/><circle cx="320" cy="122" r="8" fill="#ec4899"/>
-<circle cx="298" cy="196" r="6" fill="#1f2937"/><circle cx="342" cy="196" r="6" fill="#1f2937"/>
-<circle cx="300" cy="194" r="2" fill="#fff"/><circle cx="344" cy="194" r="2" fill="#fff"/>
-<ellipse cx="282" cy="216" rx="11" ry="7" fill="#fda4af" opacity=".8"/>
-<ellipse cx="358" cy="216" rx="11" ry="7" fill="#fda4af" opacity=".8"/>
-<ellipse id="mouth" cx="320" cy="222" rx="11" ry="8" fill="#be123c"/>
-<path d="M292 178 Q298 172 306 178 M334 178 Q342 172 348 178" stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M272 322 Q320 296 368 322 L376 368 L264 368 Z" fill="#ec4899"/>
+<path d="M272 322 Q320 296 368 322 L370 340 Q320 318 270 340 Z" fill="#f9a8d4"/>
+<g id="armL"><path d="M280 326 Q250 342 244 360" stroke="#fbbf24" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M280 326 Q262 336 254 348" stroke="#ec4899" stroke-width="18" fill="none" stroke-linecap="round"/></g>
+<g id="armR"><path d="M360 326 Q390 342 396 360" stroke="#fbbf24" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M360 326 Q378 336 386 348" stroke="#ec4899" stroke-width="18" fill="none" stroke-linecap="round"/></g>
+<circle cx="320" cy="262" r="46" fill="#fde68a"/>
+<path d="M272 264 Q268 196 320 194 Q372 196 368 264 Q373 308 358 316 Q365 262 350 232 Q320 214 290 232 Q275 262 282 316 Q267 308 272 264Z" fill="#78350f"/>
+<circle cx="320" cy="198" r="14" fill="#78350f"/><circle cx="320" cy="198" r="7" fill="#ec4899"/>
+<circle cx="302" cy="262" r="5" fill="#1f2937"/><circle cx="338" cy="262" r="5" fill="#1f2937"/>
+<circle cx="304" cy="260" r="1.8" fill="#fff"/><circle cx="340" cy="260" r="1.8" fill="#fff"/>
+<ellipse cx="289" cy="279" rx="9" ry="6" fill="#fda4af" opacity=".85"/>
+<ellipse cx="351" cy="279" rx="9" ry="6" fill="#fda4af" opacity=".85"/>
+<ellipse id="mouth" cx="320" cy="284" rx="9" ry="7" fill="#be123c"/>
+<path d="M296 247 Q302 242 309 247 M331 247 Q338 242 344 247" stroke="#78350f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 </g>
 <g id="hearts"></g>
+<!-- 카메라 -->
+<g>
+<rect x="468" y="300" width="50" height="34" rx="7" fill="#111827"/>
+<circle cx="493" cy="317" r="10" fill="#374151"/><circle cx="493" cy="317" r="5.5" fill="#60a5fa"/>
+<circle id="recDot" cx="510" cy="308" r="4" fill="#6b7280"/>
+<line x1="493" y1="334" x2="476" y2="388" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+<line x1="493" y1="334" x2="510" y2="388" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+</g>
 <!-- 먹방 테이블 -->
 <g>
-<rect x="212" y="306" width="216" height="18" rx="8" fill="#92400e"/>
-<rect x="232" y="324" width="14" height="30" fill="#78350f"/><rect x="394" y="324" width="14" height="30" fill="#78350f"/>
+<rect x="168" y="356" width="304" height="20" rx="9" fill="#92400e"/>
+<rect x="188" y="376" width="14" height="24" fill="#78350f"/><rect x="438" y="376" width="14" height="24" fill="#78350f"/>
 <g id="tableFoods"></g>
 </g>
 </svg>
@@ -150,7 +160,7 @@ button:disabled{background:#d1d5db;cursor:default}
 </div>
 
 <div class="stats">
-<div class="stat"><b id="stBudget">15,000원</b><span>남은 예산</span></div>
+<div class="stat"><b id="stBudget">30,000원</b><span>남은 예산</span></div>
 <div class="stat"><b id="stViewers">0</b><span>시청자</span></div>
 <div class="stat"><b id="stLikes">0</b><span>좋아요</span></div>
 <div class="stat"><b id="stFull">0%</b><span>배부름</span></div>
@@ -188,7 +198,14 @@ button:disabled{background:#d1d5db;cursor:default}
 
 <div class="card" id="shopCard">
 <h2>1. 편의점에서 음식 고르기</h2>
-<p class="hint">음식을 누르면 쟁반에 담겨요. 꿀조합 힌트: 컵라면+삼각김밥, 떡볶이+핫바, 치킨+음료, 아이스크림+디저트, 김밥+만두</p>
+<p class="hint">카테고리를 고르거나 검색해서 음식을 누르면 쟁반에 담겨요. 꿀조합 힌트: 컵라면+삼각김밥, 떡볶이+핫바, 치킨+콜라, 햄버거+콜라, 크림빵+우유, 감자칩+콜라</p>
+<div class="seg" id="budgetSeg">
+<button data-budget="10000">예산 1만원</button>
+<button data-budget="30000" class="on">예산 3만원</button>
+<button data-budget="50000">예산 5만원</button>
+</div>
+<div class="tabs" id="catTabs"></div>
+<input class="search" id="searchInput" type="search" placeholder="음식 이름 검색 (예: 라면, 빵, 콜라)">
 <div class="foods" id="foodGrid"></div>
 <h2 style="margin-top:16px">내 쟁반 <span id="trayTotal" style="color:#ea580c"></span></h2>
 <div id="trayList"><p class="hint">아직 비어 있어요. 맛있는 걸 골라보세요!</p></div>
@@ -211,32 +228,90 @@ button:disabled{background:#d1d5db;cursor:default}
 
 <script>
 //PURE-START
-var BUDGET=15000, GAME_SECONDS=90;
-var FOODS=[
-{id:'triangle',name:'삼각김밥',price:1500,taste:7,full:14,color:'#14532d',shape:'triangle'},
-{id:'ramen',name:'컵라면',price:1800,taste:9,full:20,color:'#dc2626',shape:'cup'},
-{id:'tteok',name:'떡볶이',price:3500,taste:10,full:24,color:'#ea580c',shape:'bowl'},
-{id:'hotbar',name:'핫바',price:2000,taste:8,full:15,color:'#b45309',shape:'stick'},
-{id:'gimbap',name:'김밥',price:3200,taste:8,full:22,color:'#166534',shape:'roll'},
-{id:'chicken',name:'치킨',price:5900,taste:12,full:30,color:'#d97706',shape:'drum'},
-{id:'ice',name:'아이스크림',price:1500,taste:9,full:8,color:'#f9a8d4',shape:'cone'},
-{id:'drink',name:'음료',price:1700,taste:6,full:6,color:'#0284c7',shape:'can'},
-{id:'dessert',name:'디저트',price:2800,taste:10,full:12,color:'#a21caf',shape:'cake'},
-{id:'mandu',name:'만두',price:3000,taste:9,full:20,color:'#f59e0b',shape:'mandu'},
-{id:'sandwich',name:'샌드위치',price:2900,taste:7,full:17,color:'#65a30d',shape:'sand'},
-{id:'snack',name:'과자',price:1600,taste:7,full:9,color:'#7c3aed',shape:'bag'}
+var GAME_SECONDS=90;
+var CATEGORIES=['간편식','면·국물','즉석·튀김','빵·디저트','과자','아이스크림','음료','기타'];
+// [id,이름,카테고리,가격,맛,배부름,색,모양]
+var FOOD_ROWS=[
+['triangle','삼각김밥','간편식',1500,7,14,'#14532d','triangle'],
+['gimbap','김밥','간편식',3200,8,22,'#166534','roll'],
+['dosirak','도시락','간편식',5500,10,28,'#b45309','box'],
+['sandwich','샌드위치','간편식',2900,7,17,'#65a30d','sand'],
+['burger','햄버거','간편식',3900,10,24,'#d97706','burger'],
+['jumeok','주먹밥','간편식',2000,7,15,'#ea580c','round'],
+['yubu','유부초밥','간편식',3400,8,18,'#f59e0b','box'],
+['ramen','컵라면','면·국물',1800,9,20,'#dc2626','cup'],
+['bagnoodle','봉지라면','면·국물',1200,8,19,'#f97316','bag'],
+['udon','우동','면·국물',3800,8,21,'#92400e','bowl'],
+['jjambbong','짬뽕','면·국물',4500,10,23,'#b91c1c','bowl'],
+['gukbap','국밥','면·국물',5200,9,26,'#78716c','bowl'],
+['tteok','떡볶이','즉석·튀김',3500,10,24,'#ea580c','bowl'],
+['hotbar','핫바','즉석·튀김',2000,8,15,'#b45309','stick'],
+['sausage','소시지','즉석·튀김',2200,8,14,'#be123c','stick'],
+['chicken','치킨','즉석·튀김',5900,12,30,'#d97706','drum'],
+['mandu','만두','즉석·튀김',3000,9,20,'#f59e0b','mandu'],
+['fry','튀김','즉석·튀김',3200,9,19,'#eab308','box'],
+['eomuk','어묵','즉석·튀김',1800,7,13,'#fbbf24','stick'],
+['sundae','순대','즉석·튀김',4000,8,22,'#57534e','roll'],
+['gangjeong','닭강정','즉석·튀김',6500,12,28,'#c2410c','box'],
+['pizza','피자','즉석·튀김',4900,11,26,'#dc2626','pizza'],
+['creambread','크림빵','빵·디저트',1800,9,13,'#f9a8d4','bread'],
+['donut','도넛','빵·디저트',2000,9,12,'#a21caf','donut'],
+['cake','케이크','빵·디저트',4200,11,15,'#ec4899','cake'],
+['macaron','마카롱','빵·디저트',3000,10,8,'#38bdf8','round'],
+['pudding','푸딩','빵·디저트',2500,9,8,'#f59e0b','cup'],
+['yogurt','요거트','빵·디저트',1900,8,9,'#60a5fa','cup'],
+['chips','감자칩','과자',1700,8,10,'#eab308','bag'],
+['shrimpchip','새우과자','과자',1500,7,9,'#fb923c','bag'],
+['choco','초콜릿','과자',1600,9,8,'#78350f','box'],
+['jelly','젤리','과자',1200,8,6,'#22c55e','bag'],
+['candy','사탕','과자',800,7,4,'#ec4899','candy'],
+['gum','껌','과자',1000,5,2,'#14b8a6','box'],
+['cookie','쿠키','과자',2100,9,11,'#b45309','round'],
+['popcorn','팝콘','과자',2300,8,12,'#facc15','bag'],
+['icecone','아이스크림 콘','아이스크림',2000,10,9,'#f9a8d4','cone'],
+['icebar','아이스크림 바','아이스크림',1200,9,7,'#38bdf8','stick'],
+['icecup','아이스크림 컵','아이스크림',3500,11,12,'#a78bfa','cup'],
+['bingsu','빙수','아이스크림',4500,11,16,'#7dd3fc','bowl'],
+['cola','콜라','음료',1900,8,7,'#1f2937','can'],
+['cider','사이다','음료',1800,8,7,'#22c55e','can'],
+['juice','주스','음료',2200,8,8,'#f97316','bottle'],
+['milk','우유','음료',1700,7,9,'#f8fafc','bottle'],
+['coffee','커피','음료',2400,7,6,'#78350f','cup'],
+['energy','에너지음료','음료',2600,6,6,'#2563eb','can'],
+['yakult','요구르트','음료',900,8,5,'#fde68a','bottle'],
+['water','생수','음료',900,4,4,'#7dd3fc','bottle'],
+['egg','삶은계란','기타',1300,7,10,'#fff7ed','egg'],
+['cheese','치즈','기타',1800,8,8,'#facc15','box'],
+['nuts','견과류','기타',2800,8,10,'#92400e','bag'],
+['fruitcup','과일컵','기타',3900,9,11,'#f43f5e','cup'],
+['salad','샐러드','기타',4500,7,14,'#65a30d','bowl']
 ];
+var FOODS=FOOD_ROWS.map(function(r){return{id:r[0],name:r[1],cat:r[2],price:r[3],taste:r[4],full:r[5],color:r[6],shape:r[7]};});
 var COMBOS=[
 {pair:['ramen','triangle'],name:'라면 국물에 삼각김밥 꿀조합',bonus:320},
 {pair:['tteok','hotbar'],name:'떡볶이 국물에 핫바 찍먹 꿀조합',bonus:340},
-{pair:['chicken','drink'],name:'치킨에 음료 꿀조합',bonus:380},
-{pair:['ice','dessert'],name:'아이스크림 디저트 꿀조합',bonus:300},
-{pair:['gimbap','mandu'],name:'김밥에 만두 꿀조합',bonus:300}
+{pair:['chicken','cola'],name:'치킨에 콜라 꿀조합',bonus:380},
+{pair:['burger','cola'],name:'햄버거에 콜라 꿀조합',bonus:340},
+{pair:['icecone','cake'],name:'아이스크림 디저트 꿀조합',bonus:300},
+{pair:['gimbap','mandu'],name:'김밥에 만두 꿀조합',bonus:300},
+{pair:['creambread','milk'],name:'크림빵에 우유 꿀조합',bonus:300},
+{pair:['chips','cola'],name:'감자칩에 콜라 꿀조합',bonus:280},
+{pair:['ramen','egg'],name:'컵라면에 삶은계란 꿀조합',bonus:300},
+{pair:['tteok','fry'],name:'떡볶이에 튀김 꿀조합',bonus:340},
+{pair:['dosirak','yakult'],name:'도시락에 요구르트 꿀조합',bonus:300},
+{pair:['yogurt','fruitcup'],name:'요거트에 과일컵 꿀조합',bonus:280}
 ];
 function foodById(id){for(var i=0;i<FOODS.length;i++)if(FOODS[i].id===id)return FOODS[i];return null;}
 function trayTotal(tray){return tray.reduce(function(s,id){return s+foodById(id).price;},0);}
+function filterFoods(cat,query){
+  return FOODS.filter(function(f){
+    if(cat&&cat!=='전체'&&f.cat!==cat)return false;
+    if(query&&f.name.indexOf(query)<0)return false;
+    return true;
+  });
+}
 function bitesFor(food){return Math.max(2,Math.round(food.full/7));}
-function timingQuality(pos){ // pos 0..100, sweet 40..60
+function timingQuality(pos){
   if(pos>=40&&pos<=60)return{label:'꿀맛!',mult:2.2};
   if(pos>=25&&pos<=75)return{label:'맛있어요!',mult:1.4};
   return{label:'냠냠',mult:1};
@@ -262,30 +337,39 @@ function gradeFor(viewers,likes,eaten){
 //PURE-END
 
 function iconSVG(f,size){
-  var c=f.color,s=size||54;
-  var inner='';
+  var c=f.color,s=size||54,inner='';
   if(f.shape==='triangle')inner='<polygon points="27,6 48,44 6,44" fill="#1f2937"/><polygon points="27,14 40,38 14,38" fill="#fff"/><circle cx="27" cy="32" r="6" fill="'+c+'"/>';
-  else if(f.shape==='cup')inner='<path d="M12 14 L42 14 L38 46 L16 46Z" fill="#fff" stroke="'+c+'" stroke-width="3"/><rect x="10" y="8" width="34" height="8" rx="3" fill="'+c+'"/><path d="M20 26 q7-6 14 0" stroke="#f59e0b" stroke-width="4" fill="none"/>';
+  else if(f.shape==='cup')inner='<path d="M12 14 L42 14 L38 46 L16 46Z" fill="#fff" stroke="'+c+'" stroke-width="3"/><rect x="10" y="8" width="34" height="8" rx="3" fill="'+c+'"/><path d="M20 27 q7-6 14 0" stroke="#f59e0b" stroke-width="4" fill="none"/>';
   else if(f.shape==='bowl')inner='<path d="M6 24 L48 24 Q44 46 27 46 Q10 46 6 24Z" fill="'+c+'"/><ellipse cx="27" cy="24" rx="21" ry="6" fill="#fdba74"/><circle cx="18" cy="22" r="5" fill="#fff"/><circle cx="30" cy="21" r="5" fill="#fff"/><circle cx="39" cy="23" r="4" fill="#65a30d"/>';
   else if(f.shape==='stick')inner='<line x1="27" y1="30" x2="27" y2="50" stroke="#92400e" stroke-width="4"/><rect x="17" y="5" width="20" height="28" rx="10" fill="'+c+'"/><path d="M20 13 q7 5 14 0 M20 22 q7 5 14 0" stroke="#fde68a" stroke-width="3" fill="none"/>';
   else if(f.shape==='roll')inner='<circle cx="18" cy="28" r="13" fill="#14532d"/><circle cx="18" cy="28" r="9" fill="#fff"/><circle cx="18" cy="28" r="4" fill="#f97316"/><circle cx="38" cy="28" r="13" fill="#14532d"/><circle cx="38" cy="28" r="9" fill="#fff"/><circle cx="38" cy="28" r="4" fill="#65a30d"/>';
   else if(f.shape==='drum')inner='<ellipse cx="24" cy="22" rx="16" ry="14" fill="'+c+'" transform="rotate(-25 24 22)"/><line x1="34" y1="32" x2="44" y2="44" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="46" cy="46" r="5" fill="#fff" stroke="#d1d5db"/>';
   else if(f.shape==='cone')inner='<polygon points="16,26 38,26 27,50" fill="#d97706"/><circle cx="27" cy="19" r="13" fill="'+c+'"/><circle cx="27" cy="10" r="4" fill="#dc2626"/>';
   else if(f.shape==='can')inner='<rect x="16" y="7" width="22" height="40" rx="5" fill="'+c+'"/><rect x="16" y="20" width="22" height="12" fill="#fff" opacity=".85"/><ellipse cx="27" cy="9" rx="9" ry="3" fill="#d1d5db"/>';
+  else if(f.shape==='bottle')inner='<path d="M23 6 h8 v7 q7 4 7 13 v18 a5 5 0 0 1-5 5 h-12 a5 5 0 0 1-5-5 v-18 q0-9 7-13z" fill="'+c+'" stroke="#d1d5db"/><rect x="16" y="27" width="22" height="11" fill="#fff" opacity=".85"/>';
   else if(f.shape==='cake')inner='<rect x="9" y="26" width="36" height="18" rx="3" fill="#fbcfe8"/><rect x="9" y="26" width="36" height="7" fill="'+c+'"/><circle cx="27" cy="19" r="7" fill="#dc2626"/><path d="M27 12 q4-6 9-5" stroke="#65a30d" stroke-width="3" fill="none"/>';
   else if(f.shape==='mandu')inner='<path d="M8 36 Q10 16 27 15 Q44 16 46 36 Q27 44 8 36Z" fill="#fef3c7" stroke="'+c+'" stroke-width="3"/><path d="M16 22 q4 5 0 9 M27 20 q4 5 0 10 M38 22 q4 5 0 9" stroke="'+c+'" stroke-width="3" fill="none"/>';
   else if(f.shape==='sand')inner='<polygon points="8,42 46,42 46,14" fill="#fde68a"/><polygon points="8,42 46,14 8,14" fill="#fff7ed"/><path d="M8 36 L40 36" stroke="'+c+'" stroke-width="5"/>';
+  else if(f.shape==='burger')inner='<path d="M9 24 Q27 6 45 24Z" fill="#f59e0b"/><rect x="9" y="25" width="36" height="6" rx="3" fill="#65a30d"/><rect x="9" y="32" width="36" height="7" rx="3" fill="#92400e"/><path d="M9 41 h36 q-4 7-18 7 q-14 0-18-7z" fill="#f59e0b"/>';
+  else if(f.shape==='pizza')inner='<polygon points="8,12 46,12 27,48" fill="#fde68a"/><rect x="8" y="9" width="38" height="7" rx="3" fill="#d97706"/><circle cx="22" cy="24" r="5" fill="'+c+'"/><circle cx="33" cy="20" r="5" fill="'+c+'"/><circle cx="27" cy="34" r="5" fill="'+c+'"/>';
+  else if(f.shape==='bread')inner='<ellipse cx="27" cy="29" rx="20" ry="15" fill="#fbbf24"/><path d="M13 24 q14-10 28 0" stroke="'+c+'" stroke-width="6" fill="none"/>';
+  else if(f.shape==='donut')inner='<circle cx="27" cy="27" r="19" fill="#d97706"/><circle cx="27" cy="25" r="18" fill="'+c+'" opacity=".75"/><circle cx="27" cy="27" r="7" fill="#fff7ed"/>';
+  else if(f.shape==='round')inner='<circle cx="27" cy="27" r="18" fill="'+c+'"/><circle cx="20" cy="21" r="4" fill="#fff" opacity=".7"/><circle cx="33" cy="31" r="3" fill="#fff" opacity=".6"/>';
+  else if(f.shape==='candy')inner='<polygon points="6,20 18,27 6,34" fill="'+c+'"/><polygon points="48,20 36,27 48,34" fill="'+c+'"/><circle cx="27" cy="27" r="11" fill="'+c+'"/><path d="M21 20 q6 7 12 0" stroke="#fff" stroke-width="3" fill="none"/>';
+  else if(f.shape==='egg')inner='<ellipse cx="27" cy="28" rx="15" ry="19" fill="#fff" stroke="#e5e7eb" stroke-width="2"/><circle cx="27" cy="32" r="8" fill="#f59e0b"/>';
+  else if(f.shape==='box')inner='<rect x="8" y="14" width="38" height="28" rx="4" fill="'+c+'"/><rect x="8" y="14" width="38" height="9" fill="#000" opacity=".16"/><rect x="15" y="28" width="24" height="8" rx="2" fill="#fff" opacity=".9"/>';
   else inner='<rect x="13" y="8" width="28" height="38" rx="5" fill="'+c+'"/><rect x="13" y="8" width="28" height="7" fill="#000" opacity=".18"/><circle cx="27" cy="29" r="9" fill="#fff" opacity=".9"/>';
   return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 54 54" aria-hidden="true">'+inner+'</svg>';
 }
 
-var tray=[], phase='shop', viewers=0, likes=0, full=0, timeLeft=GAME_SECONDS, speed=1, paused=false;
+var budget=30000, tray=[], phase='shop', viewers=0, likes=0, full=0, timeLeft=GAME_SECONDS, speed=1, paused=false;
 var eatItems=[], bittenIds=[], foundCombos=[], timerId=null, needlePos=0, needleDir=1, needleId=null, chewing=false, eatenCount=0;
+var activeCat='전체', query='';
 var $=function(id){return document.getElementById(id);};
 function fmt(n){return n.toLocaleString('ko-KR');}
 function msg(t){$('sceneMsg').textContent=t;}
 function renderStats(){
-  $('stBudget').textContent=fmt(BUDGET-trayTotal(tray))+'원';
+  $('stBudget').textContent=fmt(budget-trayTotal(tray))+'원';
   $('stViewers').textContent=fmt(Math.round(viewers));
   $('stLikes').textContent=fmt(Math.round(likes));
   $('stFull').textContent=Math.min(100,Math.round(full))+'%';
@@ -297,39 +381,49 @@ function renderBest(){
     $('bestLine').textContent=b?('내 최고 기록: 시청자 '+fmt(b.viewers)+'명 · 좋아요 '+fmt(b.likes)+'개 ('+b.grade+')'):'';
   }catch(e){}
 }
+function renderTabs(){
+  var box=$('catTabs');box.innerHTML='';
+  ['전체'].concat(CATEGORIES).forEach(function(cat){
+    var b=document.createElement('button');b.textContent=cat;
+    if(cat===activeCat)b.className='on';
+    b.onclick=function(){activeCat=cat;renderTabs();renderShop();};
+    box.appendChild(b);
+  });
+}
 function renderShop(){
   var grid=$('foodGrid');grid.innerHTML='';
-  FOODS.forEach(function(f){
+  var list=filterFoods(activeCat,query);
+  if(!list.length)grid.innerHTML='<p class="hint">찾는 음식이 없어요. 다른 이름으로 검색해보세요.</p>';
+  list.forEach(function(f){
     var b=document.createElement('button');b.className='food';
-    b.innerHTML=iconSVG(f)+'<span class="nm">'+f.name+'</span><span class="pr">'+fmt(f.price)+'원</span><span class="meta">맛 '+f.taste+' · 배부름 '+f.full+'</span>';
-    b.disabled=phase!=='shop'||trayTotal(tray)+f.price>BUDGET||tray.length>=10;
-    b.onclick=function(){tray.push(f.id);msg(f.name+'을(를) 쟁반에 담았어요!');renderShop();};
+    b.innerHTML=iconSVG(f)+'<span class="nm">'+f.name+'</span><span class="pr">'+fmt(f.price)+'원</span><span class="meta">'+f.cat+' · 맛 '+f.taste+' · 배부름 '+f.full+'</span>';
+    b.disabled=phase!=='shop'||trayTotal(tray)+f.price>budget||tray.length>=12;
+    b.onclick=function(){tray.push(f.id);msg(f.name+'을(를) 쟁반에 담았어요! ('+tray.length+'개)');renderShop();};
     grid.appendChild(b);
   });
-  var list=$('trayList');
-  if(!tray.length){list.innerHTML='<p class="hint">아직 비어 있어요. 맛있는 걸 골라보세요!</p>';}
+  var tl=$('trayList');
+  if(!tray.length){tl.innerHTML='<p class="hint">아직 비어 있어요. 맛있는 걸 골라보세요!</p>';}
   else{
-    list.innerHTML='';
+    tl.innerHTML='';
     tray.forEach(function(id,i){
       var f=foodById(id),row=document.createElement('div');row.className='trayItem';
       row.innerHTML=iconSVG(f,34)+'<span class="grow">'+f.name+'</span><b>'+fmt(f.price)+'원</b>';
       var del=document.createElement('button');del.textContent='빼기';
       del.onclick=function(){tray.splice(i,1);renderShop();};
-      row.appendChild(del);list.appendChild(row);
+      row.appendChild(del);tl.appendChild(row);
     });
   }
-  $('trayTotal').textContent=tray.length?('· 합계 '+fmt(trayTotal(tray))+'원'):'';
+  $('trayTotal').textContent=tray.length?('· '+tray.length+'개 합계 '+fmt(trayTotal(tray))+'원'):'';
   $('startBtn').disabled=!tray.length;
   renderTable();renderStats();
 }
 function renderTable(){
   var g=$('tableFoods');g.innerHTML='';
   var ids=phase==='live'||phase==='done'?eatItems.filter(function(e){return e.bitesLeft>0;}).map(function(e){return e.id;}):tray;
-  ids.slice(0,6).forEach(function(id,i){
-    var f=foodById(id);
+  ids.slice(0,8).forEach(function(id,i){
     var el=document.createElementNS('http://www.w3.org/2000/svg','g');
-    el.setAttribute('transform','translate('+(222+i*34)+',262) scale(0.72)');
-    el.innerHTML=iconSVG(f,54).replace(/<\/?svg[^>]*>/g,'');
+    el.setAttribute('transform','translate('+(178+i*36)+',314) scale(0.78)');
+    el.innerHTML=iconSVG(foodById(id),54).replace(/<\/?svg[^>]*>/g,'');
     g.appendChild(el);
   });
 }
@@ -347,7 +441,7 @@ function spawnHearts(){
   var g=$('hearts');
   for(var i=0;i<3;i++){
     var t=document.createElementNS('http://www.w3.org/2000/svg','path');
-    var x=290+Math.random()*70,y=150+Math.random()*20;
+    var x=292+Math.random()*56,y=205+Math.random()*16;
     t.setAttribute('d','M'+x+' '+y+' c-6-10-22-4-16 7 c3 7 10 10 16 16 c6-6 13-9 16-16 c6-11-10-17-16-7z');
     t.setAttribute('fill','#ec4899');t.setAttribute('class','heart');
     g.appendChild(t);
@@ -380,8 +474,7 @@ function takeBite(idx){
   msg(f.name+' 한 입! '+q.label+' 시청자 +'+gain+'명');
   if(q.mult>=2.2){spawnHearts();addComment('꿀맛 타이밍! 표정이 말해주네요');}
   else if(Math.random()<0.45)addComment(COMMENTS[Math.floor(Math.random()*COMMENTS.length)]);
-  var fresh=newlyFoundCombos(bittenIds,foundCombos);
-  fresh.forEach(function(c){
+  newlyFoundCombos(bittenIds,foundCombos).forEach(function(c){
     foundCombos.push(c.name);viewers+=c.bonus;likes+=60;
     addComment(c.name+' 발견! 시청자가 몰려와요!',true);
     msg('꿀조합 발견! '+c.name+' 시청자 +'+c.bonus+'명');
@@ -465,20 +558,71 @@ function resetGame(){
   msg('쟁반에 음식을 담아 방송을 준비해요!');
   renderShop();
 }
-// 장면 장식: 선반·냉장고 음식 그림
+// 실제 편의점처럼: 양쪽 선반에 포장지를 원근감 있게 빽빽히 채우기 (브랜드 없는 generic 포장지)
 (function decorate(){
-  var shelf=['triangle','ramen','snack','gimbap','hotbar','mandu'],fridge=['drink','ice','dessert','drink','ice','dessert'];
-  function fill(id,ids,x0,y0){
-    var g=$(id);
-    ids.forEach(function(fid,i){
-      var el=document.createElementNS('http://www.w3.org/2000/svg','g');
-      el.setAttribute('transform','translate('+(x0+(i%3)*48)+','+(y0+Math.floor(i/3)*56)+') scale(0.8)');
-      el.innerHTML=iconSVG(foodById(fid),54).replace(/<\/?svg[^>]*>/g,'');
-      g.appendChild(el);
-    });
+  var palette=['#dc2626','#f97316','#eab308','#22c55e','#0284c7','#7c3aed','#ec4899','#14b8a6','#f43f5e','#65a30d','#2563eb','#d97706'];
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  function poly(g,pts,fill,op){
+    var p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+    p.setAttribute('points',pts.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' '));
+    p.setAttribute('fill',fill);if(op)p.setAttribute('opacity',op);
+    g.appendChild(p);return p;
   }
-  fill('shelfItems',shelf,34,86);fill('fridgeItems',fridge,482,86);
+  function shelf(gid,mirror){
+    var g=$(gid);
+    function X(x){return mirror?640-x:x;}
+    // 선반 몸통
+    poly(g,[[X(0),64],[X(248),118],[X(248),262],[X(0),400]],'#374151');
+    var levelsFront=[118,172,228,286,348],levelsBack=[150,178,206,234,262];
+    for(var r=0;r<5;r++){
+      var cols=8;
+      for(var cix=0;cix<cols;cix++){
+        var t0=cix/cols,t1=(cix+0.92)/cols;
+        function px(t){return 4+244*t;}
+        function py(t,lv){return levelsFront[lv]+(levelsBack[lv]-levelsFront[lv])*t;}
+        var h=(levelsFront[r]-(r?levelsFront[r-1]:64))*0.82*(1-0.55*t0);
+        var x0=X(px(t0)),x1=X(px(t1));
+        var yb0=py(t0,r),yb1=py(t1,r);
+        var col=palette[Math.floor(rnd()*palette.length)];
+        poly(g,[[x0,yb0-h],[x1,yb1-h*0.92],[x1,yb1],[x0,yb0]],col);
+        // 포장지 라벨 띠
+        poly(g,[[x0,yb0-h*0.62],[x1,yb1-h*0.57],[x1,yb1-h*0.34],[x0,yb0-h*0.38]],'#ffffff',0.85);
+        if(rnd()<0.5)poly(g,[[x0,yb0-h],[x1,yb1-h*0.92],[x1,yb1-h*0.8],[x0,yb0-h*0.86]],'#111827',0.18);
+      }
+      // 선반판
+      poly(g,[[X(0),levelsFront[r]],[X(248),levelsBack[r]],[X(248),levelsBack[r]+5],[X(0),levelsFront[r]+8]],'#f9fafb');
+      poly(g,[[X(0),levelsFront[r]+8],[X(248),levelsBack[r]+5],[X(248),levelsBack[r]+9],[X(0),levelsFront[r]+13]],'#9ca3af');
+    }
+    // 앞쪽 기둥
+    poly(g,[[X(0),56],[X(16),60],[X(16),400],[X(0),400]],'#111827');
+  }
+  shelf('leftShelf',false);shelf('rightShelf',true);
+  // 냉장고 문 3개 + 음료 줄
+  var fg=$('fridgeDoors');
+  for(var d=0;d<3;d++){
+    var x=252+d*47;
+    var door=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    door.setAttribute('x',x);door.setAttribute('y',126);door.setAttribute('width',43);door.setAttribute('height',132);
+    door.setAttribute('fill','#e0f2fe');door.setAttribute('stroke','#38bdf8');door.setAttribute('stroke-width','2');
+    fg.appendChild(door);
+    for(var row=0;row<5;row++)for(var col2=0;col2<5;col2++){
+      var can=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      can.setAttribute('x',x+4+col2*8);can.setAttribute('y',132+row*25);can.setAttribute('width',6);can.setAttribute('height',17);
+      can.setAttribute('rx',2);can.setAttribute('fill',palette[Math.floor(rnd()*palette.length)]);
+      fg.appendChild(can);
+    }
+  }
 })();
+Array.prototype.forEach.call($('budgetSeg').children,function(b){
+  b.onclick=function(){
+    var nb=parseInt(b.getAttribute('data-budget'),10);
+    if(trayTotal(tray)>nb){msg('쟁반 합계가 새 예산보다 커요. 음식을 먼저 빼주세요.');return;}
+    budget=nb;
+    Array.prototype.forEach.call($('budgetSeg').children,function(x){x.classList.remove('on');});
+    b.classList.add('on');renderShop();
+  };
+});
+$('searchInput').addEventListener('input',function(e){query=e.target.value.trim();renderShop();});
 $('startBtn').onclick=startGame;
 $('againBtn').onclick=resetGame;
 $('endBtn').onclick=function(){endGame('방송을 마쳤어요');};
@@ -491,7 +635,7 @@ $('copyBtn').onclick=function(){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){$('copyMsg').textContent=text;});}
   else{$('copyMsg').textContent=text;}
 };
-renderBest();renderShop();
+renderTabs();renderBest();renderShop();
 </script>
 </body>
 </html>
