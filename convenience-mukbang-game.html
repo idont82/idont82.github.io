@@ -35,18 +35,18 @@ button:disabled{background:#d1d5db;cursor:default}
 .track{flex:1;background:rgba(255,255,255,.28);border-radius:99px;height:12px;overflow:hidden}
 .fill{height:100%;width:0;background:linear-gradient(90deg,#84cc16,#eab308,#dc2626);transition:width .25s}
 .timeFill{background:#fb923c;width:100%}
-.msg{position:absolute;top:calc(116px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;background:rgba(17,24,39,.78);color:#fff;font-weight:800;font-size:15px;padding:8px 15px;border-radius:99px;max-width:94vw;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.msg{position:absolute;top:calc(104px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;background:rgba(17,24,39,.72);color:#fff;font-weight:800;font-size:13px;padding:5px 11px;border-radius:99px;max-width:82vw;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 댓글 오버레이 */
-body[data-phase="live"] .msg,body[data-phase="done"] .msg{top:calc(146px + env(safe-area-inset-top))}
-.comments{position:absolute;left:10px;bottom:calc(318px + env(safe-area-inset-bottom));width:min(62vw,300px);z-index:4;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;gap:5px}
+body[data-phase="live"] .msg,body[data-phase="done"] .msg{top:calc(126px + env(safe-area-inset-top))}
+.comments{position:absolute;left:8px;bottom:calc(240px + env(safe-area-inset-bottom));width:min(56vw,240px);z-index:4;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
 body[data-phase="shop"] .comments{display:none}
-.comment{background:rgba(17,24,39,.66);color:#fff;border-radius:14px;padding:7px 11px;font-size:13.5px;line-height:1.4;animation:chatIn .32s ease;backdrop-filter:blur(3px);word-break:break-word}
+.comment{background:rgba(17,24,39,.52);color:#fff;border-radius:12px;padding:5px 8px;font-size:12px;line-height:1.35;animation:chatIn .32s ease;backdrop-filter:blur(3px);word-break:break-word}
 .comment b{color:#fda4af;margin-right:5px}
 .comment.special{background:rgba(250,204,21,.94);color:#713f12;font-weight:800}
 .comment.special b{color:#b45309}
 .comment.me{background:rgba(236,72,153,.92);font-weight:800}
 .comment.me b{color:#fff}
-.comment.heartChat{font-size:16px;letter-spacing:2px}
+.comment.heartChat{font-size:14px;letter-spacing:2px}
 @keyframes chatIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes pop{from{transform:translateY(8px) scale(.95);opacity:0}to{transform:none;opacity:1}}
 /* 하단 시트 공통 */
@@ -54,7 +54,7 @@ body[data-phase="shop"] .comments{display:none}
 .grab{width:52px;height:5px;border-radius:99px;background:#d6c7b8;margin:0 auto 6px;flex:0 0 auto}
 .sheet h2{font-size:17px;margin:0 0 2px}
 .hint{font-size:12.5px;color:#6b7280;line-height:1.45;margin:0 0 6px}
-#shopSheet{height:min(72dvh,660px)}
+#shopSheet{height:min(62dvh,600px)}
 #shopSheet>*{flex:0 0 auto}
 #shopSheet>.foods{flex:1 1 auto}
 body[data-phase="live"] #shopSheet,body[data-phase="done"] #shopSheet{display:none}
@@ -81,26 +81,26 @@ body[data-phase="live"] #shopSheet,body[data-phase="done"] #shopSheet{display:no
 #startBtn:disabled{background:#fca5a5}
 .best{font-size:12px;color:#9a3412;font-weight:800;text-align:center;margin-top:5px;min-height:15px}
 /* 방송 중 하단 바 */
-#eatBar{display:none}
+#eatBar{display:none;padding-top:5px}
 body[data-phase="live"] #eatBar{display:flex}
-.timing .bar{position:relative;height:18px;border-radius:99px;background:#e5e7eb;overflow:hidden}
+.timing .bar{position:relative;height:14px;border-radius:99px;background:#e5e7eb;overflow:hidden}
 .timing .good{position:absolute;left:25%;width:50%;top:0;bottom:0;background:#a3e635;opacity:.5}
 .timing .sweet{position:absolute;left:40%;width:20%;top:0;bottom:0;background:#22c55e}
 .timing .needle{position:absolute;top:0;bottom:0;width:5px;background:#111827;border-radius:3px;left:0}
-.timing p{margin:3px 0 6px;font-size:12px;color:#6b7280;text-align:center;font-weight:700}
+.timing p{margin:2px 0 4px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#6b7280;text-align:center;font-weight:700}
 .eatGrid{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .eatGrid::-webkit-scrollbar{display:none}
-.eatBtn{flex:0 0 auto;width:86px;background:#fffbeb;border:2px solid #fdba74;color:#1f2937;padding:7px 4px;border-radius:14px;touch-action:pan-x}
+.eatBtn{flex:0 0 auto;width:74px;background:#fffbeb;border:2px solid #fdba74;color:#1f2937;padding:7px 4px;border-radius:14px;touch-action:pan-x}
 .eatBtn.done{opacity:.35}.eatBtn .nm{display:block;font-size:13px;margin-top:2px}
 .eatBtn .bites{display:block;font-size:11px;color:#9a3412}
-.controls{display:flex;gap:6px;margin-top:7px}
-.controls button{flex:1;background:#374151;padding:9px 4px;font-size:14px}
-.chatRow{display:flex;gap:6px;margin-top:7px}
-.chatRow input{flex:1;min-width:0;font-size:16px;font-family:inherit;padding:9px 12px;border:2px solid #fbcfe8;border-radius:99px;background:#fff}
-.chatRow button{flex:0 0 auto;background:#ec4899;border-radius:99px;padding:9px 16px;font-size:15px}
+.controls{display:flex;gap:6px;margin-top:5px}
+.controls button{flex:1;background:#374151;padding:7px 4px;font-size:13.5px}
+.chatRow{display:flex;gap:6px;margin-top:5px}
+.chatRow input{flex:1;min-width:0;font-size:16px;font-family:inherit;padding:7px 12px;border:2px solid #fbcfe8;border-radius:99px;background:#fff}
+.chatRow button{flex:0 0 auto;background:#ec4899;border-radius:99px;padding:7px 14px;font-size:14px}
 .controls button.on{background:#f97316}
 /* 꾸미기 패널 */
-#customPanel{height:min(64dvh,620px);transform:translateY(105%);transition:transform .32s ease;z-index:8}
+#customPanel{height:min(54dvh,560px);transform:translateY(105%);transition:transform .32s ease;z-index:8}
 #customPanel.open{transform:none}
 #customBody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-right:2px}
 .lookSec{margin:10px 0}
@@ -110,6 +110,7 @@ body[data-phase="live"] #eatBar{display:flex}
 .lookOpt.on{background:#111827;color:#fff;border-color:#ec4899}
 .swatch{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #d1d5db}
 .swatch.on{box-shadow:0 0 0 3px #ec4899;transform:scale(1.1)}
+#idolPresetBtn{width:100%;background:linear-gradient(90deg,#ec4899,#a855f7);font-size:16px;padding:13px;border-radius:14px;margin:4px 0 2px;box-shadow:0 4px 14px rgba(236,72,153,.4)}
 .customBtns{display:flex;gap:8px;margin-top:10px}
 .customBtns button{flex:1;padding:13px 4px;font-size:15px}
 #randomBtn{background:#7c3aed}#resetLookBtn{background:#fff;color:#c2410c;border:2px solid #fdba74}#closeCustomBtn{background:#111827}
@@ -180,7 +181,7 @@ body[data-phase="live"] #eatBar{display:flex}
 <section class="sheet" id="eatBar" aria-label="먹기">
   <div class="grab"></div>
   <div class="timing"><div class="bar"><div class="good"></div><div class="sweet"></div><div class="needle" id="needle"></div></div>
-  <p>테이블 위 음식이나 아래 버튼을 눌러 먹어요. 바늘이 초록 구간일 때 누르면 “꿀맛!” 보너스</p></div>
+  <p>음식을 눌러 먹어요 · 바늘이 초록 구간이면 “꿀맛!” 보너스</p></div>
   <div class="eatGrid" id="eatGrid"></div>
   <div class="chatRow">
     <input id="myChatInput" type="text" maxlength="60" placeholder="팬들에게 한마디 해보세요" aria-label="팬들에게 채팅 보내기">
@@ -198,6 +199,7 @@ body[data-phase="live"] #eatBar{display:flex}
   <div class="grab"></div>
   <h2>소영이 꾸미기</h2>
   <p class="hint">고르면 바로 바뀌고, 다음에 와도 그대로 유지돼요.</p>
+  <button id="idolPresetBtn" type="button">✨ 아이돌 스타일로 바꾸기</button>
   <div id="customBody"></div>
   <div class="customBtns">
     <button id="randomBtn" type="button">랜덤 꾸미기</button>
@@ -335,11 +337,12 @@ function gradeFor(viewers,likes,eaten){
 var LOOK_OPTIONS={
   hair:[['long','긴 생머리'],['twin','양갈래'],['bob','단발머리'],['bun','똥머리']],
   hairColor:[['black','검정','#26201f','#100d0c'],['brown','갈색','#6b3f22','#472812'],['pink','분홍','#f472b6','#db2777'],['blue','파랑','#3b82f6','#1d4ed8'],['yellow','노랑','#eab308','#a16207'],['purple','보라','#a855f7','#7e22ce']],
-  outfit:[['hoodie','후드티'],['dress','원피스'],['tee','티셔츠']],
-  clothColor:[['pink','분홍','#f472b6','#db2777'],['mint','민트','#2dd4bf','#0f766e'],['sky','하늘','#38bdf8','#0369a1'],['yellow','노랑','#facc15','#ca8a04'],['lavender','연보라','#c4b5fd','#7c3aed'],['red','빨강','#f87171','#b91c1c']],
-  accessory:[['none','없음'],['ribbon','리본'],['glasses','안경'],['cap','모자']]
+  outfit:[['idol','무대 의상'],['hoodie','후드티'],['dress','원피스'],['tee','티셔츠']],
+  clothColor:[['white','흰색','#f8fafc','#cbd5e1'],['pink','분홍','#f472b6','#db2777'],['mint','민트','#2dd4bf','#0f766e'],['sky','하늘','#38bdf8','#0369a1'],['yellow','노랑','#facc15','#ca8a04'],['lavender','연보라','#c4b5fd','#7c3aed'],['red','빨강','#f87171','#b91c1c']],
+  accessory:[['none','없음'],['earring','귀걸이'],['ribbon','리본'],['glasses','안경'],['cap','모자']]
 };
-var LOOK_DEFAULT={hair:'long',hairColor:'brown',outfit:'hoodie',clothColor:'pink',accessory:'none'};
+var LOOK_DEFAULT={hair:'long',hairColor:'black',outfit:'idol',clothColor:'white',accessory:'earring'};
+var IDOL_LOOK={hair:'long',hairColor:'black',outfit:'idol',clothColor:'white',accessory:'earring'};
 function validLook(look){
   var out={},k;
   for(k in LOOK_DEFAULT){
@@ -391,7 +394,15 @@ var budget=30000, tray=[], phase='shop', viewers=0, likes=0, full=0, timeLeft=GA
 var eatItems=[], bittenIds=[], foundCombos=[], timerId=null, needlePos=0, needleDir=1, needleId=null, chewing=false, eatenCount=0;
 var activeCat='전체', query='';
 var look=validLook(null);
-try{look=validLook(JSON.parse(localStorage.getItem('mukbangLook')||'null'));}catch(e){}
+try{
+  if(localStorage.getItem('mukbangLookVer')!=='2'){
+    look=validLook(IDOL_LOOK);
+    localStorage.setItem('mukbangLook',JSON.stringify(look));
+    localStorage.setItem('mukbangLookVer','2');
+  }else{
+    look=validLook(JSON.parse(localStorage.getItem('mukbangLook')||'null'));
+  }
+}catch(e){}
 var $=function(id){return document.getElementById(id);};
 function fmt(n){return n.toLocaleString('ko-KR');}
 function msg(t){$('sceneMsg').textContent=t;}
@@ -450,6 +461,7 @@ $('customBtn').onclick=function(){$('customPanel').classList.add('open');documen
 $('closeCustomBtn').onclick=function(){$('customPanel').classList.remove('open');document.body.classList.remove('custom-open');};
 $('randomBtn').onclick=function(){look=randomLook(Math.random);applyLook();msg('새 모습으로 변신했어요!');};
 $('resetLookBtn').onclick=function(){look=validLook(null);applyLook();};
+$('idolPresetBtn').onclick=function(){look=validLook(IDOL_LOOK);applyLook();msg('아이돌 스타일로 변신했어요! ✨');};
 /* 상점 */
 function renderTabs(){
   var box=$('catTabs');box.innerHTML='';
@@ -529,7 +541,7 @@ function addChat(text,kind,name){
   var span=document.createElement('span');span.textContent=text;
   d.appendChild(b);d.appendChild(span);
   box.appendChild(d);
-  while(box.children.length>5)box.removeChild(box.firstChild);
+  while(box.children.length>3)box.removeChild(box.firstChild);
 }
 function addComment(text,special){addChat(text,special?'special':'');}
 function nextChatDelay(){
@@ -582,7 +594,7 @@ function renderEat(){
   var grid=$('eatGrid');grid.innerHTML='';
   eatItems.forEach(function(e,idx){
     var f=foodById(e.id),b=document.createElement('button');b.type='button';b.className='eatBtn'+(e.bitesLeft<=0?' done':'');
-    b.innerHTML=iconSVG(f,46)+'<span class="nm">'+f.name+'</span><span class="bites">'+(e.bitesLeft>0?('남은 한 입 '+e.bitesLeft):'다 먹었어요!')+'</span>';
+    b.innerHTML=iconSVG(f,34)+'<span class="nm">'+f.name+'</span><span class="bites">'+(e.bitesLeft>0?('남은 한 입 '+e.bitesLeft):'다 먹었어요!')+'</span>';
     b.disabled=e.bitesLeft<=0||chewing||paused||phase!=='live';
     b.onclick=function(){takeBite(idx);};
     grid.appendChild(b);
@@ -756,8 +768,9 @@ var scene=new THREE.Scene();
 scene.background=new THREE.Color(0xe9eef3);
 scene.fog=new THREE.Fog(0xe9eef3,10,22);
 var camera=new THREE.PerspectiveCamera(52,1,0.1,60);
-var camBase=new THREE.Vector3(0,1.74,5.65);
-var camTarget=new THREE.Vector3(0,1.32,-0.6);
+var camBase=new THREE.Vector3(0,2.02,4.55);
+var camTarget=new THREE.Vector3(0,1.62,0.1);
+var camDist=4.55;
 camera.position.copy(camBase);
 
 function std(color,rough,metal,extra){
@@ -916,7 +929,7 @@ for(var d=0;d<3;d++){
 var front=new THREE.Group();scene.add(front);
 var charGroup=new THREE.Group();charGroup.position.set(0,0,0.92);front.add(charGroup);
 
-var skinMat=new THREE.MeshPhysicalMaterial({color:0xf6c79b,roughness:0.55,clearcoat:0.25,clearcoatRoughness:0.7});
+var skinMat=new THREE.MeshPhysicalMaterial({color:0xf9dcC4,roughness:0.5,clearcoat:0.3,clearcoatRoughness:0.65});
 var skinDark=std(0xe2a173,0.6);
 var hairMat=new THREE.MeshPhysicalMaterial({color:0x6b3f22,roughness:0.38,clearcoat:0.55,clearcoatRoughness:0.45});
 var hairDarkMat=new THREE.MeshPhysicalMaterial({color:0x472812,roughness:0.45,clearcoat:0.4});
@@ -930,7 +943,7 @@ torso.castShadow=true;
 var neck=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.16,0.3,20),skinMat);
 neck.position.set(0,1.46,0.02);charGroup.add(neck);
 var outfitGroups={};
-['hoodie','dress','tee'].forEach(function(k){outfitGroups[k]=new THREE.Group();charGroup.add(outfitGroups[k]);});
+['idol','hoodie','dress','tee'].forEach(function(k){outfitGroups[k]=new THREE.Group();charGroup.add(outfitGroups[k]);});
 (function(){
   var g=outfitGroups.hoodie;
   var hood=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.09,14,28),clothDarkMat);
@@ -959,6 +972,32 @@ var outfitGroups={};
   collar.position.set(0,1.42,0.05);collar.rotation.x=1.25;g.add(collar);
   var band=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.53,0.16,30,1,true),whiteMat);
   band.position.set(0,0.92,0);band.scale.set(0.94,1,0.74);g.add(band);
+})();
+
+(function(){
+  var g=outfitGroups.idol;
+  var gold=std(0xd4af37,0.3,0.85);
+  // 트위드 재킷 앞판 두 장
+  [-1,1].forEach(function(side){
+    var panel=box(0.34,0.62,0.1,clothDarkMat,side*0.24,1.06,0.3,g);
+    panel.rotation.y=side*-0.32;panel.rotation.z=side*0.05;
+    var trim=box(0.045,0.6,0.04,gold,side*0.1,1.06,0.4,g);
+    trim.rotation.y=side*-0.32;
+    // 재킷 소매 커프스
+    var cuff=new THREE.Mesh(new THREE.TorusGeometry(0.115,0.035,10,22),clothDarkMat);
+    cuff.position.set(side*0.56,1.02,0.27);cuff.rotation.x=1.1;cuff.rotation.z=side*0.5;g.add(cuff);
+  });
+  // 흰 블라우스 가슴 부분 + 칼라
+  sphere(0.3,clothMat,0,1.16,0.22,g,0.72,0.95,0.62);
+  var collar=new THREE.Mesh(new THREE.TorusGeometry(0.19,0.045,12,28),clothMat);
+  collar.position.set(0,1.44,0.06);collar.rotation.x=1.3;g.add(collar);
+  // 금단추 + 작은 리본 브로치
+  [1.22,1.05,0.88].forEach(function(y){sphere(0.032,gold,0,y,0.42,g,1,1,0.55);});
+  sphere(0.045,std(0xec4899,0.45),-0.2,1.3,0.4,g,1.5,0.8,0.5);
+  sphere(0.03,gold,-0.2,1.3,0.44,g);
+  // 허리 벨트
+  var belt=new THREE.Mesh(new THREE.TorusGeometry(0.45,0.04,12,32),clothDarkMat);
+  belt.position.set(0,0.82,0);belt.rotation.x=Math.PI/2;belt.scale.set(0.94,0.76,1);g.add(belt);
 })();
 
 /* 팔 */
@@ -992,37 +1031,49 @@ head.castShadow=true;
 sphere(0.17,skinMat,0,-0.27,0.05,headGroup,0.95,0.62,0.8);
 var eyeGroups=[];
 [-1,1].forEach(function(side){
-  var eg=new THREE.Group();eg.position.set(side*0.125,0.045,0.315);headGroup.add(eg);eyeGroups.push(eg);
-  sphere(0.062,whiteMat,0,0,0,eg,1.18,0.85,0.45);
-  sphere(0.034,std(0x5b3a24,0.3),0,0.002,0.036,eg,1,1.12,0.5);
-  sphere(0.014,std(0x160d08,0.25),0,0.002,0.05,eg,1,1.1,0.5);
-  sphere(0.009,new THREE.MeshBasicMaterial({color:0xffffff}),0.011,0.016,0.062,eg);
-  var lash=new THREE.Mesh(new THREE.TorusGeometry(0.06,0.0085,8,24,Math.PI),std(0x2b1a10,0.5));
+  var eg=new THREE.Group();eg.position.set(side*0.128,0.05,0.312);headGroup.add(eg);eyeGroups.push(eg);
+  sphere(0.07,whiteMat,0,0,0,eg,1.22,0.92,0.45);
+  sphere(0.04,std(0x4a2c1a,0.25),0,0.002,0.038,eg,1,1.15,0.5);
+  sphere(0.018,std(0x160d08,0.2),0,0.002,0.055,eg,1,1.12,0.5);
+  sphere(0.012,new THREE.MeshBasicMaterial({color:0xffffff}),0.013,0.02,0.068,eg);
+  sphere(0.006,new THREE.MeshBasicMaterial({color:0xffffff}),-0.014,-0.014,0.066,eg);
+  var lash=new THREE.Mesh(new THREE.TorusGeometry(0.068,0.011,8,24,Math.PI),std(0x1a100a,0.45));
   lash.position.set(0,0.012,0.038);lash.scale.set(1.15,0.78,1);eg.add(lash);
-  capsuleBetween(new THREE.Vector3(side*0.055,0.035,0.04),new THREE.Vector3(side*0.085,0.06,0.03),0.007,std(0x2b1a10,0.5),eg);
+  capsuleBetween(new THREE.Vector3(side*0.06,0.04,0.04),new THREE.Vector3(side*0.1,0.075,0.028),0.009,std(0x1a100a,0.45),eg);
+  var aegyo=new THREE.Mesh(new THREE.TorusGeometry(0.052,0.006,8,24,Math.PI),std(0xe8a58c,0.7));
+  aegyo.position.set(0,-0.045,0.04);aegyo.rotation.z=Math.PI;aegyo.scale.set(1.15,0.7,1);eg.add(aegyo);
   var browCurve=new THREE.CatmullRomCurve3([
-    new THREE.Vector3(side*0.19,0.175,0.28),
-    new THREE.Vector3(side*0.125,0.205,0.315),
-    new THREE.Vector3(side*0.055,0.185,0.305)
+    new THREE.Vector3(side*0.2,0.185,0.27),
+    new THREE.Vector3(side*0.13,0.2,0.312),
+    new THREE.Vector3(side*0.05,0.195,0.305)
   ]);
-  var brow=new THREE.Mesh(new THREE.TubeGeometry(browCurve,14,0.011,8),std(0x5b3a24,0.6));
+  var brow=new THREE.Mesh(new THREE.TubeGeometry(browCurve,14,0.013,8),std(0x3a2417,0.55));
   headGroup.add(brow);
   var blush=sphere(0.062,new THREE.MeshStandardMaterial({color:0xfda4af,transparent:true,opacity:0.55,roughness:0.9}),side*0.195,-0.13,0.27,headGroup,1.25,0.68,0.35);
   blush.rotation.y=side*-0.45;
 });
-sphere(0.035,skinDark,0,-0.075,0.345,headGroup,0.75,1.25,0.7);
+sphere(0.032,skinDark,0,-0.07,0.35,headGroup,0.7,1.3,0.75);
+capsuleBetween(new THREE.Vector3(0,0.02,0.345),new THREE.Vector3(0,-0.06,0.365),0.012,new THREE.MeshStandardMaterial({color:0xffe9d6,roughness:0.4}),headGroup);
 var mouthGroup=new THREE.Group();mouthGroup.position.set(0,-0.205,0.325);headGroup.add(mouthGroup);
-sphere(0.052,std(0x9f1239,0.45),0,0,0,mouthGroup,1.25,0.72,0.42);
-sphere(0.045,std(0xe11d63,0.4),0,0.022,0.014,mouthGroup,1.3,0.5,0.45);
-sphere(0.042,std(0xfb7185,0.4),0,-0.026,0.016,mouthGroup,1.2,0.48,0.45);
+sphere(0.055,std(0x9f1239,0.4),0,0,0,mouthGroup,1.35,0.78,0.45);
+sphere(0.05,std(0xe5487c,0.35),0,0.024,0.016,mouthGroup,1.35,0.55,0.48);
+sphere(0.047,std(0xf97d9d,0.32),0,-0.028,0.018,mouthGroup,1.28,0.55,0.48);
+sphere(0.016,new THREE.MeshBasicMaterial({color:0xffffff}),0.02,-0.035,0.045,mouthGroup,1.4,0.5,0.4);
 
 /* 머리카락 */
-function hairCap(parent,theta){
+function hairCap(parent,theta,centerPart){
   var cap=new THREE.Mesh(new THREE.SphereGeometry(0.39,36,26,0,Math.PI*2,0,theta||2.0),hairMat);
   cap.position.set(0,0.07,-0.04);cap.scale.set(0.97,1.08,1);cap.rotation.x=-0.55;
   cap.castShadow=true;parent.add(cap);
-  var fringe=sphere(0.3,hairMat,0,0.3,0.16,parent,1.1,0.4,0.58);
-  fringe.rotation.x=-0.28;
+  if(centerPart){
+    [-1,1].forEach(function(side){
+      var sweep=sphere(0.24,hairMat,side*0.17,0.32,0.17,parent,1.05,0.42,0.6);
+      sweep.rotation.x=-0.3;sweep.rotation.z=side*0.22;
+    });
+  }else{
+    var fringe=sphere(0.3,hairMat,0,0.3,0.16,parent,1.1,0.4,0.58);
+    fringe.rotation.x=-0.28;
+  }
   for(var i=-2;i<=2;i++){
     var curve=new THREE.CatmullRomCurve3([
       new THREE.Vector3(i*0.09,0.42,-0.18),
@@ -1036,12 +1087,12 @@ function hairCap(parent,theta){
 var hairGroups={};
 ['long','twin','bob','bun'].forEach(function(k){hairGroups[k]=new THREE.Group();headGroup.add(hairGroups[k]);});
 (function(){
-  var g=hairGroups.long;hairCap(g,2.05);
+  var g=hairGroups.long;hairCap(g,2.05,true);
   var back=new THREE.Mesh(new THREE.CapsuleGeometry(0.35,0.78,8,22),hairMat);
   back.position.set(0,-0.48,-0.26);back.scale.set(1.05,1,0.55);back.castShadow=true;g.add(back);
   [-1,1].forEach(function(side){
-    var strand=new THREE.Mesh(new THREE.CapsuleGeometry(0.08,0.68,8,16),hairMat);
-    strand.position.set(side*0.37,-0.42,0.06);strand.rotation.z=side*0.06;g.add(strand);
+    var strand=new THREE.Mesh(new THREE.CapsuleGeometry(0.07,0.72,8,16),hairMat);
+    strand.position.set(side*0.36,-0.44,0.1);strand.rotation.z=side*0.05;g.add(strand);
   });
 })();
 (function(){
@@ -1073,7 +1124,7 @@ var hairGroups={};
 
 /* 액세서리 */
 var accGroups={};
-['ribbon','glasses','cap'].forEach(function(k){accGroups[k]=new THREE.Group();headGroup.add(accGroups[k]);});
+['earring','ribbon','glasses','cap'].forEach(function(k){accGroups[k]=new THREE.Group();headGroup.add(accGroups[k]);});
 (function(){
   var g=accGroups.ribbon;g.position.set(0.27,0.38,0.22);g.rotation.z=-0.15;
   [-1,1].forEach(function(side){
@@ -1100,6 +1151,16 @@ var accGroups={};
   var brim=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.38,0.035,30),std(0x0369a1,0.65));
   brim.position.set(0,0.24,0.34);brim.scale.set(1.12,1,0.78);brim.rotation.x=0.1;g.add(brim);
   sphere(0.045,std(0xfacc15,0.55),0,0.49,-0.05,g);
+})();
+
+(function(){
+  var g=accGroups.earring;
+  var gold=std(0xd4af37,0.25,0.9);
+  [-1,1].forEach(function(side){
+    sphere(0.028,gold,side*0.355,-0.06,0.02,g);
+    capsuleBetween(new THREE.Vector3(side*0.355,-0.08,0.02),new THREE.Vector3(side*0.36,-0.17,0.03),0.008,gold,g);
+    sphere(0.04,std(0xffffff,0.25),side*0.36,-0.22,0.03,g,0.9,1.15,0.9);
+  });
 })();
 
 /* 테이블 + 방송 카메라 */
@@ -1282,7 +1343,7 @@ var eatAnim=0,chewingUntil=0;
 function lookColors(kind,id){
   var table={
     hairColor:{black:['#26201f','#100d0c'],brown:['#6b3f22','#472812'],pink:['#f472b6','#db2777'],blue:['#3b82f6','#1d4ed8'],yellow:['#eab308','#a16207'],purple:['#a855f7','#7e22ce']},
-    clothColor:{pink:['#f472b6','#db2777'],mint:['#2dd4bf','#0f766e'],sky:['#38bdf8','#0369a1'],yellow:['#facc15','#ca8a04'],lavender:['#c4b5fd','#7c3aed'],red:['#f87171','#b91c1c']}
+    clothColor:{white:['#f8fafc','#cbd5e1'],pink:['#f472b6','#db2777'],mint:['#2dd4bf','#0f766e'],sky:['#38bdf8','#0369a1'],yellow:['#facc15','#ca8a04'],lavender:['#c4b5fd','#7c3aed'],red:['#f87171','#b91c1c']}
   };
   return (table[kind]&&table[kind][id])||table[kind][Object.keys(table[kind])[0]];
 }
@@ -1359,8 +1420,8 @@ function animate(){
   var dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
   var customOpen=document.body.classList.contains('custom-open');
   var wide=window.innerWidth>760;
-  var targetY=phase==='shop'?0.99:0.38;
-  if(customOpen)targetY+=0.02;
+  var targetY=phase==='shop'?0.82:0.22;
+  if(customOpen)targetY=0.55;
   var targetX=(wide&&(phase==='shop'||customOpen))?-0.55:0;
   front.position.y+=(targetY-front.position.y)*Math.min(1,dt*4.5);
   front.position.x+=(targetX-front.position.x)*Math.min(1,dt*4.5);
@@ -1387,9 +1448,9 @@ function animate(){
   pitch+=(pitchT-pitch)*Math.min(1,dt*7);
   var sway=phase==='live'?Math.sin(t*0.7)*0.035:0;
   camera.position.set(
-    camBase.x+Math.sin(yaw+sway)*5.65,
+    camBase.x+Math.sin(yaw+sway)*camDist,
     camBase.y+pitch*2.2+(phase==='live'?Math.sin(t*0.9)*0.02:0),
-    Math.cos(yaw+sway)*5.65
+    Math.cos(yaw+sway)*camDist
   );
   camera.lookAt(camTarget.x,camTarget.y+pitch*1.4,camTarget.z);
   renderer.render(scene,camera);
