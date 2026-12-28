@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>인형뽑기 가게 운영 게임 | 기계 사고 인형 채워 장사하기</title>
-<meta name="description" content="인형뽑기 가게 운영 게임. 기계 사고 인형 재고를 채우고 코인 가격과 집게 힘을 정해 하루 영업을 돌려보세요. 너무 어려우면 손님이 줄고 너무 쉬우면 인형만 나갑니다.">
+<meta name="description" content="인형뽑기 가게 운영 게임. 기계 사고 인형 재고를 채우고 코인 가격과 집게 힘을 정해 5분 동안 실시간으로 영업을 돌려보세요. 너무 어려우면 손님이 줄고 너무 쉬우면 인형만 나갑니다.">
 <meta property="og:title" content="인형뽑기 가게 운영 게임">
 <meta property="og:description" content="기계 사고 인형 채워서 장사하는 인형뽑기 가게 운영 게임. 며칠이나 버틸 수 있을까요?">
 <meta property="og:type" content="website">
@@ -19,10 +19,39 @@ h1{font-size:26px;margin:8px 0 4px}.sub{color:#6b7280;margin:0 0 14px;font-size:
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .stat{background:#fff;border:2px solid #fed7aa;border-radius:14px;padding:10px 6px;text-align:center}
 .stat b{display:block;font-size:18px}.stat span{font-size:12px;color:#9a3412}
-.shop{background:linear-gradient(#312e81,#7c3aed);border-radius:18px;padding:16px 10px;color:#fff;text-align:center;margin-bottom:12px;min-height:150px}
-.shop .sign{font-size:20px;font-weight:800;letter-spacing:2px}
-.machines{font-size:52px;line-height:1.3;word-break:break-all}
-.shop .msg{font-size:14px;opacity:.92;min-height:20px}
+.shop{position:relative;border-radius:18px;overflow:hidden;margin-bottom:12px;color:#fff;background:linear-gradient(#1e1b4b 0 62%,#78350f 62% 100%);box-shadow:inset 0 0 0 3px #312e81}
+.shop.lit{background:linear-gradient(#4338ca 0 62%,#92400e 62% 100%)}
+.shop .sign{text-align:center;font-size:19px;font-weight:800;letter-spacing:2px;padding:10px 6px 2px;color:#e0e7ff}
+.shop.neon .sign{color:#f0abfc;text-shadow:0 0 6px #e879f9,0 0 16px #d946ef,0 0 28px #a21caf}
+.shop .bulbs{text-align:center;font-size:12px;letter-spacing:6px;min-height:16px}
+.floor{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 10px 34px;position:relative;z-index:1}
+.slot{border:2px dashed rgba(255,255,255,.35);border-radius:12px;min-height:104px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font-size:12px;text-align:center}
+.machine{background:linear-gradient(#f472b6,#db2777);border:3px solid #9d174d;border-radius:12px;padding:4px 4px 6px;position:relative;min-height:104px}
+.machine:nth-child(2n){background:linear-gradient(#38bdf8,#0284c7);border-color:#075985}
+.machine:nth-child(3n){background:linear-gradient(#a78bfa,#7c3aed);border-color:#5b21b6}
+.glass{background:rgba(224,242,254,.92);border-radius:8px;height:62px;position:relative;overflow:hidden}
+.claw{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:17px;line-height:1;transition:top .45s ease}
+.machine.playing .claw{top:34px}
+.pile{position:absolute;bottom:1px;left:2px;right:2px;font-size:15px;line-height:1.15;text-align:center;word-break:break-all}
+.panel{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 0;font-size:13px}
+.panel .coin{background:#fde68a;color:#92400e;border-radius:6px;padding:1px 6px;font-weight:800;font-size:11px}
+.machine.broken{filter:grayscale(.8);opacity:.75}
+.machine .fix{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;z-index:2}
+.customers{position:absolute;left:0;right:0;bottom:2px;height:44px;z-index:3;pointer-events:none}
+.cust{position:absolute;bottom:0;font-size:32px;transition:left 1.1s ease;animation:bob .45s infinite alternate}
+.cust .bubble{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);background:#fff;color:#1f2937;font-size:13px;font-weight:700;border-radius:10px;padding:2px 7px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+@keyframes bob{from{margin-bottom:0}to{margin-bottom:4px}}
+.shop .msg{text-align:center;font-size:14px;padding:0 10px 10px;min-height:20px;position:relative;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.livebar{display:none;background:#111827;color:#fff;border-radius:16px;padding:12px;margin-bottom:12px}
+.livebar.on{display:block}
+.livebar .time{font-size:24px;font-weight:800}
+.livebar .track{background:#374151;border-radius:99px;height:10px;overflow:hidden;margin:8px 0}
+.livebar .fill{background:#f97316;height:100%;width:100%;transition:width .3s linear}
+.livebar .rowline{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.livebar button{background:#374151;padding:9px 12px;font-size:14px}
+.livebar button.on{background:#f97316}
+.livebar .closebtn{background:#dc2626}
+.livestats{font-size:14px;line-height:1.6;margin-top:6px}
 .card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
 .card h2{font-size:18px;margin:0 0 10px}
 .row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f3f4f6}
@@ -49,7 +78,7 @@ button.ghost{background:#fff;color:#ea580c;border:2px solid #fdba74}
 <body>
 <div class="wrap">
 <h1>🧸 인형뽑기 가게 운영 게임</h1>
-<p class="sub">기계 사고 인형 채우고, 코인 가격과 집게 힘을 정해서 하루 영업을 돌려보세요. 너무 어려우면 손님이 줄고, 너무 쉬우면 인형만 나갑니다.</p>
+<p class="sub">기계 사고 인형 채우고, 코인 가격과 집게 힘을 정해서 5분 동안 실시간으로 영업을 돌려보세요. 너무 어려우면 손님이 줄고, 너무 쉬우면 인형만 나갑니다.</p>
 
 <div class="stats">
 <div class="stat"><b id="stDay">1일차</b><span>영업일</span></div>
@@ -60,10 +89,26 @@ button.ghost{background:#fff;color:#ea580c;border:2px solid #fdba74}
 <div class="stat"><b id="stProfit">0원</b><span>누적 순이익</span></div>
 </div>
 
-<div class="shop">
-<div class="sign">✨ 인형뽑기 가게 ✨</div>
-<div class="machines" id="shopView">🏚️</div>
+<div class="shop" id="shopScene">
+<div class="sign" id="shopSign">✨ 인형뽑기 가게 ✨</div>
+<div class="bulbs" id="shopBulbs"></div>
+<div class="floor" id="shopFloor"></div>
+<div class="customers" id="customers"></div>
 <div class="msg" id="shopMsg">아직 기계가 없습니다. 기계를 사서 가게를 열어보세요.</div>
+</div>
+
+<div class="livebar" id="liveBar">
+<div class="rowline"><span class="time" id="liveTime">5:00</span><span id="liveDayLabel">영업 중</span></div>
+<div class="track"><div class="fill" id="liveFill"></div></div>
+<div class="rowline">
+<button id="pauseBtn" onclick="togglePause()">⏸ 일시정지</button>
+<button data-speed="1" class="speedBtn on" onclick="setSpeed(1)">1배속</button>
+<button data-speed="2" class="speedBtn" onclick="setSpeed(2)">2배속</button>
+<button data-speed="4" class="speedBtn" onclick="setSpeed(4)">4배속</button>
+<button class="closebtn" onclick="closeEarly()">🌙 일찍 마감</button>
+</div>
+<div class="livestats" id="liveStats"></div>
+<p style="font-size:12px;color:#d1d5db;margin:6px 0 0">영업 중에도 아래에서 코인 가격·집게 힘 조절과 인형 보충이 됩니다. 일찍 마감해도 임대료는 하루치 그대로 나갑니다.</p>
 </div>
 
 <div class="result" id="resultBox">
@@ -137,6 +182,8 @@ function fresh(){return{day:1,money:300000,machines:0,stock:{bear:0,rabbit:0,cat
 var S;
 try{S=JSON.parse(localStorage.getItem('clawShop'))||fresh()}catch(e){S=fresh()}
 function save(){try{localStorage.setItem('clawShop',JSON.stringify(S))}catch(e){}}
+var DAY_SECONDS=300;
+var LIVE=null,liveTimer=null,sceneSig='';
 function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
 function totalStock(){return DOLLS.reduce(function(a,d){return a+(S.stock[d.id]||0)},0)}
 function avgPop(){var t=totalStock();if(!t)return 0;return DOLLS.reduce(function(a,d){return a+d.pop*(S.stock[d.id]||0)},0)/t}
@@ -147,13 +194,11 @@ function render(){
  document.getElementById('stMachines').textContent=S.machines+'대';
  document.getElementById('stRep').textContent=Math.round(S.rep);
  document.getElementById('stProfit').textContent=won(S.profit);
- var view=S.machines?('🎰'.repeat(S.machines)):'🏚️';
- var top=DOLLS.filter(function(d){return S.stock[d.id]>0}).map(function(d){return d.emoji}).join('');
- document.getElementById('shopView').textContent=view+(top?' '+top:'');
- document.getElementById('buyMachine').disabled=S.money<machineCost()||S.machines>=6||S.over;
+ renderScene();
+ document.getElementById('buyMachine').disabled=S.money<machineCost()||S.machines>=6||S.over||!!LIVE;
  document.getElementById('buyMachine').textContent=S.machines>=6?'기계 가득 참':'기계 사기 '+won(machineCost());
- document.getElementById('buySign').disabled=S.money<50000||S.sign||S.over;
- document.getElementById('buyLight').disabled=S.money<30000||S.light||S.over;
+ document.getElementById('buySign').disabled=S.money<50000||S.sign||S.over||!!LIVE;
+ document.getElementById('buyLight').disabled=S.money<30000||S.light||S.over||!!LIVE;
  document.getElementById('buySign').textContent=S.sign?'간판 있음':'간판 달기';
  document.getElementById('buyLight').textContent=S.light?'조명 있음':'조명 달기';
  document.getElementById('dollList').innerHTML=DOLLS.map(function(d){
@@ -169,11 +214,72 @@ function render(){
  document.getElementById('goals').innerHTML=GOALS.map(function(g){
   var done=g.check(S);return '<div class="goal'+(done?' done':'')+'">'+(done?'✅':'⬜')+' '+g.name+'</div>'}).join('');
  var btn=document.getElementById('openBtn');
- if(S.over){btn.disabled=true;btn.textContent='💸 파산했습니다. 처음부터 다시 해보세요'}
+ if(LIVE){btn.disabled=true;btn.textContent='🌞 영업 중… 위에서 시간을 보세요'}
+ else if(S.over){btn.disabled=true;btn.textContent='💸 파산했습니다. 처음부터 다시 해보세요'}
  else if(!S.machines){btn.disabled=true;btn.textContent='먼저 기계를 사세요'}
  else if(!totalStock()){btn.disabled=true;btn.textContent='먼저 인형 재고를 채우세요'}
- else{btn.disabled=false;btn.textContent='🌞 '+S.day+'일차 영업 시작하기'}
+ else{btn.disabled=false;btn.textContent='🌞 '+S.day+'일차 영업 시작하기 (5분)'}
  save();
+}
+
+function pileEmojis(){
+ var pool=[];
+ DOLLS.forEach(function(d){for(var i=0;i<Math.min(S.stock[d.id]||0,12);i++)pool.push(d.emoji)});
+ if(!pool.length)return '<span style="font-size:11px;color:#6b7280">인형 없음</span>';
+ var per=Math.max(1,Math.round(pool.length/Math.max(1,S.machines)));
+ return pool.slice(0,Math.min(9,per+3)).join('');
+}
+function renderScene(){
+ var broken=LIVE?LIVE.broken:0;
+ var sig=S.machines+'|'+(S.sign?1:0)+'|'+(S.light?1:0)+'|'+broken;
+ var scene=document.getElementById('shopScene');
+ scene.className='shop'+(S.sign?' neon':'')+(S.light?' lit':'');
+ document.getElementById('shopSign').textContent=S.sign?'✨🧸 인형뽑기 가게 🧸✨':'✨ 인형뽑기 가게 ✨';
+ document.getElementById('shopBulbs').textContent=S.light?'💡💡💡💡💡💡':'';
+ if(sig!==sceneSig){
+  sceneSig=sig;
+  var html='';
+  for(var i=0;i<6;i++){
+   if(i<S.machines){
+    var isBroken=broken&&i===S.machines-1;
+    html+='<div class="machine'+(isBroken?' broken':'')+'" id="machine'+i+'">'+
+     (isBroken?'<div class="fix">🔧</div>':'')+
+     '<div class="glass"><div class="claw">🪝</div><div class="pile"></div></div>'+
+     '<div class="panel"><span>🕹️</span><span class="coin">'+won(S.price)+'</span><span>🔴</span></div></div>';
+   }else{
+    html+='<div class="slot">빈 자리<br>기계를 놓을 수 있어요</div>';
+   }
+  }
+  document.getElementById('shopFloor').innerHTML=html;
+ }
+ var pile=pileEmojis();
+ var piles=document.querySelectorAll('#shopFloor .pile');
+ for(var j=0;j<piles.length;j++)piles[j].innerHTML=pile;
+ var coins=document.querySelectorAll('#shopFloor .coin');
+ for(var k=0;k<coins.length;k++)coins[k].textContent=won(S.price);
+}
+var CUST_EMOJI=['🚶','🚶‍♀️','🧑','👩','👨','🧒','👵','👴'];
+function spawnCustomer(wonDoll){
+ var layer=document.getElementById('customers');
+ if(!layer||layer.children.length>=5)return;
+ var el=document.createElement('div');el.className='cust';
+ el.textContent=CUST_EMOJI[Math.floor(Math.random()*CUST_EMOJI.length)];
+ var fromLeft=Math.random()<0.5;
+ el.style.left=fromLeft?'-8%':'96%';
+ layer.appendChild(el);
+ var target=8+Math.random()*76;
+ requestAnimationFrame(function(){el.style.left=target+'%'});
+ var mi=S.machines?Math.floor(Math.random()*S.machines):-1;
+ var machine=mi>=0?document.getElementById('machine'+mi):null;
+ setTimeout(function(){if(machine)machine.classList.add('playing')},1150);
+ setTimeout(function(){
+  if(machine)machine.classList.remove('playing');
+  var b=document.createElement('span');b.className='bubble';
+  b.textContent=wonDoll?('🎉 '+wonDoll+' 뽑았다!'):'😢 아깝다…';
+  el.appendChild(b);
+ },1750);
+ setTimeout(function(){el.style.left=fromLeft?'96%':'-8%'},2600);
+ setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},3800);
 }
 function msg(t){document.getElementById('shopMsg').textContent=t}
 function machineCost(){return 100000*(S.machines+1)}
@@ -183,80 +289,168 @@ function buyLight(){if(S.money<30000||S.light)return;S.money-=30000;S.spentToday
 function buyDoll(id){var d=DOLLS.filter(function(x){return x.id===id})[0];var cost=d.cost*10;if(S.money<cost)return;S.money-=cost;S.spentToday+=cost;S.stock[id]+=10;msg(d.name+' 10개를 채웠습니다.');render()}
 function setPrice(p){S.price=p;render()}
 function setGrip(i){S.grip=i;render()}
-function resetGame(){if(!confirm('처음부터 다시 할까요?'))return;S=fresh();document.getElementById('resultBox').style.display='none';msg('새 가게를 열었습니다. 기계를 사보세요.');render()}
+function resetGame(){if(!confirm('처음부터 다시 할까요?'))return;stopLiveTimer();LIVE=null;try{localStorage.removeItem('clawShopLive')}catch(e){}sceneSig='';updateLiveBar();S=fresh();document.getElementById('resultBox').style.display='none';msg('새 가게를 열었습니다. 기계를 사보세요.');render()}
 
-function simulateDay(){
+function dayContext(){
  var weekend=(S.day%7===6||S.day%7===0);
- var event='',eventMul=1,broken=0;
- var r=Math.random();
+ var event='',eventMul=1,broken=0,r=Math.random();
  if(r<0.12){event='📱 SNS에 가게가 화제가 됐어요! 손님 급증';eventMul=1.5}
  else if(r<0.24){event='🌧️ 비가 와서 손님이 줄었어요';eventMul=0.7}
  else if(r<0.32&&S.machines>1){event='🔧 기계 1대가 고장 나서 오늘은 쉬어요';broken=1}
  if(weekend)event=(event?event+' · ':'')+'🎉 주말이라 손님이 많아요';
- var machines=Math.max(1,S.machines-broken);
- var popFactor=0.6+avgPop()/8;                 // 인기 인형일수록 손님 증가
- var priceFactor=Math.pow(1000/S.price,1.3);   // 비싸면 손님 감소
- var repFactor=0.4+S.rep/80;                  // 평판 50 → 1.1
- var customers=(12+7*machines)*popFactor*priceFactor*repFactor*(weekend?1.4:1)*(S.sign?1.2:1)*eventMul;
- customers=Math.max(0,Math.round(customers*(0.85+Math.random()*0.3)));
+ return{weekend:weekend,event:event,eventMul:eventMul,broken:broken,dayFactor:0.85+Math.random()*0.3};
+}
+// 기존 하루 시뮬레이션과 같은 손님 수 규모를 5분에 나눠 도착시킨다
+function expectedCustomers(ctx){
+ var machines=Math.max(1,S.machines-ctx.broken);
+ var popFactor=0.6+avgPop()/8;
+ var priceFactor=Math.pow(1000/S.price,1.3);
+ var repFactor=0.4+S.rep/80;
+ var c=(12+7*machines)*popFactor*priceFactor*repFactor*(ctx.weekend?1.4:1)*(S.sign?1.2:1)*ctx.eventMul*ctx.dayFactor;
+ if(totalStock()<=0)c*=0.3;
+ return Math.max(0,c);
+}
+function persistLive(){
+ try{
+  if(LIVE)localStorage.setItem('clawShopLive',JSON.stringify(LIVE));
+  else localStorage.removeItem('clawShopLive');
+ }catch(e){}
+}
+function stopLiveTimer(){if(liveTimer){clearInterval(liveTimer);liveTimer=null}}
+function fmtTime(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+':'+('0'+(sec%60)).slice(-2)}
+function updateLiveBar(){
+ var bar=document.getElementById('liveBar');
+ if(!LIVE){bar.className='livebar';return}
+ bar.className='livebar on';
+ document.getElementById('liveTime').textContent=fmtTime(LIVE.timeLeft);
+ document.getElementById('liveDayLabel').textContent=LIVE.day+'일차 영업 중'+(LIVE.paused?' (일시정지)':'');
+ document.getElementById('liveFill').style.width=(LIVE.timeLeft/DAY_SECONDS*100)+'%';
+ document.getElementById('pauseBtn').textContent=LIVE.paused?'▶ 다시 시작':'⏸ 일시정지';
+ var btns=document.querySelectorAll('.speedBtn');
+ for(var i=0;i<btns.length;i++)btns[i].className='speedBtn'+(Number(btns[i].getAttribute('data-speed'))===LIVE.speed?' on':'');
+ document.getElementById('liveStats').innerHTML=
+  '손님 <b>'+LIVE.customers+'명</b> · 뽑기 <b>'+LIVE.plays+'판</b> · 뽑힌 인형 <b>'+LIVE.wins+'개</b> · 매출 <b>'+won(LIVE.revenue)+'</b> · 남은 재고 <b>'+totalStock()+'개</b>'+
+  (LIVE.event?'<br>'+LIVE.event:'');
+}
+function setSpeed(v){if(!LIVE)return;LIVE.speed=v;persistLive();updateLiveBar()}
+function togglePause(){
+ if(!LIVE)return;
+ LIVE.paused=!LIVE.paused;persistLive();updateLiveBar();
+ msg(LIVE.paused?'영업을 잠시 멈췄습니다.':'영업을 다시 시작합니다.');
+}
+function runDay(){
+ if(S.over||!S.machines||!totalStock()||LIVE)return;
+ var ctx=dayContext();
+ LIVE={day:S.day,timeLeft:DAY_SECONDS,speed:1,paused:false,
+  customers:0,plays:0,wins:0,winCost:0,revenue:0,gripWinSum:0,
+  weekend:ctx.weekend,event:ctx.event,eventMul:ctx.eventMul,broken:ctx.broken,
+  dayFactor:ctx.dayFactor,nextIn:2};
+ document.getElementById('resultBox').style.display='none';
+ sceneSig='';persistLive();render();updateLiveBar();
+ msg(LIVE.event||(S.day+'일차 영업 시작! 손님이 들어오고 있어요.'));
+ stopLiveTimer();liveTimer=setInterval(liveTick,250);
+ document.getElementById('shopScene').scrollIntoView({behavior:'smooth'});
+}
+function pickDoll(){
+ var total=0;DOLLS.forEach(function(d){total+=(S.stock[d.id]||0)*d.pop});
+ if(total<=0)return null;
+ var r=Math.random()*total;
+ for(var i=0;i<DOLLS.length;i++){r-=(S.stock[DOLLS[i].id]||0)*DOLLS[i].pop;if(r<=0&&S.stock[DOLLS[i].id]>0)return DOLLS[i]}
+ for(var j=DOLLS.length-1;j>=0;j--)if(S.stock[DOLLS[j].id]>0)return DOLLS[j];
+ return null;
+}
+function customerArrives(){
+ LIVE.customers++;
  var winRate=GRIPS[S.grip].win;
  var playsPer=winRate<0.1?2.2:(winRate>0.2?1.7:2.0);
- var plays=Math.round(customers*playsPer);
- var wins=0,winCost=0;
+ var plays=Math.max(1,Math.round(playsPer+(Math.random()-0.5)));
+ var wonDoll=null;
  for(var i=0;i<plays;i++){
   if(totalStock()<=0)break;
+  LIVE.plays++;LIVE.revenue+=S.price;LIVE.gripWinSum+=winRate;
   if(Math.random()<winRate){
-   // 인기도 높은 인형이 더 잘 뽑힘
-   var pool=[];DOLLS.forEach(function(d){for(var k=0;k<S.stock[d.id]*d.pop;k++)pool.push(d)});
-   if(!pool.length)break;
-   var d=pool[Math.floor(Math.random()*pool.length)];
-   S.stock[d.id]--;wins++;winCost+=d.cost;
+   var d=pickDoll();
+   if(d){S.stock[d.id]--;LIVE.wins++;LIVE.winCost+=d.cost;wonDoll=d.emoji}
   }
  }
- var revenue=plays*S.price;
+ spawnCustomer(wonDoll);
+ if(wonDoll)msg('손님이 '+wonDoll+' 인형을 뽑아갔어요!');
+ else if(totalStock()<=0)msg('⚠️ 인형이 다 나갔어요. 아래에서 보충하세요!');
+ render();updateLiveBar();
+}
+function liveTick(){
+ if(!LIVE||LIVE.paused)return;
+ var dt=0.25*LIVE.speed;
+ LIVE.timeLeft-=dt;
+ var lambda=expectedCustomers(LIVE)/DAY_SECONDS; // 초당 도착 손님
+ LIVE.nextIn-=dt;
+ var guard=0;
+ while(LIVE.nextIn<=0&&guard<10){
+  guard++;
+  customerArrives();
+  LIVE.nextIn+=lambda>0?(-Math.log(1-Math.random())/lambda):DAY_SECONDS;
+ }
+ if(LIVE.timeLeft<=0){finishDay(false);return}
+ updateLiveBar();
+ if(Math.floor(LIVE.timeLeft)%5===0)persistLive();
+}
+function closeEarly(){
+ if(!LIVE)return;
+ if(!confirm('지금 마감할까요? 임대료는 하루치 그대로 나갑니다.'))return;
+ finishDay(true);
+}
+function finishDay(early){
+ if(!LIVE)return;
+ stopLiveTimer();
+ var L=LIVE;LIVE=null;persistLive();sceneSig='';
+ var spent=S.spentToday;
  var rent=22000+S.machines*5000;
- var net=revenue-rent;
- // 평판: 뽑힐 확률이 적당하면 오르고, 너무 낮으면 떨어짐
- var repDelta=(winRate-0.14)*80+(S.light?2:0);
+ var net=L.revenue-rent;
+ var avgWin=L.plays?L.gripWinSum/L.plays:GRIPS[S.grip].win;
+ var repBefore=S.rep;
+ var repDelta=(avgWin-0.14)*80+(S.light?2:0);
  if(totalStock()===0)repDelta-=8;
  S.rep=Math.max(0,Math.min(100,S.rep+repDelta));
  S.money+=net;S.profit+=net;
- return{customers:customers,plays:plays,wins:wins,winCost:winCost,revenue:revenue,rent:rent,net:net,event:event,weekend:weekend,stockLeft:totalStock()};
+ var dayDone=S.day;S.day++;S.spentToday=0;
+ if(S.money<0)S.over=true;
+ var box=document.getElementById('resultBox');box.style.display='block';
+ document.getElementById('resultTitle').textContent='📋 '+dayDone+'일차 정산'+(L.weekend?' (주말)':'')+(early?' · 일찍 마감':'');
+ document.getElementById('resultTable').innerHTML=
+  '<tr><td>손님</td><td>'+L.customers+'명</td></tr>'+
+  '<tr><td>뽑기 판수</td><td>'+L.plays+'판</td></tr>'+
+  '<tr><td>뽑힌 인형</td><td>'+L.wins+'개 (원가 '+won(L.winCost)+')</td></tr>'+
+  '<tr><td>매출</td><td>'+won(L.revenue)+'</td></tr>'+
+  '<tr><td>임대료</td><td>-'+won(rent)+'</td></tr>'+
+  (spent?'<tr><td>오늘 쓴 돈 (기계·재고 등)</td><td>-'+won(spent)+'</td></tr>':'')+
+  '<tr><td><b>오늘 순이익 (매출-임대료)</b></td><td>'+won(net)+'</td></tr>'+
+  '<tr><td>평판</td><td>'+Math.round(repBefore)+' → '+Math.round(S.rep)+'</td></tr>'+
+  '<tr><td>남은 재고</td><td>'+totalStock()+'개</td></tr>';
+ var logs=[];
+ if(L.event)logs.push(L.event);
+ if(totalStock()===0)logs.push('⚠️ 인형이 다 나갔습니다. 재고를 채워야 손님이 와요.');
+ else if(totalStock()<10)logs.push('⚠️ 재고가 얼마 안 남았습니다.');
+ if(S.grip===0)logs.push('집게가 약해서 손님 평판이 떨어지고 있어요.');
+ if(S.grip===2)logs.push('집게가 강해서 인형이 많이 나갔어요. 평판은 오릅니다.');
+ if(S.over)logs.push('💸 자금이 마이너스가 됐습니다. 파산이에요.');
+ document.getElementById('logBox').innerHTML=logs.join('<br>');
+ msg(S.over?'파산했습니다.':dayDone+'일차 영업 끝! 설정 바꾸고 다음 날을 열어보세요.');
+ updateLiveBar();render();
+ box.scrollIntoView({behavior:'smooth'});
 }
-function runDay(){
- if(S.over||!S.machines||!totalStock())return;
- var btn=document.getElementById('openBtn');btn.disabled=true;btn.textContent='영업 중… 손님이 오고 있어요 🚶🚶‍♀️';
- msg('영업 중입니다…');
- setTimeout(function(){
-  var spent=S.spentToday;
-  var res=simulateDay();
-  var dayDone=S.day;S.day++;S.spentToday=0;
-  if(S.money<0)S.over=true;
-  var box=document.getElementById('resultBox');box.style.display='block';
-  document.getElementById('resultTitle').textContent='📋 '+dayDone+'일차 정산'+(res.weekend?' (주말)':'');
-  document.getElementById('resultTable').innerHTML=
-   '<tr><td>손님</td><td>'+res.customers+'명</td></tr>'+
-   '<tr><td>뽑기 판수</td><td>'+res.plays+'판</td></tr>'+
-   '<tr><td>뽑힌 인형</td><td>'+res.wins+'개 (원가 '+won(res.winCost)+')</td></tr>'+
-   '<tr><td>매출</td><td>'+won(res.revenue)+'</td></tr>'+
-   '<tr><td>임대료</td><td>-'+won(res.rent)+'</td></tr>'+
-   (spent?'<tr><td>오늘 쓴 돈 (기계·재고 등)</td><td>-'+won(spent)+'</td></tr>':'')+
-   '<tr><td><b>오늘 순이익 (매출-임대료)</b></td><td>'+won(res.net)+'</td></tr>'+
-   '<tr><td>남은 재고</td><td>'+res.stockLeft+'개</td></tr>';
-  var logs=[];
-  if(res.event)logs.push(res.event);
-  if(res.stockLeft===0)logs.push('⚠️ 인형이 다 나갔습니다. 재고를 채워야 손님이 와요.');
-  else if(res.stockLeft<10)logs.push('⚠️ 재고가 얼마 안 남았습니다.');
-  if(S.grip===0)logs.push('집게가 약해서 손님 평판이 떨어지고 있어요.');
-  if(S.grip===2)logs.push('집게가 강해서 인형이 많이 나갔어요. 평판은 오릅니다.');
-  if(S.over)logs.push('💸 자금이 마이너스가 됐습니다. 파산이에요.');
-  document.getElementById('logBox').innerHTML=logs.join('<br>');
-  msg(S.over?'파산했습니다.':dayDone+'일차 영업 끝! 설정 바꾸고 다음 날을 열어보세요.');
-  render();
-  box.scrollIntoView({behavior:'smooth'});
- },900);
+function restoreLive(){
+ try{
+  var saved=JSON.parse(localStorage.getItem('clawShopLive'));
+  if(saved&&saved.day===S.day&&saved.timeLeft>0&&!S.over){
+   LIVE=saved;LIVE.paused=true;sceneSig='';
+   stopLiveTimer();liveTimer=setInterval(liveTick,250);
+   msg('영업이 중간에 멈춰 있었습니다. 위에서 다시 시작을 눌러 이어서 하세요.');
+  }
+ }catch(e){}
 }
+restoreLive();
 render();
+updateLiveBar();
 </script>
 </body>
 </html>
