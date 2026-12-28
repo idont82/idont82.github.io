@@ -3,22 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>인형뽑기 가게 운영 게임 | 기계 사고 인형 채워 장사하기</title>
-<meta name="description" content="인형뽑기 가게 운영 게임. 기계 사고 인형 재고를 채우고 코인 가격과 집게 힘을 정해 5분 동안 실시간으로 영업을 돌려보세요. 너무 어려우면 손님이 줄고 너무 쉬우면 인형만 나갑니다.">
+<title>인형뽑기 가게 운영 게임 | 직접 뽑고 장사하기</title>
+<meta name="description" content="인형뽑기 가게 운영 게임. 네온 가게에 기계를 놓고 인형 재고를 채워 5분 실시간 영업을 돌리고, 10초 맞추기·미니·대형·열쇠뽑기·피규어 박스 기계를 직접 플레이해 보세요.">
 <meta property="og:title" content="인형뽑기 가게 운영 게임">
-<meta property="og:description" content="기계 사고 인형 채워서 장사하는 인형뽑기 가게 운영 게임. 며칠이나 버틸 수 있을까요?">
+<meta property="og:description" content="기계 놓고 인형 채워 장사하고, 기계는 직접 플레이까지. 며칠이나 버틸 수 있을까요?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://idont82.github.io/claw-shop-game.html">
 <link rel="canonical" href="https://idont82.github.io/claw-shop-game.html">
-<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRKNJH9Z');</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#fdf2f8;color:#1f2937}
+.wrap{max-width:680px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:26px;margin:8px 0 4px}.sub{color:#6b7280;margin:0 0 14px;font-size:15px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border:2px solid #fbcfe8;border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:17px}.stat span{font-size:12px;color:#9d174d}
+.shop{border-radius:18px;overflow:hidden;margin-bottom:6px;background:#2a0a2e;box-shadow:0 8px 24px rgba(157,23,77,.35)}
+.shop svg{display:block;width:100%;height:auto}
+.shop .msg{text-align:center;font-size:14px;padding:9px 10px 11px;min-height:20px;color:#fff;background:rgba(42,10,46,.92)}
+.hint{text-align:center;font-size:13px;color:#9d174d;font-weight:700;margin:4px 0 12px}
+.machineSlot{cursor:pointer}
+.machineSlot:hover .cabGlow{opacity:.55}
+.custPerson .legL,.custPerson .legR{transform-box:fill-box;transform-origin:50% 0%}
+.custPerson.walking .legL{animation:legSwing .3s infinite alternate ease-in-out}
+.custPerson.walking .legR{animation:legSwing .3s infinite alternate-reverse ease-in-out}
+.custPerson.walking .armL{animation:legSwing .3s infinite alternate-reverse ease-in-out}
+.custPerson.walking .armR{animation:legSwing .3s infinite alternate ease-in-out}
+.custPerson .armL,.custPerson .armR{transform-box:fill-box;transform-origin:50% 0%}
+@keyframes legSwing{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.sceneClaw{transition:transform .6s ease}
+.neonText{font-weight:900;letter-spacing:2px}
+.livebar{display:none;background:#111827;color:#fff;border-radius:16px;padding:12px;margin-bottom:12px}
+.livebar.on{display:block}
+.livebar .time{font-size:24px;font-weight:800}
+.livebar .track{background:#374151;border-radius:99px;height:10px;overflow:hidden;margin:8px 0}
+.livebar .fill{background:#ec4899;height:100%;width:100%;transition:width .3s linear}
+.livebar .rowline{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.livebar button{background:#374151;padding:9px 12px;font-size:14px}
+.livebar button.on{background:#ec4899}
+.livebar .closebtn{background:#dc2626}
+.livestats{font-size:14px;line-height:1.6;margin-top:6px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.card h2{font-size:18px;margin:0 0 10px}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #fdf2f8}
+.row:last-child{border-bottom:none}.row .grow{flex:1}.row small{color:#6b7280;display:block;line-height:1.45}
+button{font-size:16px;font-weight:700;border:none;border-radius:12px;padding:12px 14px;cursor:pointer;background:#ec4899;color:#fff;touch-action:manipulation}
+button:disabled{background:#d1d5db;cursor:default}
+button.ghost{background:#fff;color:#db2777;border:2px solid #f9a8d4}
+button.playBtn{background:#7c3aed}
+.seg{display:flex;gap:6px}.seg button{flex:1;background:#fce7f3;color:#9d174d}.seg button.on{background:#ec4899;color:#fff}
+.big{width:100%;font-size:20px;padding:16px;background:#dc2626}
+.coinReward{width:100%;margin:0 0 12px;background:linear-gradient(135deg,#f59e0b,#f97316);box-shadow:0 5px 14px rgba(249,115,22,.28)}
+.coinReward small{display:block;font-size:12px;font-weight:600;margin-top:3px}
+.result{background:#ecfdf5;border:2px solid #6ee7b7;border-radius:16px;padding:14px;margin-bottom:12px;display:none}
+.result h2{margin:0 0 8px;font-size:18px}.result table{width:100%;border-collapse:collapse;font-size:15px}
+.result td{padding:4px 0}.result td:last-child{text-align:right;font-weight:700}
+.log{font-size:14px;color:#374151;line-height:1.7;max-height:150px;overflow:auto}
+.goal{font-size:15px;padding:4px 0}.goal.done{color:#059669;font-weight:700}
+.dollIcon{vertical-align:-6px;margin-right:2px}
+.modalBack{display:none;position:fixed;inset:0;z-index:50;background:rgba(42,10,46,.78);padding:12px;overflow:auto}
+.modalBack.on{display:block}
+.modal{max-width:560px;margin:14px auto;background:#fff;border-radius:20px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.modal h2{margin:0 0 6px;font-size:21px}.modal p{line-height:1.55}
+.modalActions{display:flex;gap:8px;margin-top:12px}.modalActions button{flex:1}
+.promo{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(135deg,#500f4d,#a21caf 55%,#ec4899);color:#fff;text-align:center;padding:22px 14px;min-height:160px}
+.promo b{display:block;font-size:23px;margin:10px 0 5px}.promo span{font-size:14px;opacity:.94}
+.promoPlush{animation:promoBounce .65s infinite alternate ease-in-out}
+@keyframes promoBounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.promoTrack{background:#e5e7eb;height:12px;border-radius:99px;overflow:hidden;margin:14px 0 7px}
+.promoFill{background:linear-gradient(90deg,#f59e0b,#f97316);height:100%;width:0;transition:width .2s linear}
+.playStage{border-radius:16px;overflow:hidden;background:#2a0a2e}
+.playStage svg{display:block;width:100%;height:auto;touch-action:none}
+.playMsg{text-align:center;font-weight:800;font-size:16px;min-height:24px;margin:10px 0 4px}
+.playSub{text-align:center;font-size:13px;color:#6b7280;margin:0 0 8px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:8px auto}
+.pad button{padding:16px 0;font-size:20px;background:#fce7f3;color:#9d174d}
+.pad button:active{background:#f9a8d4}
+.pad .dropBtn{background:#dc2626;color:#fff;font-size:17px}
+.tenDisplay{font-family:'Courier New',monospace;font-size:64px;font-weight:900;text-align:center;color:#f0abfc;background:#1a0520;border-radius:16px;padding:26px 8px;text-shadow:0 0 18px #e879f9;letter-spacing:3px}
+.ad{margin-top:26px;border-top:3px dashed #f59e0b;background:#fffbeb;border-radius:0 0 16px 16px;padding:16px 14px}
+.ad .label{display:inline-block;background:#f59e0b;color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px}
+.ad h2{font-size:17px;margin:8px 0}
+.ad a{display:block;background:#fff;border:2px solid #d1d5db;color:#1f2937;text-decoration:none;font-weight:700;border-radius:12px;padding:13px;margin:8px 0}
+.disclosure{font-size:12px;color:#6b7280;line-height:1.5}
+.back{display:block;text-align:center;margin:16px 0;font-weight:700;color:#a21caf}
+.reset{background:none;color:#9ca3af;font-size:13px;text-decoration:underline;padding:6px}
+</style>
+</head>
+<body>
+
 <div class="modalBack" id="coinModal" role="dialog" aria-modal="true" aria-labelledby="coinModalTitle">
 <div class="modal">
-<h2 id="coinModalTitle">🪙 운영 코인 받기</h2>
+<h2 id="coinModalTitle">운영 코인 받기</h2>
 <p>아래 가게 홍보 화면을 끝까지 보면 운영 코인 <b>5,000원</b>을 드립니다.</p>
 <div class="promo" aria-label="인형뽑기 가게 홍보 애니메이션">
-<div class="promoDolls">🧸🐰🐱🐧🦄</div>
+<div id="promoPlush" class="promoPlush"></div>
 <b>오늘도 인형뽑기 가게 영업 중!</b>
-<span>기계 6대 · 귀여운 인형 가득 · 한 판 도전해 보세요</span>
+<span>네온 가게 · 귀여운 인형 가득 · 한 판 도전해 보세요</span>
 </div>
 <div class="promoTrack"><div class="promoFill" id="promoFill"></div></div>
 <p id="promoStatus" style="margin:0;font-weight:700">홍보 화면 재생 중… 5초</p>
@@ -31,123 +112,30 @@
 <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 쿠팡에서 확인하세요.</p>
 </div>
 <div class="modalActions">
-<button class="ghost" id="coinCloseBtn" onclick="closeCoinReward()">닫기</button>
+<button class="ghost" onclick="closeCoinReward()">닫기</button>
 <button id="coinClaimBtn" onclick="claimCoinReward()" disabled>코인 받기</button>
 </div>
 </div>
 </div>
 
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRKNJH9Z');</script>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#fff7ed;color:#1f2937}
-.wrap{max-width:640px;margin:0 auto;padding:16px 14px 40px}
-h1{font-size:26px;margin:8px 0 4px}.sub{color:#6b7280;margin:0 0 14px;font-size:15px;line-height:1.5}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.stat{background:#fff;border:2px solid #fed7aa;border-radius:14px;padding:10px 6px;text-align:center}
-.stat b{display:block;font-size:18px}.stat span{font-size:12px;color:#9a3412}
-.shop{position:relative;border-radius:18px;overflow:hidden;margin-bottom:12px;color:#fff;background:#312e81;box-shadow:inset 0 0 0 3px #312e81;perspective:700px}
-.shop .sign{position:relative;z-index:8;text-align:center;font-size:19px;font-weight:800;letter-spacing:2px;padding:10px 6px 2px;color:#e0e7ff;text-shadow:0 2px 8px rgba(0,0,0,.55)}
-.shop.neon .sign{color:#f0abfc;text-shadow:0 0 6px #e879f9,0 0 16px #d946ef,0 0 28px #a21caf}
-.shop .bulbs{position:relative;z-index:8;text-align:center;font-size:12px;letter-spacing:6px;min-height:16px}
-.stage{position:relative;height:330px;overflow:hidden;background:linear-gradient(#3730a3 0,#4338ca 34%,#6d28d9 55%,#78350f 56%,#451a03 100%)}
-.shop.lit .stage{background:linear-gradient(#6366f1 0,#818cf8 34%,#a78bfa 55%,#92400e 56%,#78350f 100%)}
-.backwall{position:absolute;left:11%;right:11%;top:4%;height:52%;background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.03)),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,transparent 2px 46px);border:2px solid rgba(255,255,255,.22);border-radius:8px;box-shadow:inset 0 0 35px rgba(0,0,0,.28)}
-.sidewall{position:absolute;top:4%;width:14%;height:54%;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.08));z-index:1}
-.sidewall.left{left:0;transform:skewY(10deg);transform-origin:top left}
-.sidewall.right{right:0;transform:skewY(-10deg);transform-origin:top right;background:linear-gradient(-90deg,rgba(0,0,0,.42),rgba(255,255,255,.08))}
-.floor3d{position:absolute;left:-8%;right:-8%;bottom:-4%;height:49%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 2px,transparent 2px 54px),repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 28px),linear-gradient(#b45309,#451a03);transform:rotateX(58deg);transform-origin:bottom;box-shadow:inset 0 28px 35px rgba(0,0,0,.32)}
-.door{position:absolute;left:2.5%;bottom:9%;width:58px;height:118px;z-index:2;background:linear-gradient(90deg,#164e63,#67e8f9 48%,#164e63);border:4px solid #0f172a;border-radius:30px 30px 4px 4px;box-shadow:8px 8px 14px rgba(0,0,0,.35);color:#082f49;font-size:11px;font-weight:900;text-align:center;padding-top:8px;transform:perspective(300px) rotateY(24deg);transform-origin:left}
-.door:after{content:"●";position:absolute;right:6px;top:55px;color:#fde68a}
-.window{position:absolute;right:3%;top:13%;width:58px;height:76px;z-index:1;background:linear-gradient(#bae6fd,#e0f2fe);border:4px solid rgba(255,255,255,.55);border-radius:8px;opacity:.75;transform:perspective(300px) rotateY(-24deg)}
-.floor{position:absolute;inset:0;z-index:3}
-.slot{position:absolute;width:25%;height:104px;border:2px dashed rgba(255,255,255,.38);border-radius:12px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.62);font-size:11px;text-align:center;background:rgba(15,23,42,.18)}
-.machine{position:absolute;width:25%;height:126px;background:linear-gradient(135deg,#f9a8d4,#db2777 58%,#9d174d);border:3px solid #831843;border-radius:12px 12px 8px 8px;padding:5px;box-shadow:10px 14px 16px rgba(0,0,0,.38),inset -10px 0 14px rgba(0,0,0,.22),inset 5px 0 8px rgba(255,255,255,.28);transform-origin:bottom center}
-.machine:before{content:"";position:absolute;left:5px;right:-9px;top:-9px;height:10px;background:linear-gradient(90deg,rgba(255,255,255,.65),rgba(0,0,0,.22));transform:skewX(-42deg);border-radius:4px 4px 0 0}
-.machine:after{content:"";position:absolute;right:-10px;top:-4px;bottom:5px;width:10px;background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.42));transform:skewY(-42deg);border-radius:0 5px 5px 0}
-.machine.c1{background:linear-gradient(135deg,#7dd3fc,#0284c7 58%,#075985);border-color:#0c4a6e}
-.machine.c2{background:linear-gradient(135deg,#c4b5fd,#7c3aed 58%,#5b21b6);border-color:#4c1d95}
-.machine.c3{background:linear-gradient(135deg,#fde68a,#f59e0b 58%,#b45309);border-color:#92400e}
-.machine.c4{background:linear-gradient(135deg,#86efac,#16a34a 58%,#166534);border-color:#14532d}
-.machine.c5{background:linear-gradient(135deg,#fca5a5,#dc2626 58%,#991b1b);border-color:#7f1d1d}
-.pos0{left:17%;top:39px;transform:scale(.76);z-index:3}.pos1{left:42%;top:39px;transform:scale(.76);z-index:3}.pos2{left:67%;top:39px;transform:scale(.76);z-index:3}
-.pos3{left:15%;top:164px;transform:scale(1.02);z-index:5}.pos4{left:42%;top:164px;transform:scale(1.02);z-index:5}.pos5{left:67%;top:164px;transform:scale(1.02);z-index:5}
-.slot.pos0,.slot.pos1,.slot.pos2{height:104px}.slot.pos3,.slot.pos4,.slot.pos5{height:126px}
-.glass{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(186,230,253,.82) 42%,rgba(224,242,254,.95));border:2px solid rgba(255,255,255,.72);border-radius:8px;height:76px;position:relative;overflow:hidden;box-shadow:inset 0 0 18px rgba(14,116,144,.25)}
-.glass:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 34%,rgba(255,255,255,.42) 42%,transparent 54%);z-index:4;pointer-events:none}
-.rail{position:absolute;top:7px;left:5px;right:5px;height:4px;background:#475569;border-radius:99px;z-index:2}
-.clawArm{position:absolute;top:8px;left:50%;width:3px;height:18px;background:#334155;transform:translateX(-50%);z-index:3;transition:left .55s ease,height .55s ease}
-.claw{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font-size:19px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.grabbed{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);font-size:22px;opacity:0}
-.machine.playing .clawArm{height:43px}
-.machine.carrying .clawArm{height:18px}
-.machine.carrying .grabbed{opacity:1}
-.pile{position:absolute;bottom:1px;left:2px;right:2px;font-size:17px;line-height:1.08;text-align:center;word-break:break-all;z-index:1;text-shadow:0 3px 3px rgba(0,0,0,.25)}
-.panel{display:flex;justify-content:space-between;align-items:center;padding:5px 2px 0;font-size:13px;position:relative;z-index:2}
-.panel .coin{background:#fde68a;color:#92400e;border-radius:6px;padding:1px 6px;font-weight:800;font-size:11px;box-shadow:inset 0 -2px 0 rgba(146,64,14,.35)}
-.chute{position:absolute;left:7px;bottom:25px;width:28px;height:17px;background:#111827;border:2px solid rgba(255,255,255,.55);border-radius:4px;z-index:2}
-.machine.broken{filter:grayscale(.85);opacity:.78}
-.machine .fix{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:32px;z-index:6}
-.customers{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
-.cust{position:absolute;left:0;top:0;width:44px;margin-left:-22px;text-align:center;font-size:38px;line-height:1;filter:drop-shadow(0 7px 4px rgba(0,0,0,.38));will-change:transform,opacity}
-.cust .person{display:block;animation:walkbob .28s infinite alternate ease-in-out}
-.cust .held{position:absolute;right:-5px;top:24px;font-size:25px;opacity:0;transform:scale(.4);transition:all .25s ease}
-.cust.hasDoll .held{opacity:1;transform:scale(1)}
-.cust .bubble{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);background:#fff;color:#1f2937;font-size:12px;font-weight:800;border-radius:10px;padding:3px 7px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3);opacity:0;transition:opacity .2s}
-.cust.showBubble .bubble{opacity:1}
-@keyframes walkbob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
-.shop .msg{position:relative;z-index:8;text-align:center;font-size:14px;padding:8px 10px 11px;min-height:20px;background:rgba(15,23,42,.55);text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.coinReward{width:100%;margin:0 0 12px;background:linear-gradient(135deg,#f59e0b,#f97316);box-shadow:0 5px 14px rgba(249,115,22,.28)}
-.coinReward small{display:block;font-size:12px;font-weight:600;margin-top:3px}
-.modalBack{display:none;position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.72);padding:14px;overflow:auto}
-.modalBack.on{display:block}
-.modal{max-width:560px;margin:24px auto;background:#fff;border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.modal h2{margin:0 0 8px;font-size:21px}.modal p{line-height:1.55}
-.promo{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(135deg,#312e81,#7c3aed 55%,#db2777);color:#fff;text-align:center;padding:24px 14px;min-height:168px}
-.promo .promoDolls{font-size:42px;letter-spacing:5px;animation:promoBounce .65s infinite alternate ease-in-out}
-.promo b{display:block;font-size:23px;margin:10px 0 5px}.promo span{font-size:14px;opacity:.92}
-@keyframes promoBounce{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-9px) rotate(2deg)}}
-.promoTrack{background:#e5e7eb;height:12px;border-radius:99px;overflow:hidden;margin:14px 0 7px}
-.promoFill{background:linear-gradient(90deg,#f59e0b,#f97316);height:100%;width:0;transition:width .2s linear}
-.modal .ad{margin-top:16px}
-.modalActions{display:flex;gap:8px;margin-top:14px}.modalActions button{flex:1}
-@media(max-width:430px){.stage{height:306px}.machine{width:26%}.pos0{left:15%}.pos1{left:42%}.pos2{left:69%}.pos3{left:12%}.pos4{left:42%}.pos5{left:67%}.door{width:48px;height:104px;bottom:8%}.cust{font-size:34px}}
-.livebar{display:none;background:#111827;color:#fff;border-radius:16px;padding:12px;margin-bottom:12px}
-.livebar.on{display:block}
-.livebar .time{font-size:24px;font-weight:800}
-.livebar .track{background:#374151;border-radius:99px;height:10px;overflow:hidden;margin:8px 0}
-.livebar .fill{background:#f97316;height:100%;width:100%;transition:width .3s linear}
-.livebar .rowline{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.livebar button{background:#374151;padding:9px 12px;font-size:14px}
-.livebar button.on{background:#f97316}
-.livebar .closebtn{background:#dc2626}
-.livestats{font-size:14px;line-height:1.6;margin-top:6px}
-.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
-.card h2{font-size:18px;margin:0 0 10px}
-.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f3f4f6}
-.row:last-child{border-bottom:none}.row .grow{flex:1}.row small{color:#6b7280;display:block}
-button{font-size:16px;font-weight:700;border:none;border-radius:12px;padding:12px 14px;cursor:pointer;background:#f97316;color:#fff}
-button:disabled{background:#d1d5db;cursor:default}
-button.ghost{background:#fff;color:#ea580c;border:2px solid #fdba74}
-.seg{display:flex;gap:6px}.seg button{flex:1;background:#ffedd5;color:#9a3412}.seg button.on{background:#f97316;color:#fff}
-.big{width:100%;font-size:20px;padding:16px;background:#dc2626}
-.result{background:#ecfdf5;border:2px solid #6ee7b7;border-radius:16px;padding:14px;margin-bottom:12px;display:none}
-.result h2{margin:0 0 8px;font-size:18px}.result table{width:100%;border-collapse:collapse;font-size:15px}
-.result td{padding:4px 0}.result td:last-child{text-align:right;font-weight:700}
-.log{font-size:14px;color:#374151;line-height:1.7;max-height:150px;overflow:auto}
-.goal{font-size:15px;padding:4px 0}.goal.done{color:#059669;font-weight:700}
-.ad{margin-top:26px;border-top:3px dashed #f59e0b;background:#fffbeb;border-radius:0 0 16px 16px;padding:16px 14px}
-.ad .label{display:inline-block;background:#f59e0b;color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px}
-.ad h2{font-size:17px;margin:8px 0}
-.ad a{display:block;background:#fff;border:2px solid #d1d5db;color:#1f2937;text-decoration:none;font-weight:700;border-radius:12px;padding:13px;margin:8px 0}
-.disclosure{font-size:12px;color:#6b7280;line-height:1.5}
-.back{display:block;text-align:center;margin:16px 0;font-weight:700;color:#7c3aed}
-.reset{background:none;color:#9ca3af;font-size:13px;text-decoration:underline;padding:6px}
-</style>
-</head>
-<body>
+<div class="modalBack" id="playModal" role="dialog" aria-modal="true" aria-labelledby="playTitle">
+<div class="modal">
+<h2 id="playTitle">직접 플레이</h2>
+<p class="playSub" id="playHow"></p>
+<div class="playStage" id="playStage"></div>
+<div class="playMsg" id="playMsg"></div>
+<div id="playControls"></div>
+<div class="modalActions">
+<button class="ghost" onclick="closePlay()">가게로 돌아가기</button>
+<button id="coinInsertBtn" onclick="insertCoin()">코인 넣기</button>
+</div>
+<p class="playSub" id="playWallet"></p>
+</div>
+</div>
+
 <div class="wrap">
-<h1>🧸 인형뽑기 가게 운영 게임</h1>
-<p class="sub">기계 사고 인형 채우고, 코인 가격과 집게 힘을 정해서 5분 동안 실시간으로 영업을 돌려보세요. 너무 어려우면 손님이 줄고, 너무 쉬우면 인형만 나갑니다.</p>
+<h1>인형뽑기 가게 운영 게임</h1>
+<p class="sub">네온 가게에 기계를 놓고 인형을 채워 5분 실시간 영업을 돌려보세요. 가게 안 기계를 누르면 직접 플레이도 할 수 있습니다. 너무 어려우면 손님이 줄고, 너무 쉬우면 인형만 나갑니다.</p>
 
 <div class="stats">
 <div class="stat"><b id="stDay">1일차</b><span>영업일</span></div>
@@ -155,20 +143,14 @@ button.ghost{background:#fff;color:#ea580c;border:2px solid #fdba74}
 <div class="stat"><b id="stStock">0개</b><span>인형 재고</span></div>
 <div class="stat"><b id="stMachines">0대</b><span>기계</span></div>
 <div class="stat"><b id="stRep">50</b><span>가게 평판</span></div>
-<div class="stat"><b id="stProfit">0원</b><span>누적 순이익</span></div>
+<div class="stat"><b id="stCollection">0개</b><span>내가 뽑은 상품</span></div>
 </div>
 
 <div class="shop" id="shopScene">
-<div class="sign" id="shopSign">✨ 인형뽑기 가게 ✨</div>
-<div class="bulbs" id="shopBulbs"></div>
-<div class="stage" id="shopStage">
-<div class="backwall"></div><div class="sidewall left"></div><div class="sidewall right"></div>
-<div class="floor3d"></div><div class="door">입구</div><div class="window"></div>
-<div class="floor" id="shopFloor"></div>
-<div class="customers" id="customers"></div>
+<div id="sceneSvg"></div>
+<div class="msg" id="shopMsg">아직 기계가 없습니다. 아래에서 기계를 사서 가게를 열어보세요.</div>
 </div>
-<div class="msg" id="shopMsg">아직 기계가 없습니다. 기계를 사서 가게를 열어보세요.</div>
-</div>
+<p class="hint">가게 안 기계를 누르면 직접 플레이할 수 있어요</p>
 
 <div class="livebar" id="liveBar">
 <div class="rowline"><span class="time" id="liveTime">5:00</span><span id="liveDayLabel">영업 중</span></div>
@@ -191,9 +173,13 @@ button.ghost{background:#fff;color:#ea580c;border:2px solid #fdba74}
 </div>
 
 <div class="card">
-<h2>🎰 기계</h2>
-<div class="row"><div class="grow"><b>인형뽑기 기계</b><small>기계가 많을수록 손님이 늘어요 (최대 6대, 놓을수록 비싸져요)</small></div>
-<button id="buyMachine" onclick="buyMachine()">기계 사기</button></div>
+<h2>직접 플레이</h2>
+<div id="playList"></div>
+</div>
+
+<div class="card">
+<h2>기계 사기 (최대 8대)</h2>
+<div id="machineShop"></div>
 <div class="row"><div class="grow"><b>네온 간판</b><small>50,000원 · 손님 +20% (1회)</small></div>
 <button id="buySign" onclick="buySign()">간판 달기</button></div>
 <div class="row"><div class="grow"><b>밝은 조명</b><small>30,000원 · 평판이 잘 올라요 (1회)</small></div>
@@ -201,29 +187,29 @@ button.ghost{background:#fff;color:#ea580c;border:2px solid #fdba74}
 </div>
 
 <div class="card">
-<h2>🧸 인형 재고 채우기 (10개씩)</h2>
+<h2>인형 재고 채우기 (10개씩)</h2>
 <div id="dollList"></div>
 </div>
 
 <div class="card">
-<h2>⚙️ 영업 설정</h2>
-<p style="margin:4px 0 6px"><b>코인 가격</b> <span id="priceLabel"></span></p>
+<h2>영업 설정</h2>
+<p style="margin:4px 0 6px"><b>기본 코인 가격</b> <span id="priceLabel"></span></p>
 <div class="seg" id="priceSeg"></div>
 <p style="margin:14px 0 6px"><b>집게 힘</b></p>
 <div class="seg" id="gripSeg"></div>
-<p style="font-size:13px;color:#6b7280;margin:8px 0 0">집게가 약하면 인형은 안 나가지만 손님 평판이 떨어지고, 강하면 평판은 오르지만 인형이 술술 나갑니다.</p>
+<p style="font-size:13px;color:#6b7280;margin:8px 0 0">기계마다 판 가격과 인기가 다릅니다. 집게가 약하면 인형은 안 나가지만 평판이 떨어지고, 강하면 평판은 오르지만 인형이 술술 나갑니다.</p>
 </div>
 
-<button class="coinReward" id="coinRewardBtn" onclick="openCoinReward()">🪙 광고 보고 코인 얻기<small>가게 홍보 화면을 보면 운영 코인 5,000원을 받아요</small></button>
-<button class="big" id="openBtn" onclick="runDay()">🌞 하루 영업 시작하기</button>
+<button class="coinReward" id="coinRewardBtn" onclick="openCoinReward()">광고 보고 코인 얻기<small>가게 홍보 화면을 보면 운영 코인 5,000원을 받아요</small></button>
+<button class="big" id="openBtn" onclick="runDay()">하루 영업 시작하기</button>
 
 <div class="card" style="margin-top:12px">
-<h2>🏆 목표</h2>
+<h2>목표</h2>
 <div id="goals"></div>
 <button class="reset" onclick="resetGame()">처음부터 다시 하기</button>
 </div>
 
-<a class="back" href="https://idont82.github.io/claw-machine.html">🎮 직접 뽑는 인형뽑기 게임 하러 가기</a>
+<a class="back" href="https://idont82.github.io/claw-machine.html">직접 뽑는 인형뽑기 게임 하러 가기</a>
 
 <div class="ad">
 <span class="label">광고 · 쿠팡 상품</span>
@@ -237,51 +223,254 @@ button.ghost{background:#fff;color:#ea580c;border:2px solid #fdba74}
 
 <script>
 var DOLLS=[
- {id:'bear',name:'곰인형',emoji:'🧸',cost:800,pop:3},
- {id:'rabbit',name:'토끼인형',emoji:'🐰',cost:1000,pop:4},
- {id:'cat',name:'고양이인형',emoji:'🐱',cost:1500,pop:5},
- {id:'penguin',name:'펭귄인형',emoji:'🐧',cost:2000,pop:6},
- {id:'unicorn',name:'유니콘인형',emoji:'🦄',cost:3500,pop:9}
+ {id:'bear',name:'곰인형',cost:800,pop:3,color:'#d97706',ear:'#92400e'},
+ {id:'rabbit',name:'토끼인형',cost:1000,pop:4,color:'#f9a8d4',ear:'#ec4899'},
+ {id:'cat',name:'고양이인형',cost:1500,pop:5,color:'#fbbf24',ear:'#b45309'},
+ {id:'penguin',name:'펭귄인형',cost:2000,pop:6,color:'#38bdf8',ear:'#0369a1'},
+ {id:'unicorn',name:'유니콘인형',cost:3500,pop:9,color:'#c4b5fd',ear:'#7c3aed'}
 ];
+var TYPES=[
+ {id:'ten',name:'10초 맞추기 기계',short:'10초 맞추기',cost:60000,priceMul:1,pop:1.25,winMul:0.8,prizeMul:1,color:'#e879f9',dark:'#86198f',
+  desc:'타이머를 10.00초에 맞추면 인형 획득',how:'시작을 누르고, 10.00초에 딱 맞춰 멈추세요. 8초부터 숫자가 가려집니다. 오차 0.10초 이내면 성공!'},
+ {id:'mini',name:'미니 인형뽑기 기계',short:'미니 뽑기',cost:50000,priceMul:0.6,pop:1,winMul:1.3,prizeMul:0.7,color:'#38bdf8',dark:'#0369a1',
+  desc:'작은 인형, 판값이 싸고 잘 뽑혀요',how:'방향 버튼이나 화면을 눌러 집게를 움직이고, 내리기 버튼으로 집으세요.'},
+ {id:'big',name:'큰 인형뽑기 기계',short:'대형 뽑기',cost:90000,priceMul:1.5,pop:1.15,winMul:0.85,prizeMul:1.4,color:'#fb7185',dark:'#9f1239',
+  desc:'큰 인형이 들어 있어 손님이 좋아해요',how:'방향 버튼이나 화면을 눌러 집게를 움직이고, 내리기 버튼으로 집으세요. 큰 인형은 미끄러질 수 있어요.'},
+ {id:'key',name:'열쇠뽑기 기계',short:'열쇠뽑기',cost:110000,priceMul:2,pop:1.3,winMul:0.55,prizeMul:2,color:'#facc15',dark:'#a16207',
+  desc:'열쇠를 구멍에 맞춰 상품 문을 열어요',how:'방향 버튼이나 화면을 눌러 열쇠 끝을 열쇠 구멍에 맞추고, 밀어 넣기 버튼을 누르세요.'},
+ {id:'figure',name:'피규어 박스 뽑기 기계',short:'피규어 박스',cost:130000,priceMul:2,pop:1.45,winMul:0.7,prizeMul:2.2,color:'#a78bfa',dark:'#5b21b6',
+  desc:'피규어 박스를 집어 올리는 기계, 인기 최고',how:'방향 버튼이나 화면을 눌러 집게를 움직이고, 내리기 버튼으로 박스를 집으세요. 박스는 무거워 미끄러지기 쉬워요.'}
+];
+function typeOf(id){for(var i=0;i<TYPES.length;i++)if(TYPES[i].id===id)return TYPES[i];return TYPES[2]}
 var PRICES=[500,1000,1500,2000];
 var GRIPS=[{name:'약하게',win:0.08},{name:'보통',win:0.15},{name:'강하게',win:0.25}];
+var MAXM=8;
 var GOALS=[
  {name:'첫 영업 하기',check:function(s){return s.day>1}},
  {name:'자금 50만 원 만들기',check:function(s){return s.money>=500000}},
  {name:'기계 3대 놓기',check:function(s){return s.machines>=3}},
+ {name:'기계 5종 다 놓기',check:function(s){var seen={};(s.machineTypes||[]).forEach(function(t){seen[t]=1});return Object.keys(seen).length>=5}},
+ {name:'직접 플레이로 상품 3개 뽑기',check:function(s){return (s.collection||0)>=3}},
  {name:'7일 버티기',check:function(s){return s.day>7}},
  {name:'자금 100만 원 만들기',check:function(s){return s.money>=1000000}}
 ];
-function fresh(){return{day:1,money:300000,machines:0,stock:{bear:0,rabbit:0,cat:0,penguin:0,unicorn:0},price:1000,grip:1,rep:50,sign:false,light:false,profit:0,spentToday:0,over:false,coinCooldownUntil:0,coinRewardDay:0,coinRewardsToday:0}}
+function fresh(){return{day:1,money:300000,machines:0,machineTypes:[],stock:{bear:0,rabbit:0,cat:0,penguin:0,unicorn:0},price:1000,grip:1,rep:50,sign:false,light:false,profit:0,spentToday:0,over:false,coinCooldownUntil:0,coinRewardDay:0,coinRewardsToday:0,collection:0,collectionValue:0,directPlays:0}}
 var S;
 try{S=JSON.parse(localStorage.getItem('clawShop'))||fresh()}catch(e){S=fresh()}
 S=Object.assign(fresh(),S);S.stock=Object.assign(fresh().stock,S.stock||{});
+if(!Array.isArray(S.machineTypes))S.machineTypes=[];
+while(S.machineTypes.length<S.machines)S.machineTypes.push('big');
+S.machineTypes=S.machineTypes.slice(0,MAXM);
+S.machines=S.machineTypes.length;
 function save(){try{localStorage.setItem('clawShop',JSON.stringify(S))}catch(e){}}
 var DAY_SECONDS=300;
-var LIVE=null,liveTimer=null,sceneSig='';
+var LIVE=null,liveTimer=null,sceneSig='',custSeq=0;
 function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
 function totalStock(){return DOLLS.reduce(function(a,d){return a+(S.stock[d.id]||0)},0)}
 function avgPop(){var t=totalStock();if(!t)return 0;return DOLLS.reduce(function(a,d){return a+d.pop*(S.stock[d.id]||0)},0)/t}
+function machineCost(typeId){var t=typeOf(typeId);return Math.round(t.cost*(1+S.machines*0.15)/1000)*1000}
+function playPrice(typeId){return Math.max(100,Math.round(S.price*typeOf(typeId).priceMul/100)*100)}
+function workingMachines(){
+ var out=[];
+ for(var i=0;i<S.machines;i++)if(!(LIVE&&LIVE.broken&&i===S.machines-1))out.push(i);
+ return out;
+}
+function popSum(){return workingMachines().reduce(function(a,i){return a+typeOf(S.machineTypes[i]).pop},0)}
+
+/* ---------- 그린 인형/사람 (이모티콘 아님) ---------- */
+function plushSVG(x,y,r,d,extra){
+ return '<g transform="translate('+x+','+y+')" '+(extra||'')+'>'+
+ '<circle cx="'+(-r*.62)+'" cy="'+(-r*.72)+'" r="'+(r*.42)+'" fill="'+d.ear+'"/>'+
+ '<circle cx="'+(r*.62)+'" cy="'+(-r*.72)+'" r="'+(r*.42)+'" fill="'+d.ear+'"/>'+
+ '<circle cx="0" cy="0" r="'+r+'" fill="'+d.color+'"/>'+
+ '<ellipse cx="0" cy="'+(r*.34)+'" rx="'+(r*.52)+'" ry="'+(r*.4)+'" fill="#fff7ed"/>'+
+ '<circle cx="'+(-r*.34)+'" cy="'+(-r*.12)+'" r="'+(r*.11)+'" fill="#1f2937"/>'+
+ '<circle cx="'+(r*.34)+'" cy="'+(-r*.12)+'" r="'+(r*.11)+'" fill="#1f2937"/>'+
+ '<ellipse cx="0" cy="'+(r*.18)+'" rx="'+(r*.16)+'" ry="'+(r*.11)+'" fill="#9d174d"/></g>';
+}
+function dollIcon(d,size){
+ size=size||24;
+ return '<svg class="dollIcon" width="'+size+'" height="'+size+'" viewBox="-16 -16 32 32" aria-hidden="true">'+plushSVG(0,1,11,d)+'</svg>';
+}
+var SKIN=['#f2c79b','#e8b088','#c98a5e','#f6d7b8'];
+var SHIRT=['#2563eb','#dc2626','#059669','#7c3aed','#ea580c','#0891b2','#db2777'];
+var HAIR=['#1f2937','#4a2c14','#6b7280','#111827'];
+function personSVG(id,heldDoll){
+ var skin=SKIN[Math.floor(Math.random()*SKIN.length)];
+ var shirt=SHIRT[Math.floor(Math.random()*SHIRT.length)];
+ var hair=HAIR[Math.floor(Math.random()*HAIR.length)];
+ var pants=SHIRT[Math.floor(Math.random()*SHIRT.length)];
+ return '<g class="custPerson walking" id="'+id+'" opacity="0">'+
+ '<g class="legL"><rect x="-7" y="-26" width="6" height="24" rx="3" fill="'+pants+'"/><rect x="-8" y="-4" width="9" height="4" rx="2" fill="#111827"/></g>'+
+ '<g class="legR"><rect x="1" y="-26" width="6" height="24" rx="3" fill="'+pants+'"/><rect x="0" y="-4" width="9" height="4" rx="2" fill="#111827"/></g>'+
+ '<g class="armL"><rect x="-15" y="-52" width="5.5" height="24" rx="2.7" fill="'+shirt+'"/><circle cx="-12" cy="-27" r="3.4" fill="'+skin+'"/></g>'+
+ '<g class="armR"><rect x="9.5" y="-52" width="5.5" height="24" rx="2.7" fill="'+shirt+'"/><circle cx="12" cy="-27" r="3.4" fill="'+skin+'"/></g>'+
+ '<rect x="-10" y="-56" width="20" height="33" rx="7" fill="'+shirt+'"/>'+
+ '<circle cx="0" cy="-66" r="10.5" fill="'+skin+'"/>'+
+ '<path d="M -10.5 -68 A 10.5 10.5 0 0 1 10.5 -68 L 10.5 -63 A 12 7 0 0 0 -10.5 -63 Z" fill="'+hair+'"/>'+
+ '<circle cx="-3.6" cy="-65" r="1.3" fill="#1f2937"/><circle cx="3.6" cy="-65" r="1.3" fill="#1f2937"/>'+
+ '<path d="M -3 -59.5 Q 0 -57.5 3 -59.5" stroke="#9d174d" stroke-width="1.4" fill="none" stroke-linecap="round"/>'+
+ (heldDoll?'<g class="heldPrize" opacity="0">'+plushSVG(17,-34,10,heldDoll)+'</g>':'')+
+ '<g class="bubbleG" opacity="0"><rect x="-42" y="-102" width="84" height="22" rx="10" fill="#ffffff"/><text class="bubbleText" x="0" y="-87" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937"></text></g>'+
+ '</g>';
+}
+
+/* ---------- 가게 장면: 양쪽 기계 줄 + 체크 바닥 통로 ---------- */
+// 슬롯: 왼쪽 먼쪽부터, 오른쪽 먼쪽부터 번갈아 채움. x,y는 기계 앞면 기준 좌표(640x420)
+var SLOTS=[
+ {side:-1,x:196,y:118,w:64,h:96,frontX:238,frontY:232,scale:.62},
+ {side:1, x:444,y:118,w:64,h:96,frontX:402,frontY:232,scale:.62},
+ {side:-1,x:128,y:146,w:84,h:128,frontX:226,frontY:292,scale:.78},
+ {side:1, x:512,y:146,w:84,h:128,frontX:414,frontY:292,scale:.78},
+ {side:-1,x:48, y:186,w:112,h:172,frontX:196,frontY:362,scale:.98},
+ {side:1, x:592,y:186,w:112,h:172,frontX:444,frontY:362,scale:.98},
+ {side:-1,x:-46,y:248,w:150,h:230,frontX:150,frontY:428,scale:1.22},
+ {side:1, x:686,y:248,w:150,h:230,frontX:490,frontY:428,scale:1.22}
+];
+function checkerFloor(){
+ var rows=[196,214,236,264,300,346,420];
+ var out='';
+ for(var r=0;r<rows.length-1;r++){
+  var y1=rows[r],y2=rows[r+1];
+  var t1=(y1-196)/224,t2=(y2-196)/224;
+  var lx1=252-252*t1,rx1=388+252*t1,lx2=252-252*t2,rx2=388+252*t2;
+  var cols=6;
+  for(var c=0;c<cols;c++){
+   var ax1=lx1+(rx1-lx1)*c/cols,ax2=lx1+(rx1-lx1)*(c+1)/cols;
+   var bx1=lx2+(rx2-lx2)*c/cols,bx2=lx2+(rx2-lx2)*(c+1)/cols;
+   var dark=(r+c)%2===0;
+   out+='<polygon points="'+ax1+','+y1+' '+ax2+','+y1+' '+bx2+','+y2+' '+bx1+','+y2+'" fill="'+(dark?'#1f1030':'#f5d0fe')+'" opacity="'+(dark?.92:.85)+'"/>';
+  }
+ }
+ return out;
+}
+function prizePile(x,y,w,h,seed){
+ var out='',n=totalStock()>0?11:0;
+ for(var i=0;i<n;i++){
+  var d=DOLLS[(seed+i)%DOLLS.length];
+  var px=x+w*(.18+.64*((i*37+seed*13)%10)/10);
+  var py=y+h-8-((i*23+seed*7)%3)*(h*.13);
+  out+=plushSVG(px.toFixed(1),py.toFixed(1),Math.max(5,w*.11),d);
+ }
+ return out;
+}
+function machineSVG(i){
+ var slot=SLOTS[i],owned=i<S.machines;
+ var x=slot.x,y=slot.y,w=slot.w,h=slot.h,side=slot.side;
+ // 앞면은 통로 쪽, 옆면은 벽 쪽으로 기울어진 입체 상자
+ var fx=side<0?x:x-w;           // 앞면 왼쪽 x
+ var skew=side<0?-w*.34:w*.34;  // 옆면 깊이 방향
+ var topY=y,botY=y+h;
+ if(!owned){
+  return '<g class="machineSlot" onclick="scrollToShop()" opacity=".55">'+
+   '<polygon points="'+fx+','+topY+' '+(fx+w)+','+topY+' '+(fx+w)+','+botY+' '+fx+','+botY+'" fill="rgba(255,255,255,.05)" stroke="rgba(240,171,252,.5)" stroke-dasharray="6 5" stroke-width="2"/>'+
+   '<text x="'+(fx+w/2)+'" y="'+(y+h/2)+'" text-anchor="middle" font-size="'+Math.max(10,w*.13)+'" fill="#f0abfc">빈 자리</text></g>';
+ }
+ var t=typeOf(S.machineTypes[i]);
+ var broken=LIVE&&LIVE.broken&&i===S.machines-1;
+ var gx=fx+w*.09,gy=y+h*.2,gw=w*.82,gh=h*.52;
+ var clawX=gx+gw*.5;
+ return '<g class="machineSlot" id="sceneMachine'+i+'" onclick="openPlay('+i+')" '+(broken?'opacity=".65"':'')+'>'+
+  '<polygon class="cabGlow" points="'+(fx-4)+','+(topY-4)+' '+(fx+w+4)+','+(topY-4)+' '+(fx+w+4)+','+(botY+4)+' '+(fx-4)+','+(botY+4)+'" fill="'+t.color+'" opacity="0"/>'+
+  // 옆면
+  '<polygon points="'+(side<0?fx:fx+w)+','+topY+' '+((side<0?fx:fx+w)+skew)+','+(topY-h*.07)+' '+((side<0?fx:fx+w)+skew)+','+(botY-h*.07)+' '+(side<0?fx:fx+w)+','+botY+'" fill="'+t.dark+'"/>'+
+  // 윗면
+  '<polygon points="'+fx+','+topY+' '+(fx+w)+','+topY+' '+(fx+w+skew)+','+(topY-h*.07)+' '+(fx+skew)+','+(topY-h*.07)+'" fill="'+t.color+'" opacity=".85"/>'+
+  // 앞면
+  '<rect x="'+fx+'" y="'+topY+'" width="'+w+'" height="'+h+'" rx="'+(w*.07)+'" fill="'+t.color+'" stroke="'+t.dark+'" stroke-width="2.5"/>'+
+  '<rect x="'+fx+'" y="'+topY+'" width="'+w+'" height="'+(h*.15)+'" rx="'+(w*.07)+'" fill="'+t.dark+'"/>'+
+  '<text x="'+(fx+w/2)+'" y="'+(topY+h*.105)+'" text-anchor="middle" font-size="'+Math.max(8.5,w*.145)+'" font-weight="900" fill="#ffffff">'+t.short+'</text>'+
+  // 유리
+  '<rect x="'+gx+'" y="'+gy+'" width="'+gw+'" height="'+gh+'" rx="6" fill="#fdf4ff" stroke="rgba(255,255,255,.85)" stroke-width="2"/>'+
+  prizePile(gx,gy,gw,gh,i+1)+
+  '<line x1="'+(gx+3)+'" y1="'+(gy+5)+'" x2="'+(gx+gw-3)+'" y2="'+(gy+5)+'" stroke="#6b7280" stroke-width="2.5"/>'+
+  '<g class="sceneClaw" id="sceneClaw'+i+'" transform="translate('+clawX+','+(gy+5)+')">'+
+   '<line x1="0" y1="0" x2="0" y2="'+(gh*.3)+'" stroke="#374151" stroke-width="2"/>'+
+   '<path d="M0 '+(gh*.3)+' l'+(-gw*.11)+' '+(gh*.17)+' M0 '+(gh*.3)+' l0 '+(gh*.2)+' M0 '+(gh*.3)+' l'+(gw*.11)+' '+(gh*.17)+'" stroke="#374151" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+  '</g>'+
+  '<polygon points="'+gx+','+gy+' '+(gx+gw*.42)+','+gy+' '+(gx+gw*.12)+','+(gy+gh)+' '+gx+','+(gy+gh)+'" fill="rgba(255,255,255,.35)"/>'+
+  // 조작 패널 + 배출구
+  '<rect x="'+(fx+w*.08)+'" y="'+(y+h*.78)+'" width="'+(w*.4)+'" height="'+(h*.15)+'" rx="4" fill="#1f1030"/>'+
+  '<circle cx="'+(fx+w*.2)+'" cy="'+(y+h*.845)+'" r="'+(w*.055)+'" fill="#ef4444"/>'+
+  '<rect x="'+(fx+w*.56)+'" y="'+(y+h*.78)+'" width="'+(w*.36)+'" height="'+(h*.15)+'" rx="4" fill="#111827" stroke="rgba(255,255,255,.6)"/>'+
+  '<text x="'+(fx+w*.74)+'" y="'+(y+h*.845)+'" text-anchor="middle" font-size="'+Math.max(7.5,w*.105)+'" font-weight="800" fill="#fde68a">'+won(playPrice(t.id))+'</text>'+
+  (broken?'<text x="'+(fx+w/2)+'" y="'+(y+h*.52)+'" text-anchor="middle" font-size="'+(w*.3)+'" font-weight="900" fill="#111827">수리 중</text>':'')+
+ '</g>';
+}
+function renderScene(){
+ var broken=LIVE?LIVE.broken:0;
+ var sig=S.machineTypes.join(',')+'|'+(S.sign?1:0)+'|'+(S.light?1:0)+'|'+broken+'|'+Math.min(totalStock(),1)+'|'+S.price;
+ if(sig===sceneSig)return;
+ sceneSig=sig;
+ var machines='';
+ // 먼 기계부터 그려 가까운 기계가 위에 오게
+ [0,1,2,3,4,5,6,7].forEach(function(i){machines+=machineSVG(i)});
+ var signColor=S.sign?'#f0abfc':'#e9d5ff';
+ var bulbs='';
+ if(S.light){for(var b=0;b<9;b++)bulbs+='<circle cx="'+(196+b*31)+'" cy="34" r="4" fill="#fde68a"/>';}
+ document.getElementById('sceneSvg').innerHTML=
+ '<svg viewBox="0 0 640 420" role="img" aria-label="핑크 네온 인형뽑기 가게 안 모습">'+
+ '<defs><linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#701a4d"/><stop offset="1" stop-color="#3b0a33"/></linearGradient>'+
+ '<radialGradient id="glowG" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="rgba(240,171,252,.4)"/><stop offset="1" stop-color="rgba(240,171,252,0)"/></radialGradient></defs>'+
+ '<rect x="0" y="0" width="640" height="420" fill="url(#wallG)"/>'+
+ '<polygon points="0,0 196,44 196,196 0,420" fill="#4a0e3f"/>'+
+ '<polygon points="640,0 444,44 444,196 640,420" fill="#4a0e3f"/>'+
+ '<rect x="196" y="44" width="248" height="152" fill="#5b1247"/>'+
+ '<rect x="0" y="0" width="640" height="420" fill="url(#glowG)"/>'+
+ // 천장 네온 줄
+ '<line x1="60" y1="0" x2="252" y2="52" stroke="#e879f9" stroke-width="4" opacity=".8"/>'+
+ '<line x1="580" y1="0" x2="388" y2="52" stroke="#e879f9" stroke-width="4" opacity=".8"/>'+
+ '<line x1="252" y1="52" x2="388" y2="52" stroke="#67e8f9" stroke-width="3" opacity=".8"/>'+
+ bulbs+
+ // 뒷벽 간판
+ '<rect x="222" y="62" width="196" height="44" rx="12" fill="#2a0a2e" stroke="'+signColor+'" stroke-width="2.5"/>'+
+ '<text class="neonText" x="320" y="92" text-anchor="middle" font-size="21" fill="'+signColor+'" '+(S.sign?'style="filter:drop-shadow(0 0 6px #e879f9)"':'')+'>인형뽑기 가게</text>'+
+ // 뒷벽 문/창
+ '<rect x="292" y="122" width="56" height="74" rx="6" fill="#164e63" stroke="#67e8f9" stroke-width="2"/>'+
+ '<line x1="320" y1="122" x2="320" y2="196" stroke="#67e8f9" stroke-width="2"/>'+
+ checkerFloor()+
+ machines+
+ '<g id="custLayer"></g>'+
+ '</svg>';
+}
+function scrollToShop(){
+ var el=document.getElementById('machineShop');
+ if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth'});
+ msg('아래에서 원하는 기계를 사면 이 자리에 놓입니다.');
+}
+
 function render(){
  document.getElementById('stDay').textContent=S.day+'일차';
  document.getElementById('stMoney').textContent=won(S.money);
  document.getElementById('stStock').textContent=totalStock()+'개';
  document.getElementById('stMachines').textContent=S.machines+'대';
  document.getElementById('stRep').textContent=Math.round(S.rep);
- document.getElementById('stProfit').textContent=won(S.profit);
+ document.getElementById('stCollection').textContent=(S.collection||0)+'개';
  renderScene();
- document.getElementById('buyMachine').disabled=S.money<machineCost()||S.machines>=6||S.over||!!LIVE;
- document.getElementById('buyMachine').textContent=S.machines>=6?'기계 가득 참':'기계 사기 '+won(machineCost());
+ document.getElementById('playList').innerHTML=S.machines?
+  S.machineTypes.map(function(tid,i){
+   var t=typeOf(tid);
+   return '<div class="row"><div class="grow"><b>'+(i+1)+'번 '+t.name+'</b><small>1판 '+won(playPrice(tid))+' · '+t.desc+'</small></div>'+
+   '<button class="playBtn" onclick="openPlay('+i+')">직접 플레이</button></div>';
+  }).join(''):
+  '<p style="margin:0;color:#6b7280;font-size:14px">기계를 사면 여기서 직접 플레이할 수 있어요.</p>';
+ document.getElementById('machineShop').innerHTML=TYPES.map(function(t){
+  var cost=machineCost(t.id),owned=S.machineTypes.filter(function(x){return x===t.id}).length;
+  var dis=S.money<cost||S.machines>=MAXM||S.over||!!LIVE;
+  return '<div class="row"><div class="grow"><b>'+t.name+'</b>'+(owned?' · 보유 '+owned+'대':'')+
+   '<small>'+t.desc+' · 1판 '+won(playPrice(t.id))+'</small></div>'+
+   '<button '+(dis?'disabled':'')+' onclick="buyMachineType(\''+t.id+'\')">'+(S.machines>=MAXM?'가게 가득 참':'사기 '+won(cost))+'</button></div>';
+ }).join('');
  document.getElementById('buySign').disabled=S.money<50000||S.sign||S.over||!!LIVE;
  document.getElementById('buyLight').disabled=S.money<30000||S.light||S.over||!!LIVE;
  document.getElementById('buySign').textContent=S.sign?'간판 있음':'간판 달기';
  document.getElementById('buyLight').textContent=S.light?'조명 있음':'조명 달기';
  document.getElementById('dollList').innerHTML=DOLLS.map(function(d){
   var cost=d.cost*10;
-  return '<div class="row"><div class="grow"><b>'+d.emoji+' '+d.name+'</b> · 재고 '+(S.stock[d.id]||0)+'개<small>10개 '+won(cost)+' · 인기도 '+'★'.repeat(Math.round(d.pop/2))+'</small></div>'+
+  return '<div class="row"><div class="grow"><b>'+dollIcon(d)+d.name+'</b> · 재고 '+(S.stock[d.id]||0)+'개<small>10개 '+won(cost)+' · 인기도 '+'★'.repeat(Math.round(d.pop/2))+'</small></div>'+
   '<button '+(S.money<cost||S.over?'disabled':'')+' onclick="buyDoll(\''+d.id+'\')">10개 사기</button></div>';
  }).join('');
- document.getElementById('priceLabel').textContent='— 1판 '+won(S.price);
+ document.getElementById('priceLabel').textContent='— 기계마다 달라요';
  document.getElementById('priceSeg').innerHTML=PRICES.map(function(p){
   return '<button class="'+(S.price===p?'on':'')+'" onclick="setPrice('+p+')">'+won(p)+'</button>'}).join('');
  document.getElementById('gripSeg').innerHTML=GRIPS.map(function(g,i){
@@ -290,138 +479,100 @@ function render(){
   var done=g.check(S);return '<div class="goal'+(done?' done':'')+'">'+(done?'✅':'⬜')+' '+g.name+'</div>'}).join('');
  updateCoinRewardButton();
  var btn=document.getElementById('openBtn');
- if(LIVE){btn.disabled=true;btn.textContent='🌞 영업 중… 위에서 시간을 보세요'}
- else if(S.over){btn.disabled=true;btn.textContent='💸 파산했습니다. 처음부터 다시 해보세요'}
+ if(LIVE){btn.disabled=true;btn.textContent='영업 중… 위에서 시간을 보세요'}
+ else if(S.over){btn.disabled=true;btn.textContent='파산했습니다. 처음부터 다시 해보세요'}
  else if(!S.machines){btn.disabled=true;btn.textContent='먼저 기계를 사세요'}
  else if(!totalStock()){btn.disabled=true;btn.textContent='먼저 인형 재고를 채우세요'}
- else{btn.disabled=false;btn.textContent='🌞 '+S.day+'일차 영업 시작하기 (5분)'}
+ else{btn.disabled=false;btn.textContent=S.day+'일차 영업 시작하기 (5분)'}
  save();
 }
-
-function pileEmojis(){
- var pool=[];
- DOLLS.forEach(function(d){for(var i=0;i<Math.min(S.stock[d.id]||0,12);i++)pool.push(d.emoji)});
- if(!pool.length)return '<span style="font-size:11px;color:#6b7280">인형 없음</span>';
- var per=Math.max(1,Math.round(pool.length/Math.max(1,S.machines)));
- return pool.slice(0,Math.min(9,per+3)).join('');
-}
-function renderScene(){
- var broken=LIVE?LIVE.broken:0;
- var sig=S.machines+'|'+(S.sign?1:0)+'|'+(S.light?1:0)+'|'+broken;
- var scene=document.getElementById('shopScene');
- scene.className='shop'+(S.sign?' neon':'')+(S.light?' lit':'');
- document.getElementById('shopSign').textContent=S.sign?'✨🧸 인형뽑기 가게 🧸✨':'✨ 인형뽑기 가게 ✨';
- document.getElementById('shopBulbs').textContent=S.light?'💡💡💡💡💡💡':'';
- if(sig!==sceneSig){
-  sceneSig=sig;
-  var html='';
-  for(var i=0;i<6;i++){
-   if(i<S.machines){
-    var isBroken=broken&&i===S.machines-1;
-    html+='<div class="machine c'+i+' pos'+i+(isBroken?' broken':'')+'" id="machine'+i+'">'+
-     (isBroken?'<div class="fix">🔧</div>':'')+
-     '<div class="glass"><div class="rail"></div><div class="clawArm"><span class="claw">🪝</span><span class="grabbed"></span</div><div class="pile"></div></div><div class="chute"></div>'+
-     '<div class="panel"><span>🕹️</span><span class="coin">'+won(S.price)+'</span><span>🔴</span></div></div>';
-   }else{
-    html+='<div class="slot pos'+i+'">빈 자리<br>기계를 놓을 수 있어요</div>';
-   }
-  }
-  document.getElementById('shopFloor').innerHTML=html;
- }
- var pile=pileEmojis();
- var piles=document.querySelectorAll('#shopFloor .pile');
- for(var j=0;j<piles.length;j++)piles[j].innerHTML=pile;
- var coins=document.querySelectorAll('#shopFloor .coin');
- for(var k=0;k<coins.length;k++)coins[k].textContent=won(S.price);
-}
-var CUST_EMOJI=['🚶','🚶‍♀️','🧑','👩','👨','🧒','👵','👴'];
-var MACHINE_SPOTS=[
- {x:29.5,y:142,scale:.72},{x:54.5,y:142,scale:.72},{x:79.5,y:142,scale:.72},
- {x:27.5,y:274,scale:1},{x:54.5,y:274,scale:1},{x:82,y:274,scale:1}
-];
-function spawnCustomer(wonDoll,machineIndex){
- var layer=document.getElementById('customers');
- if(!layer||layer.children.length>=6||!S.machines)return;
- var working=[];
- for(var i=0;i<S.machines;i++)if(!(LIVE&&LIVE.broken&&i===S.machines-1))working.push(i);
- if(!working.length)working=[0];
- var mi=(typeof machineIndex==='number'&&working.indexOf(machineIndex)>=0)?machineIndex:working[Math.floor(Math.random()*working.length)];
- var spot=MACHINE_SPOTS[mi];
- var stage=document.getElementById('shopStage');
- var W=stage?stage.clientWidth:360,H=stage?stage.clientHeight:330;
- var doorX=Math.max(34,W*.075),doorY=H-54;
- var targetX=W*spot.x/100,targetY=Math.min(H-34,spot.y*(H/330));
- var el=document.createElement('div');el.className='cust';
- el.innerHTML='<span class="bubble"></span><span class="person">'+CUST_EMOJI[Math.floor(Math.random()*CUST_EMOJI.length)]+'</span><span class="held">'+(wonDoll||'')+'</span>';
- layer.appendChild(el);
- var speed=LIVE?Math.sqrt(LIVE.speed||1):1;
- var walkIn=1250/speed,playAt=walkIn+250,clawDown=650/speed,resultAt=playAt+clawDown+250,leaveAt=resultAt+850/speed,total=leaveAt+1250/speed;
- function tf(x,y,scale){return 'translate('+x+'px,'+(y-42)+'px) scale('+scale+')'}
- if(el.animate){
-  el.animate([
-   {transform:tf(doorX,doorY,.92),opacity:0,offset:0},
-   {transform:tf(doorX+18,doorY,.94),opacity:1,offset:.08},
-   {transform:tf(targetX,targetY,spot.scale),opacity:1,offset:walkIn/total},
-   {transform:tf(targetX,targetY,spot.scale),opacity:1,offset:leaveAt/total},
-   {transform:tf(doorX,doorY,.92),opacity:1,offset:.96},
-   {transform:tf(doorX-12,doorY,.9),opacity:0,offset:1}
-  ],{duration:total,easing:'ease-in-out',fill:'forwards'});
- }else{
-  el.style.transform=tf(targetX,targetY,spot.scale);
- }
- var machine=document.getElementById('machine'+mi);
- setTimeout(function(){
-  if(!machine)return;
-  var arm=machine.querySelector('.clawArm');
-  if(arm)arm.style.left=(30+Math.random()*42)+'%';
-  machine.classList.add('playing');
- },playAt);
- setTimeout(function(){
-  if(!machine)return;
-  machine.classList.remove('playing');
-  if(wonDoll){
-   var grabbed=machine.querySelector('.grabbed');
-   if(grabbed)grabbed.textContent=wonDoll;
-   machine.classList.add('carrying');
-   var arm=machine.querySelector('.clawArm');
-   if(arm)arm.style.left='18%';
-  }
- },playAt+clawDown);
- setTimeout(function(){
-  if(machine)machine.classList.remove('carrying');
-  if(wonDoll)el.classList.add('hasDoll');
-  var b=el.querySelector('.bubble');
-  if(b)b.textContent=wonDoll?('🎉 '+wonDoll+' 뽑았다!'):'😢 아깝다…';
-  el.classList.add('showBubble');
- },resultAt);
- setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},total+80);
-}
 function msg(t){document.getElementById('shopMsg').textContent=t}
-function machineCost(){return 100000*(S.machines+1)}
-function buyMachine(){var c=machineCost();if(S.money<c||S.machines>=6)return;S.money-=c;S.spentToday+=c;S.machines++;msg('기계 '+S.machines+'대가 놓였습니다. 인형을 채워보세요.');render()}
+function buyMachineType(typeId){
+ var c=machineCost(typeId);
+ if(S.money<c||S.machines>=MAXM||LIVE)return;
+ S.money-=c;S.spentToday+=c;S.machineTypes.push(typeId);S.machines=S.machineTypes.length;
+ msg(typeOf(typeId).name+'를 놓았습니다. 기계를 눌러 직접 플레이해 보세요.');
+ render();
+}
 function buySign(){if(S.money<50000||S.sign)return;S.money-=50000;S.spentToday+=50000;S.sign=true;msg('네온 간판을 달았습니다. 손님이 더 올 거예요.');render()}
 function buyLight(){if(S.money<30000||S.light)return;S.money-=30000;S.spentToday+=30000;S.light=true;msg('조명을 밝게 했습니다.');render()}
-function buyDoll(id){var d=DOLLS.filter(function(x){return x.id===id})[0];var cost=d.cost*10;if(S.money<cost)return;S.money-=cost;S.spentToday+=cost;S.stock[id]+=10;msg(d.name+' 10개를 채웠습니다.');render()}
+function buyDoll(id){var d=DOLLS.filter(function(x){return x.id===id})[0];var cost=d.cost*10;if(S.money<cost)return;S.money-=cost;S.spentToday+=cost;S.stock[id]=(S.stock[id]||0)+10;msg(d.name+' 10개를 채웠습니다.');render()}
 function setPrice(p){S.price=p;render()}
 function setGrip(i){S.grip=i;render()}
-function resetGame(){if(!confirm('처음부터 다시 할까요?'))return;stopLiveTimer();LIVE=null;try{localStorage.removeItem('clawShopLive')}catch(e){}sceneSig='';updateLiveBar();S=fresh();document.getElementById('resultBox').style.display='none';msg('새 가게를 열었습니다. 기계를 사보세요.');render()}
+function resetGame(){
+ if(!confirm('처음부터 다시 할까요?'))return;
+ stopLiveTimer();LIVE=null;
+ try{localStorage.removeItem('clawShopLive')}catch(e){}
+ sceneSig='';updateLiveBar();S=fresh();
+ document.getElementById('resultBox').style.display='none';
+ msg('새 가게를 열었습니다. 기계를 사보세요.');render();
+}
 
+/* ---------- 손님 애니메이션 ---------- */
+function spawnCustomer(wonDoll,machineIndex){
+ var layer=document.getElementById('custLayer');
+ if(!layer||!S.machines)return;
+ if(layer.children&&layer.children.length>=5)return;
+ var working=workingMachines();if(!working.length)working=[0];
+ var mi=(typeof machineIndex==='number'&&working.indexOf(machineIndex)>=0)?machineIndex:working[Math.floor(Math.random()*working.length)];
+ var slot=SLOTS[mi];
+ var id='cust'+(++custSeq);
+ layer.innerHTML+=personSVG(id,wonDoll);
+ var el=document.getElementById(id);
+ if(!el)return;
+ var speed=LIVE?Math.sqrt(LIVE.speed||1):1;
+ var walkIn=1400/speed,playMs=1500/speed,leaveMs=1400/speed,total=walkIn+playMs+leaveMs;
+ var startX=320+(Math.random()*40-20),startY=448;
+ function tf(x,y,s){return 'translate('+x+'px,'+y+'px) scale('+s+')'}
+ el.setAttribute('opacity','1');
+ if(el.animate){
+  el.animate([
+   {transform:tf(startX,startY,1.35),opacity:0,offset:0},
+   {transform:tf(startX,startY-14,1.3),opacity:1,offset:.07},
+   {transform:tf(slot.frontX,slot.frontY,slot.scale),opacity:1,offset:walkIn/total},
+   {transform:tf(slot.frontX,slot.frontY,slot.scale),opacity:1,offset:(walkIn+playMs)/total},
+   {transform:tf(startX,startY-10,1.32),opacity:1,offset:.96},
+   {transform:tf(startX,startY+8,1.38),opacity:0,offset:1}
+  ],{duration:total,easing:'ease-in-out',fill:'forwards'});
+ }else{
+  el.setAttribute('transform','translate('+slot.frontX+','+slot.frontY+') scale('+slot.scale+')');
+ }
+ setTimeout(function(){
+  el.setAttribute('class','custPerson');
+  var claw=document.getElementById('sceneClaw'+mi);
+  if(claw){
+   var slotW=SLOTS[mi].w;
+   claw.style.transform='translateX('+((Math.random()*.5-.25)*slotW)+'px) translateY('+(SLOTS[mi].h*.2)+'px)';
+   setTimeout(function(){claw.style.transform=''},800/speed);
+  }
+ },walkIn);
+ setTimeout(function(){
+  var held=el.querySelector?el.querySelector('.heldPrize'):null;
+  if(wonDoll&&held)held.setAttribute('opacity','1');
+  var bubble=el.querySelector?el.querySelector('.bubbleG'):null;
+  var bt=el.querySelector?el.querySelector('.bubbleText'):null;
+  if(bt)bt.textContent=wonDoll?(wonDoll.name+' 뽑았다!'):'아깝다…';
+  if(bubble)bubble.setAttribute('opacity','1');
+  el.setAttribute('class','custPerson walking');
+ },walkIn+playMs*.72);
+ setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},total+100);
+}
+
+/* ---------- 5분 실시간 영업 ---------- */
 function dayContext(){
  var weekend=(S.day%7===6||S.day%7===0);
  var event='',eventMul=1,broken=0,r=Math.random();
- if(r<0.12){event='📱 SNS에 가게가 화제가 됐어요! 손님 급증';eventMul=1.5}
- else if(r<0.24){event='🌧️ 비가 와서 손님이 줄었어요';eventMul=0.7}
- else if(r<0.32&&S.machines>1){event='🔧 기계 1대가 고장 나서 오늘은 쉬어요';broken=1}
- if(weekend)event=(event?event+' · ':'')+'🎉 주말이라 손님이 많아요';
+ if(r<0.12){event='SNS에 가게가 화제가 됐어요! 손님 급증';eventMul=1.5}
+ else if(r<0.24){event='비가 와서 손님이 줄었어요';eventMul=0.7}
+ else if(r<0.32&&S.machines>1){event='기계 1대가 고장 나서 오늘은 쉬어요';broken=1}
+ if(weekend)event=(event?event+' · ':'')+'주말이라 손님이 많아요';
  return{weekend:weekend,event:event,eventMul:eventMul,broken:broken,dayFactor:0.85+Math.random()*0.3};
 }
-// 기존 하루 시뮬레이션과 같은 손님 수 규모를 5분에 나눠 도착시킨다
 function expectedCustomers(ctx){
- var machines=Math.max(1,S.machines-ctx.broken);
  var popFactor=0.6+avgPop()/8;
  var priceFactor=Math.pow(1000/S.price,1.3);
  var repFactor=0.4+S.rep/80;
- var c=(12+7*machines)*popFactor*priceFactor*repFactor*(ctx.weekend?1.4:1)*(S.sign?1.2:1)*ctx.eventMul*ctx.dayFactor;
+ var c=(12+7*popSum())*popFactor*priceFactor*repFactor*(ctx.weekend?1.4:1)*(S.sign?1.2:1)*ctx.eventMul*ctx.dayFactor;
  if(totalStock()<=0)c*=0.3;
  return Math.max(0,c);
 }
@@ -444,7 +595,7 @@ function updateLiveBar(){
  var btns=document.querySelectorAll('.speedBtn');
  for(var i=0;i<btns.length;i++)btns[i].className='speedBtn'+(Number(btns[i].getAttribute('data-speed'))===LIVE.speed?' on':'');
  document.getElementById('liveStats').innerHTML=
-  '손님 <b>'+LIVE.customers+'명</b> · 뽑기 <b>'+LIVE.plays+'판</b> · 뽑힌 인형 <b>'+LIVE.wins+'개</b> · 매출 <b>'+won(LIVE.revenue)+'</b> · 남은 재고 <b>'+totalStock()+'개</b>'+
+  '손님 <b>'+LIVE.customers+'명</b> · 뽑기 <b>'+LIVE.plays+'판</b> · 뽑힌 상품 <b>'+LIVE.wins+'개</b> · 매출 <b>'+won(LIVE.revenue)+'</b> · 남은 재고 <b>'+totalStock()+'개</b>'+
   (LIVE.event?'<br>'+LIVE.event:'');
 }
 function setSpeed(v){if(!LIVE)return;LIVE.speed=v;persistLive();updateLiveBar()}
@@ -464,7 +615,8 @@ function runDay(){
  sceneSig='';persistLive();render();updateLiveBar();
  msg(LIVE.event||(S.day+'일차 영업 시작! 손님이 들어오고 있어요.'));
  stopLiveTimer();liveTimer=setInterval(liveTick,250);
- document.getElementById('shopScene').scrollIntoView({behavior:'smooth'});
+ var sc=document.getElementById('shopScene');
+ if(sc&&sc.scrollIntoView)sc.scrollIntoView({behavior:'smooth'});
 }
 function pickDoll(){
  var total=0;DOLLS.forEach(function(d){total+=(S.stock[d.id]||0)*d.pop});
@@ -474,31 +626,38 @@ function pickDoll(){
  for(var j=DOLLS.length-1;j>=0;j--)if(S.stock[DOLLS[j].id]>0)return DOLLS[j];
  return null;
 }
+function pickMachineIndex(){
+ var working=workingMachines();if(!working.length)return 0;
+ var total=working.reduce(function(a,i){return a+typeOf(S.machineTypes[i]).pop},0);
+ var r=Math.random()*total;
+ for(var k=0;k<working.length;k++){r-=typeOf(S.machineTypes[working[k]]).pop;if(r<=0)return working[k]}
+ return working[working.length-1];
+}
 function customerArrives(){
  LIVE.customers++;
- var winRate=GRIPS[S.grip].win;
+ var mi=pickMachineIndex(),t=typeOf(S.machineTypes[mi]);
+ var winRate=Math.min(.6,GRIPS[S.grip].win*t.winMul);
  var playsPer=winRate<0.1?2.2:(winRate>0.2?1.7:2.0);
  var plays=Math.max(1,Math.round(playsPer+(Math.random()-0.5)));
  var wonDoll=null;
  for(var i=0;i<plays;i++){
   if(totalStock()<=0)break;
-  LIVE.plays++;LIVE.revenue+=S.price;LIVE.gripWinSum+=winRate;
+  LIVE.plays++;LIVE.revenue+=playPrice(t.id);LIVE.gripWinSum+=winRate;
   if(Math.random()<winRate){
    var d=pickDoll();
-   if(d){S.stock[d.id]--;LIVE.wins++;LIVE.winCost+=d.cost;wonDoll=d.emoji}
+   if(d){S.stock[d.id]--;LIVE.wins++;LIVE.winCost+=Math.round(d.cost*t.prizeMul);wonDoll=d}
   }
  }
- var working=[];for(var wi=0;wi<S.machines;wi++)if(!(LIVE.broken&&wi===S.machines-1))working.push(wi);
- spawnCustomer(wonDoll,working.length?working[Math.floor(Math.random()*working.length)]:0);
- if(wonDoll)msg('손님이 '+wonDoll+' 인형을 뽑아갔어요!');
- else if(totalStock()<=0)msg('⚠️ 인형이 다 나갔어요. 아래에서 보충하세요!');
+ spawnCustomer(wonDoll,mi);
+ if(wonDoll)msg('손님이 '+t.short+'에서 '+wonDoll.name+'을 뽑아갔어요!');
+ else if(totalStock()<=0)msg('인형이 다 나갔어요. 아래에서 보충하세요!');
  render();updateLiveBar();
 }
 function liveTick(){
  if(!LIVE||LIVE.paused)return;
  var dt=0.25*LIVE.speed;
  LIVE.timeLeft-=dt;
- var lambda=expectedCustomers(LIVE)/DAY_SECONDS; // 초당 도착 손님
+ var lambda=expectedCustomers(LIVE)/DAY_SECONDS;
  LIVE.nextIn-=dt;
  var guard=0;
  while(LIVE.nextIn<=0&&guard<10){
@@ -531,11 +690,11 @@ function finishDay(early){
  var dayDone=S.day;S.day++;S.spentToday=0;
  if(S.money<0)S.over=true;
  var box=document.getElementById('resultBox');box.style.display='block';
- document.getElementById('resultTitle').textContent='📋 '+dayDone+'일차 정산'+(L.weekend?' (주말)':'')+(early?' · 일찍 마감':'');
+ document.getElementById('resultTitle').textContent=dayDone+'일차 정산'+(L.weekend?' (주말)':'')+(early?' · 일찍 마감':'');
  document.getElementById('resultTable').innerHTML=
   '<tr><td>손님</td><td>'+L.customers+'명</td></tr>'+
   '<tr><td>뽑기 판수</td><td>'+L.plays+'판</td></tr>'+
-  '<tr><td>뽑힌 인형</td><td>'+L.wins+'개 (원가 '+won(L.winCost)+')</td></tr>'+
+  '<tr><td>뽑힌 상품</td><td>'+L.wins+'개 (원가 '+won(L.winCost)+')</td></tr>'+
   '<tr><td>매출</td><td>'+won(L.revenue)+'</td></tr>'+
   '<tr><td>임대료</td><td>-'+won(rent)+'</td></tr>'+
   (spent?'<tr><td>오늘 쓴 돈 (기계·재고 등)</td><td>-'+won(spent)+'</td></tr>':'')+
@@ -544,17 +703,317 @@ function finishDay(early){
   '<tr><td>남은 재고</td><td>'+totalStock()+'개</td></tr>';
  var logs=[];
  if(L.event)logs.push(L.event);
- if(totalStock()===0)logs.push('⚠️ 인형이 다 나갔습니다. 재고를 채워야 손님이 와요.');
- else if(totalStock()<10)logs.push('⚠️ 재고가 얼마 안 남았습니다.');
+ if(totalStock()===0)logs.push('인형이 다 나갔습니다. 재고를 채워야 손님이 와요.');
+ else if(totalStock()<10)logs.push('재고가 얼마 안 남았습니다.');
  if(S.grip===0)logs.push('집게가 약해서 손님 평판이 떨어지고 있어요.');
  if(S.grip===2)logs.push('집게가 강해서 인형이 많이 나갔어요. 평판은 오릅니다.');
- if(S.over)logs.push('💸 자금이 마이너스가 됐습니다. 파산이에요.');
+ if(S.over)logs.push('자금이 마이너스가 됐습니다. 파산이에요.');
  document.getElementById('logBox').innerHTML=logs.join('<br>');
  msg(S.over?'파산했습니다.':dayDone+'일차 영업 끝! 설정 바꾸고 다음 날을 열어보세요.');
  updateLiveBar();render();
- box.scrollIntoView({behavior:'smooth'});
+ if(box.scrollIntoView)box.scrollIntoView({behavior:'smooth'});
 }
 
+/* ---------- 직접 플레이 ---------- */
+var P=null,playWasPaused=false,holdTimer=null,tenRaf=null;
+function judgeTen(ms){var err=Math.abs(ms-10000)/1000;return{err:err,win:err<=0.10}}
+function keySuccess(dist){return dist<=16}
+function clawGrabChance(dist,typeId){
+ var base=dist<=14?.92:dist<=26?.72:dist<=40?.42:dist<=56?.16:0;
+ var gripBonus=[-.12,0,.1][S.grip];
+ var typeAdj={mini:.08,big:-.05,figure:-.12}[typeId]||0;
+ return Math.max(0,Math.min(.97,base+gripBonus+typeAdj));
+}
+function openPlay(i){
+ if(i>=S.machines){scrollToShop();return}
+ var t=typeOf(S.machineTypes[i]);
+ playWasPaused=!!(LIVE&&LIVE.paused);
+ if(LIVE&&!LIVE.paused){LIVE.paused=true;persistLive();updateLiveBar()}
+ P={idx:i,type:t.id,paid:false,busy:false,clawX:180,clawY:120,keyX:70,keyY:210,holeX:0,holeY:0,prizes:[],tenStart:0,tenRunning:false};
+ document.getElementById('playTitle').textContent=(i+1)+'번 '+t.name;
+ document.getElementById('playHow').textContent=t.how;
+ document.getElementById('playModal').className='modalBack on';
+ setupPlayStage();
+ playMsg('코인을 넣으면 시작합니다. 1판 '+won(playPrice(t.id)));
+ updatePlayWallet();
+}
+function closePlay(){
+ stopTen();stopHold();P=null;
+ document.getElementById('playModal').className='modalBack';
+ if(LIVE&&LIVE.paused&&!playWasPaused){LIVE.paused=false;persistLive();updateLiveBar()}
+ render();
+}
+function playMsg(t){document.getElementById('playMsg').textContent=t}
+function updatePlayWallet(){
+ if(!P)return;
+ document.getElementById('playWallet').textContent='자금 '+won(S.money)+' · 재고 '+totalStock()+'개 · 내가 뽑은 상품 '+(S.collection||0)+'개';
+ var btn=document.getElementById('coinInsertBtn');
+ if(P.paid){btn.disabled=true;btn.textContent='플레이 중'}
+ else if(S.money<playPrice(P.type)){btn.disabled=true;btn.textContent='자금 부족'}
+ else if(totalStock()<=0){btn.disabled=true;btn.textContent='재고 없음 — 인형을 채우세요'}
+ else{btn.disabled=false;btn.textContent='코인 넣기 '+won(playPrice(P.type))}
+}
+function insertCoin(){
+ if(!P||P.paid||P.busy)return;
+ var price=playPrice(P.type);
+ if(S.money<price||totalStock()<=0){updatePlayWallet();return}
+ S.money-=price;S.directPlays=(S.directPlays||0)+1;P.paid=true;
+ setupPlayStage();
+ playMsg(P.type==='ten'?'시작 버튼을 누르세요!':'조작해서 상품을 노려보세요!');
+ updatePlayWallet();render();
+}
+function awardPrize(){
+ var d=pickDoll();
+ if(!d)return null;
+ S.stock[d.id]--;
+ S.collection=(S.collection||0)+1;
+ S.collectionValue=(S.collectionValue||0)+Math.round(d.cost*typeOf(P.type).prizeMul);
+ return d;
+}
+function endAttempt(win,winText,loseText){
+ if(win){
+  var d=awardPrize();
+  playMsg(d?(winText+' '+d.name+' 획득!'):winText);
+ }else playMsg(loseText);
+ P.paid=false;P.busy=false;
+ updatePlayWallet();render();
+}
+function setupPlayStage(){
+ if(!P)return;
+ var stage=document.getElementById('playStage'),ctrl=document.getElementById('playControls');
+ if(P.type==='ten'){
+  stage.innerHTML='<div class="tenDisplay" id="tenDisplay">0.00</div>';
+  ctrl.innerHTML='<div class="pad" style="grid-template-columns:1fr 1fr;max-width:340px">'+
+   '<button id="tenStartBtn" onclick="startTen()">시작</button>'+
+   '<button class="dropBtn" id="tenStopBtn" onclick="stopTenBtn()" disabled>멈추기!</button></div>';
+  return;
+ }
+ if(P.type==='key'){
+  P.holeX=120+Math.random()*170;P.holeY=80+Math.random()*110;
+  P.keyX=56;P.keyY=228;
+  stage.innerHTML=keyStageSVG();
+  ctrl.innerHTML=padHTML('밀어 넣기','pushKey()');
+  bindStagePointer();return;
+ }
+ // 집게 기계 (미니/대형/피규어)
+ P.clawX=180;P.clawY=104;P.prizes=[];
+ var count=P.type==='mini'?14:P.type==='figure'?8:7;
+ for(var i=0;i<count;i++){
+  P.prizes.push({
+   x:44+Math.random()*272,y:150+Math.random()*104,
+   r:P.type==='mini'?15:P.type==='figure'?21:26,
+   doll:DOLLS[Math.floor(Math.random()*DOLLS.length)],
+   taken:false
+  });
+ }
+ stage.innerHTML=clawStageSVG();
+ ctrl.innerHTML=padHTML('내리기','dropClaw()');
+ bindStagePointer();
+}
+function padHTML(actionLabel,actionFn){
+ return '<div class="pad">'+
+ '<span></span><button data-move="0,-1" aria-label="위">▲</button><span></span>'+
+ '<button data-move="-1,0" aria-label="왼쪽">◀</button>'+
+ '<button class="dropBtn" onclick="'+actionFn+'">'+actionLabel+'</button>'+
+ '<button data-move="1,0" aria-label="오른쪽">▶</button>'+
+ '<span></span><button data-move="0,1" aria-label="아래">▼</button><span></span></div>';
+}
+function bindStagePointer(){
+ var svg=document.getElementById('playSvg');
+ if(!svg||!svg.addEventListener)return;
+ svg.addEventListener('pointerdown',function(e){
+  if(!P||!P.paid||P.busy)return;
+  var rect=svg.getBoundingClientRect();
+  var x=(e.clientX-rect.left)/rect.width*360;
+  var y=(e.clientY-rect.top)/rect.height*300;
+  if(P.type==='key'){P.keyX=Math.max(30,Math.min(320,x));P.keyY=Math.max(50,Math.min(262,y));drawKey()}
+  else{P.clawX=Math.max(34,Math.min(326,x));P.clawY=Math.max(66,Math.min(238,y));drawClaw()}
+ });
+ var btns=document.querySelectorAll('#playControls [data-move]');
+ for(var i=0;i<btns.length;i++){
+  (function(btn){
+   var parts=btn.getAttribute('data-move').split(',');
+   var dx=Number(parts[0]),dy=Number(parts[1]);
+   btn.addEventListener('pointerdown',function(e){e.preventDefault();startHold(dx,dy)});
+   btn.addEventListener('pointerup',stopHold);
+   btn.addEventListener('pointerleave',stopHold);
+   btn.addEventListener('pointercancel',stopHold);
+  })(btns[i]);
+ }
+}
+function startHold(dx,dy){
+ stopHold();
+ movePlay(dx,dy);
+ holdTimer=setInterval(function(){movePlay(dx,dy)},40);
+}
+function stopHold(){if(holdTimer){clearInterval(holdTimer);holdTimer=null}}
+function movePlay(dx,dy){
+ if(!P||!P.paid||P.busy)return;
+ if(P.type==='key'){
+  P.keyX=Math.max(30,Math.min(320,P.keyX+dx*5));
+  P.keyY=Math.max(50,Math.min(262,P.keyY+dy*5));
+  drawKey();
+ }else{
+  P.clawX=Math.max(34,Math.min(326,P.clawX+dx*5));
+  P.clawY=Math.max(66,Math.min(238,P.clawY+dy*5));
+  drawClaw();
+ }
+}
+/* 집게 기계 화면 */
+function clawStageSVG(){
+ var t=typeOf(P.type);
+ var prizes=P.prizes.map(function(p,i){
+  if(P.type==='figure'){
+   return '<g id="prize'+i+'"><rect x="'+(p.x-p.r)+'" y="'+(p.y-p.r)+'" width="'+(p.r*2)+'" height="'+(p.r*2)+'" rx="5" fill="'+p.doll.color+'" stroke="#fff" stroke-width="2.5"/>'+
+   '<rect x="'+(p.x-p.r)+'" y="'+(p.y-p.r*.25)+'" width="'+(p.r*2)+'" height="'+(p.r*.5)+'" fill="rgba(255,255,255,.75)"/>'+
+   '<text x="'+p.x+'" y="'+(p.y+p.r*.62)+'" text-anchor="middle" font-size="11" font-weight="900" fill="#3b0764">FIGURE</text></g>';
+  }
+  return '<g id="prize'+i+'">'+plushSVG(p.x,p.y,p.r,p.doll)+'</g>';
+ }).join('');
+ return '<svg id="playSvg" viewBox="0 0 360 300" role="img" aria-label="'+t.name+' 직접 플레이">'+
+ '<rect x="0" y="0" width="360" height="300" fill="'+t.dark+'"/>'+
+ '<rect x="14" y="14" width="332" height="238" rx="14" fill="#fdf4ff"/>'+
+ '<rect x="14" y="14" width="332" height="34" rx="14" fill="'+t.color+'"/>'+
+ '<text x="180" y="38" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">'+t.short+'</text>'+
+ '<ellipse cx="180" cy="252" rx="164" ry="16" fill="#f5d0fe"/>'+
+ prizes+
+ '<g id="playClaw"></g>'+
+ '<rect x="16" y="258" width="76" height="34" rx="8" fill="#111827"/>'+
+ '<text x="54" y="280" text-anchor="middle" font-size="13" font-weight="800" fill="#fde68a">배출구</text>'+
+ '<polygon points="14,14 120,14 52,252 14,252" fill="rgba(255,255,255,.28)"/>'+
+ '</svg>';
+}
+function clawSVG(x,y,drop,holding){
+ var armY=48,clawY=y+drop;
+ return '<line x1="24" y1="'+armY+'" x2="336" y2="'+armY+'" stroke="#6b7280" stroke-width="4"/>'+
+ '<rect x="'+(x-16)+'" y="'+(armY-9)+'" width="32" height="18" rx="5" fill="#374151"/>'+
+ '<line x1="'+x+'" y1="'+armY+'" x2="'+x+'" y2="'+clawY+'" stroke="#374151" stroke-width="3.5"/>'+
+ '<path d="M'+x+' '+clawY+' l-17 24 M'+x+' '+clawY+' l0 28 M'+x+' '+clawY+' l17 24" stroke="#1f2937" stroke-width="4.5" fill="none" stroke-linecap="round"/>'+
+ (holding?plushSVG(x,clawY+34,holding.r,holding.doll):'');
+}
+function drawClaw(drop,holding){
+ var g=document.getElementById('playClaw');
+ if(g)g.innerHTML=clawSVG(P.clawX,P.clawY,drop||0,holding||null);
+}
+function dropClaw(){
+ if(!P||!P.paid||P.busy)return;
+ P.busy=true;stopHold();
+ var best=null,bestDist=1e9;
+ P.prizes.forEach(function(p){if(p.taken)return;
+  var dist=Math.hypot(p.x-P.clawX,p.y-(P.clawY+22));
+  if(dist<bestDist){bestDist=dist;best=p}
+ });
+ var chance=best?clawGrabChance(bestDist,P.type):0;
+ var grabbed=best&&Math.random()<chance;
+ var drop=34,steps=0;
+ playMsg('집게가 내려갑니다…');
+ var iv=setInterval(function(){
+  steps++;drawClaw(Math.min(drop,steps*7),null);
+  if(steps>=6){
+   clearInterval(iv);
+   if(!grabbed){
+    setTimeout(function(){drawClaw(0,null);endAttempt(false,'','아깝다! 상품을 놓쳤어요. 코인을 넣고 다시 도전해 보세요.')},420);
+    return;
+   }
+   best.taken=true;
+   var prizeEl=document.getElementById('prize'+P.prizes.indexOf(best));
+   if(prizeEl)prizeEl.setAttribute('opacity','0');
+   drawClaw(drop,best);
+   setTimeout(function(){
+    drawClaw(0,best);
+    var slipChance=P.type==='figure'?.22:P.type==='big'?.14:.05;
+    if(Math.random()<slipChance){
+     setTimeout(function(){drawClaw(0,null);endAttempt(false,'','들다가 미끄러졌어요! 정말 아깝네요.')},450);
+     return;
+    }
+    playMsg('집었다! 배출구로 옮기는 중…');
+    var fromX=P.clawX,moveSteps=0;
+    var mv=setInterval(function(){
+     moveSteps++;P.clawX=fromX+(54-fromX)*Math.min(1,moveSteps/9);
+     drawClaw(0,best);
+     if(moveSteps>=9){
+      clearInterval(mv);
+      setTimeout(function(){drawClaw(0,null);endAttempt(true,'성공!','')},380);
+     }
+    },70);
+   },480);
+  }
+ },70);
+}
+/* 10초 맞추기 */
+function startTen(){
+ if(!P||!P.paid||P.busy)return;
+ P.busy=true;P.tenRunning=true;P.tenStart=performance.now();
+ document.getElementById('tenStartBtn').disabled=true;
+ document.getElementById('tenStopBtn').disabled=false;
+ playMsg('10.00초에 맞춰 멈추세요!');
+ var tick=function(){
+  if(!P||!P.tenRunning)return;
+  var sec=(performance.now()-P.tenStart)/1000;
+  var disp=document.getElementById('tenDisplay');
+  if(disp)disp.textContent=sec<8?sec.toFixed(2):'?.??';
+  if(sec>14){stopTenBtn();return}
+  tenRaf=requestAnimationFrame(tick);
+ };
+ tenRaf=requestAnimationFrame(tick);
+}
+function stopTen(){
+ if(tenRaf)cancelAnimationFrame(tenRaf);
+ tenRaf=null;if(P)P.tenRunning=false;
+}
+function stopTenBtn(){
+ if(!P||!P.tenRunning)return;
+ var ms=performance.now()-P.tenStart;
+ stopTen();
+ var r=judgeTen(ms);
+ var disp=document.getElementById('tenDisplay');
+ if(disp)disp.textContent=(ms/1000).toFixed(2);
+ var sb=document.getElementById('tenStopBtn');if(sb)sb.disabled=true;
+ endAttempt(r.win,
+  '딱 맞췄어요! '+(ms/1000).toFixed(2)+'초 (오차 '+r.err.toFixed(2)+'초)',
+  (ms/1000).toFixed(2)+'초, 오차 '+r.err.toFixed(2)+'초. '+(ms<10000?'조금 빨랐어요.':'조금 늦었어요.'));
+}
+/* 열쇠뽑기 */
+function keyStageSVG(){
+ var t=typeOf('key');
+ return '<svg id="playSvg" viewBox="0 0 360 300" role="img" aria-label="열쇠뽑기 기계 직접 플레이">'+
+ '<rect x="0" y="0" width="360" height="300" fill="'+t.dark+'"/>'+
+ '<rect x="14" y="14" width="332" height="272" rx="14" fill="#fffbeb"/>'+
+ '<rect x="14" y="14" width="332" height="34" rx="14" fill="'+t.color+'"/>'+
+ '<text x="180" y="38" text-anchor="middle" font-size="17" font-weight="900" fill="#713f12">열쇠뽑기</text>'+
+ '<rect x="'+(P.holeX-52)+'" y="'+(P.holeY-58)+'" width="104" height="116" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>'+
+ plushSVG(P.holeX,P.holeY-24,22,DOLLS[4])+
+ '<circle cx="'+P.holeX+'" cy="'+P.holeY+'" r="13" fill="#451a03"/>'+
+ '<rect x="'+(P.holeX-5)+'" y="'+P.holeY+'" width="10" height="22" rx="4" fill="#451a03"/>'+
+ '<circle cx="'+P.holeX+'" cy="'+P.holeY+'" r="19" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="5 5"/>'+
+ '<g id="playKey"></g>'+
+ '</svg>';
+}
+function drawKey(){
+ var g=document.getElementById('playKey');
+ if(!g)return;
+ var x=P.keyX,y=P.keyY;
+ g.innerHTML='<g transform="translate('+x+','+y+') rotate(-38)">'+
+ '<circle cx="-34" cy="0" r="15" fill="none" stroke="#b45309" stroke-width="7"/>'+
+ '<rect x="-22" y="-4.5" width="58" height="9" rx="4" fill="#f59e0b"/>'+
+ '<rect x="24" y="3" width="8" height="15" fill="#f59e0b"/>'+
+ '<rect x="10" y="3" width="8" height="11" fill="#f59e0b"/>'+
+ '<circle cx="38" cy="0" r="4" fill="#b45309"/></g>';
+}
+function pushKey(){
+ if(!P||!P.paid||P.busy)return;
+ P.busy=true;stopHold();
+ // 열쇠 끝(회전 반영 근사 위치)과 구멍 중심 거리
+ var tipX=P.keyX+30,tipY=P.keyY-24;
+ var dist=Math.hypot(tipX-P.holeX,tipY-P.holeY);
+ setTimeout(function(){
+  if(keySuccess(dist))endAttempt(true,'열쇠가 딱 맞았어요! 문이 열렸습니다.','');
+  else if(dist<=44)endAttempt(false,'','조금만 더 맞추면 될 것 같아요. 아깝다!');
+  else endAttempt(false,'','열쇠가 구멍에서 멀어요. 위치를 다시 맞춰보세요.');
+ },380);
+}
+
+/* ---------- 운영 코인 (쿠팡 클릭과 무관한 보상) ---------- */
 var COIN_REWARD=5000,COIN_COOLDOWN_MS=3*60*1000,COIN_DAILY_LIMIT=3;
 var coinPromoTimer=null,coinPromoLeft=0,coinPromoDone=false,coinPromoWasPaused=false;
 function coinRewardsUsedToday(){return S.coinRewardDay===S.day?(S.coinRewardsToday||0):0}
@@ -562,10 +1021,10 @@ function coinCooldownLeft(){return Math.max(0,(S.coinCooldownUntil||0)-Date.now(
 function updateCoinRewardButton(){
  var btn=document.getElementById('coinRewardBtn');if(!btn)return;
  var left=coinCooldownLeft(),used=coinRewardsUsedToday();
- if(S.over){btn.disabled=true;btn.innerHTML='🪙 광고 보고 코인 얻기<small>파산 후에는 받을 수 없어요</small>'}
- else if(used>=COIN_DAILY_LIMIT){btn.disabled=true;btn.innerHTML='🪙 오늘 코인 다 받았어요<small>내일 영업일에 다시 받을 수 있어요 ('+used+'/'+COIN_DAILY_LIMIT+')</small>'}
- else if(left>0){btn.disabled=true;btn.innerHTML='🪙 코인 충전 중<small>'+Math.ceil(left/1000)+'초 뒤 다시 받을 수 있어요 ('+used+'/'+COIN_DAILY_LIMIT+')</small>'}
- else{btn.disabled=false;btn.innerHTML='🪙 광고 보고 코인 얻기<small>가게 홍보 화면을 보면 운영 코인 5,000원을 받아요 ('+used+'/'+COIN_DAILY_LIMIT+')</small>'}
+ if(S.over){btn.disabled=true;btn.innerHTML='광고 보고 코인 얻기<small>파산 후에는 받을 수 없어요</small>'}
+ else if(used>=COIN_DAILY_LIMIT){btn.disabled=true;btn.innerHTML='오늘 코인 다 받았어요<small>내일 영업일에 다시 받을 수 있어요 ('+used+'/'+COIN_DAILY_LIMIT+')</small>'}
+ else if(left>0){btn.disabled=true;btn.innerHTML='코인 충전 중<small>'+Math.ceil(left/1000)+'초 뒤 다시 받을 수 있어요 ('+used+'/'+COIN_DAILY_LIMIT+')</small>'}
+ else{btn.disabled=false;btn.innerHTML='광고 보고 코인 얻기<small>가게 홍보 화면을 보면 운영 코인 5,000원을 받아요 ('+used+'/'+COIN_DAILY_LIMIT+')</small>'}
 }
 setInterval(updateCoinRewardButton,1000);
 function openCoinReward(){
@@ -585,7 +1044,7 @@ function openCoinReward(){
    clearInterval(coinPromoTimer);coinPromoTimer=null;coinPromoDone=true;
    document.getElementById('promoStatus').textContent='홍보 화면 완료! 운영 코인을 받을 수 있어요.';
    var claim=document.getElementById('coinClaimBtn');
-   claim.disabled=false;claim.textContent='🪙 운영 코인 5,000원 받기';
+   claim.disabled=false;claim.textContent='운영 코인 5,000원 받기';
   }
  },200);
 }
@@ -606,7 +1065,7 @@ function claimCoinReward(){
  S.coinRewardsToday++;S.coinCooldownUntil=Date.now()+COIN_COOLDOWN_MS;
  S.money+=COIN_REWARD;
  closeCoinReward();
- msg('🪙 운영 코인 5,000원을 받았습니다. 쿠팡 광고 클릭과는 관계없는 보상입니다.');
+ msg('운영 코인 5,000원을 받았습니다. 쿠팡 광고 클릭과는 관계없는 보상입니다.');
  render();
 }
 function restoreLive(){
@@ -619,6 +1078,9 @@ function restoreLive(){
   }
  }catch(e){}
 }
+document.getElementById('promoPlush').innerHTML=
+ '<svg width="230" height="64" viewBox="0 0 230 64" aria-hidden="true">'+
+ DOLLS.map(function(d,i){return plushSVG(28+i*44,34,20,d)}).join('')+'</svg>';
 restoreLive();
 render();
 updateLiveBar();
