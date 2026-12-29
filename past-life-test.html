@@ -85,6 +85,14 @@ input[type=text]::placeholder{color:#a793e0}
 .gItem .e{font-size:34px}
 .gItem .n{font-weight:800;font-size:15px;margin-top:3px}
 .gItem .t{font-size:12px;opacity:.92;margin-top:2px;line-height:1.4}
+.adBox{margin-top:16px;border-top:1px dashed rgba(196,181,253,.55);padding-top:14px;text-align:center}
+.adLabel{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#2a1454;background:#f6d365;border-radius:99px;padding:3px 10px}
+.adCard{margin-top:10px;background:rgba(255,255,255,.08);border:1px solid rgba(246,211,101,.55);border-radius:18px;padding:16px 14px}
+.adCard .adEmoji{font-size:40px}
+.adCard .adName{font-size:17px;font-weight:800;margin:4px 0 2px}
+.adCard .adDesc{font-size:13px;color:#cdbffa;line-height:1.5;margin:0 0 12px}
+.adBtn{display:block;border-radius:14px;padding:13px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#e11d48,#9f1239);text-decoration:none}
+.adNote{margin-top:9px;font-size:11.5px;color:#a793e0;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);background:#f6d365;color:#2a1454;font-weight:800;font-size:14px;padding:11px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:30;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media (max-height:720px){
@@ -148,6 +156,16 @@ input[type=text]::placeholder{color:#a793e0}
         <button class="btn purple" id="btnAgain">↻ 다시 하기</button>
       </div>
       <button class="btn ghost mt" id="btnGallery">다른 전생 구경하기</button>
+      <div class="adBox">
+        <span class="adLabel">광고</span>
+        <div class="adCard">
+          <div class="adEmoji">🔮</div>
+          <div class="adName">수정구슬 무드등</div>
+          <p class="adDesc">전생 보는 기분으로 방에 두기 좋은<br>반짝이는 수정구슬 무드등이에요</p>
+          <a class="adBtn" href="https://link.coupang.com/re/AFFSDP?lptag=AF7523287&amp;subid=past-life&amp;pageKey=8491155969" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a>
+        </div>
+        <p class="adNote">이 링크로 구매하면 수수료를 받을 수 있어요. 광고를 눌러야 결과가 나오는 건 아니에요.</p>
+      </div>
       <p class="otherGames">다른 게임도 해보기 ·
         <a href="https://idont82.github.io/claw-shop-game.html">인형뽑기 가게 운영</a> ·
         <a href="https://idont82.github.io/convenience-mukbang-game.html">편의점 먹방</a>
