@@ -49,6 +49,21 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// 쿠팡 상품 페이지는 itemId 와 vendorItemId 가 있어야 특정 상품을 연다.
+// productId 만 넣으면 "상품이 없습니다"나 엉뚱한 페이지로 가므로 검색 결과 URL 에서 꺼내 붙인다.
+function productPageUrl(product) {
+  const base = `https://www.coupang.com/vp/products/${product.productId}`;
+  try {
+    const src = new URL(product.productUrl || '');
+    const itemId = src.searchParams.get('itemId');
+    const vendorItemId = src.searchParams.get('vendorItemId');
+    if (itemId && vendorItemId) {
+      return `${base}?itemId=${encodeURIComponent(itemId)}&vendorItemId=${encodeURIComponent(vendorItemId)}`;
+    }
+  } catch {}
+  return base;
+}
+
 async function collectCategory(creds, category, seenIds) {
   const picked = [];
   for (const keyword of category.queries) {
@@ -88,7 +103,7 @@ async function collectCategory(creds, category, seenIds) {
 
     let links = [];
     if (picked.length) {
-      const plain = picked.map((p) => `https://www.coupang.com/vp/products/${p.productId}`);
+      const plain = picked.map(productPageUrl);
       try {
         const made = await createDeeplinks(plain, SUB_ID);
         links = made.map((m) => (m && m.shortenUrl) || '');
