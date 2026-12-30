@@ -86,30 +86,35 @@ input[type=text]:focus,input[type=date]:focus{border-color:#f6d365;box-shadow:0 
 .adMain strong{font-size:13px;font-weight:900;color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adMain small{font-size:11px;color:#cdbffa;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adGo{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#2a1454;background:linear-gradient(135deg,#f6d365,#fbbf24);border-radius:99px;padding:6px 9px;white-space:nowrap}
-.adProduct{align-items:center;gap:10px;padding:9px 10px}
+.adProduct{align-items:center;gap:10px;padding:10px}
 .adProduct .adGo{align-self:center;padding:7px 10px;font-size:11px;line-height:1.2}
-.adThumbWrap{flex:0 0 62px;width:62px;height:62px;border-radius:12px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.adThumb{width:100%;height:100%;object-fit:cover;display:block}
+.adThumbWrap{flex:0 0 88px;width:88px;height:88px;border-radius:12px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.adThumb{width:100%;height:100%;object-fit:contain;display:block}
 .adProdMain{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .adProdTop{display:flex;align-items:flex-start;gap:5px}
 .adProdTop .adTag{margin-top:1px}
-.adProdName{font-size:12.5px;font-weight:800;line-height:1.38;color:#f5f0ff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.adProdName{font-size:13px;font-weight:800;line-height:1.38;color:#f5f0ff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
 .adPriceRow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .adPrice{font-size:14px;font-weight:900;color:#fde68a}
 .adRocket{font-size:10px;font-weight:900;color:#052e1a;background:#67e8f9;border-radius:4px;padding:1px 5px}
-.passAd .adThumbWrap{flex-basis:72px;width:72px;height:72px}
-.passAd .adProdName{font-size:13.5px}
 .adDisclosure{margin:5px 2px 0;font-size:10.5px;color:#a793e0;text-align:center}
-.passAd{position:fixed;left:50%;top:8px;z-index:40;width:min(92vw,470px);transform:translate(-50%,-160%);opacity:0;pointer-events:none;background:rgba(30,18,74,.97);border:1.5px solid rgba(246,211,101,.75);border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.5);will-change:transform}
-.passAd .adLink{border-style:solid;background:rgba(11,7,36,.45)}
-.passAd .adDisclosure{margin-top:4px}
-.passAd.run{pointer-events:auto;animation:adPass 4.2s cubic-bezier(.35,0,.25,1) forwards}
-@keyframes adPass{
-  0%{transform:translate(-50%,-160%);opacity:0}
-  12%{transform:translate(-50%,0);opacity:1}
-  82%{transform:translate(-50%,calc(100vh - 120px));opacity:1}
-  100%{transform:translate(-50%,calc(100vh + 10px));opacity:0}
-}
+.passAd{position:fixed;inset:0;z-index:40;background:rgba(6,3,22,.72);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px);animation:adFade .22s ease}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+.passAdCard{position:relative;width:min(92vw,360px);max-height:92vh;overflow-y:auto;background:rgba(30,18,74,.98);border:1.5px solid rgba(246,211,101,.75);border-radius:20px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:adPop .26s ease}
+@keyframes adPop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.popClose{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(11,7,36,.88);color:#fff;font-size:18px;line-height:1;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-family:inherit;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.popClose:active{transform:scale(.94)}
+.passAd .adLink{display:flex;flex-direction:column;align-items:stretch;gap:11px;border:0;background:transparent;padding:0}
+.passAd .adThumbWrap{flex-basis:auto;width:100%;height:min(68vw,240px);border-radius:14px}
+.passAd .adProdTop{gap:6px;align-items:center}
+.passAd .adProdName{font-size:14px;-webkit-line-clamp:3}
+.passAd .adPrice{font-size:18px}
+.passAd .adGo{align-self:center;padding:11px 20px;font-size:13.5px}
+.passAd .adDisclosure{margin-top:8px}
+.passAd .adLink:not(.adProduct){align-items:center;text-align:center;padding:18px 8px 6px;gap:8px}
+.passAd .adLink:not(.adProduct) .adEmoji{font-size:48px}
+.passAd .adLink:not(.adProduct) .adMain strong{white-space:normal;font-size:15px}
+.passAd .adLink:not(.adProduct) .adMain small{white-space:normal;font-size:12.5px}
 .otherGames{margin-top:14px;text-align:center;font-size:13px;color:#b7a6ea;line-height:1.9}
 .otherGames a{color:#f6d365;font-weight:700;text-decoration:none;margin:0 3px}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px);background:#f6d365;color:#2a1454;font-weight:800;font-size:14px;padding:11px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:50;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
@@ -121,6 +126,7 @@ input[type=text]:focus,input[type=date]:focus{border-color:#f6d365;box-shadow:0 
   .resTitle{font-size:19px}
   .resScore{font-size:42px}
   .wheelWrap{width:min(86vw,300px)}
+  .adThumbWrap{flex-basis:76px;width:76px;height:76px}
 }
 @media (max-height:700px){
   .hero{font-size:48px}
@@ -128,7 +134,7 @@ input[type=text]:focus,input[type=date]:focus{border-color:#f6d365;box-shadow:0 
 }
 @media (prefers-reduced-motion:reduce){
   .hero{animation:none}
-  .passAd{display:none}
+  .passAd,.passAdCard{animation:none}
   .resultCard{animation:none}
 }
 </style>
@@ -333,7 +339,7 @@ var KEYWORDS=['용기','여유','집중','설렘','정리','도전','감사','�
 
 var PROFILE_KEY='fortuneRouletteProfileV1';
 var profile=null,current=null,spinning=false,lastAd=null;
-var passTimer=null,adTurn=0,fortuneAds=null;
+var adTurn=0,fortuneAds=null;
 
 var FALLBACK_ADS=[
   {cats:['lucky','adventure'],emoji:'🍀',title:'행운 키링·소품',desc:'오늘의 기분을 올려 줄 귀여운 소품',kw:'행운 키링'},
@@ -479,25 +485,26 @@ function adAnchorHtml(ad,catId,placement){
     '</a>';
 }
 function removePassAd(){
-  if(passTimer){clearTimeout(passTimer);passTimer=null;}
   var old=document.getElementById('passAd');
   if(old&&old.parentNode)old.parentNode.removeChild(old);
 }
 function showPassAd(ad,catId){
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   removePassAd();
   var el=document.createElement('div');
   el.id='passAd';
   el.className='passAd';
-  el.innerHTML=adAnchorHtml(ad,catId,'fortune_pass')+
+  el.setAttribute('role','dialog');
+  el.setAttribute('aria-modal','true');
+  el.setAttribute('aria-label','광고');
+  var card=document.createElement('div');
+  card.className='passAdCard';
+  card.innerHTML='<button type="button" class="popClose" aria-label="광고 닫기">✕</button>'+
+    adAnchorHtml(ad,catId,'fortune_pass')+
     '<p class="adDisclosure">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>';
+  el.appendChild(card);
   document.body.appendChild(el);
-  void el.offsetWidth;
-  el.classList.add('run');
-  passTimer=setTimeout(function(){
-    if(el.parentNode)el.parentNode.removeChild(el);
-    passTimer=null;
-  },4400);
+  card.querySelector('.popClose').onclick=removePassAd;
+  el.onclick=function(e){if(e.target===el)removePassAd()};
 }
 function renderFortuneAd(catId){
   var ad=pickAd(catId);
