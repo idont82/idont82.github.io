@@ -87,6 +87,17 @@ input[type=text]:focus{border-color:#f6d365;box-shadow:0 0 0 3px rgba(246,211,10
 .adMain small{font-size:11px;color:#cdbffa;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adGo{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#2a1454;background:linear-gradient(135deg,#f6d365,#fbbf24);border-radius:99px;padding:6px 9px;white-space:nowrap}
 .adDisclosure{margin:5px 2px 0;font-size:10.5px;color:#a793e0;text-align:center}
+.passAd{position:fixed;left:50%;top:8px;z-index:40;width:min(92vw,470px);transform:translate(-50%,-160%);opacity:0;pointer-events:none;background:rgba(30,18,74,.97);border:1.5px solid rgba(246,211,101,.75);border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.5);will-change:transform}
+.passAd .adLink{border-style:solid;background:rgba(11,7,36,.45)}
+.passAd .adDisclosure{margin-top:4px}
+.passAd.run{pointer-events:auto;animation:adPass 1.8s cubic-bezier(.35,0,.25,1) forwards}
+@keyframes adPass{
+  0%{transform:translate(-50%,-160%);opacity:0}
+  12%{transform:translate(-50%,0);opacity:1}
+  82%{transform:translate(-50%,calc(100vh - 120px));opacity:1}
+  100%{transform:translate(-50%,calc(100vh + 10px));opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.passAd{display:none}}
 .resultScroll{display:flex;flex-direction:column}
 .resultCard{text-align:center;animation:popIn .45s ease}
 @keyframes popIn{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
@@ -303,6 +314,7 @@ function saveBest(b){
   try{localStorage.setItem(STORE_KEY,JSON.stringify(b))}catch(e){}
 }
 function show(id){
+  if(id!=='scrQuiz')removePassAd();
   ['scrStart','scrQuiz','scrResult'].forEach(function(s){$(s).classList.toggle('on',s===id)});
 }
 function toast(msg){
@@ -313,19 +325,45 @@ function catInfo(id){return id==='mix'?MIX:CAT_MAP[id]}
 function coupangAdUrl(kw){
   return 'https://link.coupang.com/re/AFFSRP?lptag=AF7523287&subid=korean-quiz&pageKey='+encodeURIComponent(kw);
 }
+function adAnchorHtml(ad,catId,placement){
+  return '<a class="adLink" href="'+coupangAdUrl(ad.kw)+'" target="_blank" rel="sponsored nofollow" referrerpolicy="unsafe-url" data-coupang-link data-coupang-placement="'+placement+'" data-coupang-product-type="korean_quiz_'+esc(catId)+'">'+
+    '<span class="adTag">광고</span>'+
+    '<span class="adEmoji" aria-hidden="true">'+ad.emoji+'</span>'+
+    '<span class="adMain"><strong>'+esc(ad.title)+'</strong><small>'+esc(ad.desc)+'</small></span>'+
+    '<span class="adGo">쿠팡 보기 ↗</span>'+
+    '</a>';
+}
+var passTimer=null;
+function removePassAd(){
+  if(passTimer){clearTimeout(passTimer);passTimer=null;}
+  var old=document.getElementById('passAd');
+  if(old&&old.parentNode)old.parentNode.removeChild(old);
+}
+function showPassAd(ad,catId){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  removePassAd();
+  var el=document.createElement('div');
+  el.id='passAd';
+  el.className='passAd';
+  el.innerHTML=adAnchorHtml(ad,catId,'quiz_pass')+
+    '<p class="adDisclosure">쿠팡 파트너스 활동으로 수수료를 받을 수 있어요.</p>';
+  document.body.appendChild(el);
+  void el.offsetWidth;
+  el.classList.add('run');
+  passTimer=setTimeout(function(){
+    if(el.parentNode)el.parentNode.removeChild(el);
+    passTimer=null;
+  },2000);
+}
 function renderQuizAd(catId){
   var pool=AD_ITEMS.filter(function(a){return !a.cats||a.cats.indexOf(catId)!==-1});
   if(!pool.length)pool=AD_ITEMS;
   var ad=pool[(adTurn++)%pool.length];
   var box=$('quizAd');
-  box.innerHTML='<a class="adLink" href="'+coupangAdUrl(ad.kw)+'" target="_blank" rel="sponsored nofollow" referrerpolicy="unsafe-url" data-coupang-link data-coupang-placement="quiz_question" data-coupang-product-type="korean_quiz_'+esc(catId)+'">'+
-    '<span class="adTag">광고</span>'+
-    '<span class="adEmoji" aria-hidden="true">'+ad.emoji+'</span>'+
-    '<span class="adMain"><strong>'+esc(ad.title)+'</strong><small>'+esc(ad.desc)+'</small></span>'+
-    '<span class="adGo">쿠팡 보기 ↗</span>'+
-    '</a>'+
+  box.innerHTML=adAnchorHtml(ad,catId,'quiz_question')+
     '<p class="adDisclosure">쿠팡 파트너스 활동으로 수수료를 받을 수 있어요.</p>';
   box.classList.remove('refresh');void box.offsetWidth;box.classList.add('refresh');
+  return ad;
 }
 
 function renderStart(){
@@ -395,7 +433,8 @@ function renderQ(){
     b.onclick=function(){handleAnswer(i)};
     box.appendChild(b);
   });
-  renderQuizAd(item.cat);
+  var ad=renderQuizAd(item.cat);
+  showPassAd(ad,item.cat);
   var card=$('qCard');
   card.classList.remove('flipIn');void card.offsetWidth;card.classList.add('flipIn');
 }
