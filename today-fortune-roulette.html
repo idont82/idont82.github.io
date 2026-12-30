@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>오늘의 운세 룰렛 | 생년월일로 보는 오늘의 운세 게임</title>
+<meta name="description" content="생년월일과 이름을 넣고 오늘의 운세 룰렛을 돌려 보세요! 오늘의 총운, 금전운, 애정운, 건강운과 행운의 색·숫자·아이템·시간·방향까지 재미로 확인하는 무료 운세 게임.">
+<meta property="og:title" content="오늘의 운세 룰렛 | 생년월일로 보는 오늘의 운세 게임">
+<meta property="og:description" content="룰렛을 돌리면 오늘의 운세와 행운의 색·숫자·아이템이 짠! 생년월일만 넣고 바로 확인해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://idont82.github.io/today-fortune-roulette.html">
+<link rel="canonical" href="https://idont82.github.io/today-fortune-roulette.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"오늘의 운세 룰렛","url":"https://idont82.github.io/today-fortune-roulette.html","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"ko","description":"생년월일로 오늘의 운세와 행운의 색·숫자·아이템을 확인하는 무료 운세 룰렛 게임"}
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRKNJH9Z');</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#f5f0ff;background:radial-gradient(120% 80% at 50% 0%,#2b1b5e 0%,#171038 45%,#0b0724 100%);min-height:100dvh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(40% 30% at 85% 12%,rgba(246,211,101,.16),transparent 70%),radial-gradient(45% 35% at 10% 85%,rgba(124,58,237,.24),transparent 70%)}
+.wrap{position:relative;max-width:520px;margin:0 auto;min-height:100dvh;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{text-align:center;padding:4px 0 2px}
+h1{margin:0;font-size:25px;letter-spacing:.3px;text-shadow:0 2px 14px rgba(167,139,250,.8)}
+.sub{margin:5px 0 0;font-size:13px;color:#cdbffa}
+.screen{display:none;flex-direction:column;flex:1;margin-top:12px}
+.screen.on{display:flex}
+.card{background:rgba(38,24,92,.72);border:1px solid rgba(196,181,253,.42);border-radius:20px;padding:16px;backdrop-filter:blur(6px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.startCard{text-align:center}
+.hero{font-size:58px;line-height:1.1;animation:floaty 2.4s ease-in-out infinite alternate;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+@keyframes floaty{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
+.startCard p{margin:8px 0 14px;font-size:14.5px;line-height:1.6;color:#e9e2ff}
+.field{text-align:left;margin-top:10px}
+.field label{display:block;margin:0 2px 6px;font-size:12.5px;font-weight:800;color:#cdbffa}
+.field label span{font-weight:600;color:#a793e0}
+input[type=text],input[type=date]{width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(196,181,253,.6);background:rgba(11,7,36,.65);color:#fff;font-size:16px;text-align:center;outline:none;font-family:inherit}
+input[type=date]{color-scheme:dark}
+input[type=text]::placeholder{color:#a793e0}
+input[type=text]:focus,input[type=date]:focus{border-color:#f6d365;box-shadow:0 0 0 3px rgba(246,211,101,.18)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:16.5px;font-weight:800;cursor:pointer;color:#2a1454;background:linear-gradient(135deg,#f6d365,#f59e0b);box-shadow:0 8px 20px rgba(245,158,11,.4);font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn:disabled{cursor:default;opacity:.68;transform:none}
+.btn.ghost{background:rgba(255,255,255,.1);color:#e9e2ff;border:1px solid rgba(196,181,253,.55);box-shadow:none;font-size:15px;padding:12px}
+.btn.purple{background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.45)}
+.mt{margin-top:12px}
+.note{margin:12px 4px 0;font-size:12px;color:#b7a6ea;text-align:center;line-height:1.55}
+.wheelCard{text-align:center}
+.wheelWho{font-size:14px;font-weight:800;color:#fde68a;margin-bottom:4px;word-break:keep-all}
+.wheelWrap{position:relative;width:min(78vw,320px);aspect-ratio:1/1;margin:10px auto 14px}
+.wheelPointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:32px;height:36px;background:linear-gradient(#fff3c4,#f6d365);clip-path:polygon(50% 100%,0 0,100% 0);z-index:3;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
+.wheel{width:100%;height:100%;border-radius:50%;filter:drop-shadow(0 14px 28px rgba(0,0,0,.55));will-change:transform}
+.wheel svg{display:block;width:100%;height:100%}
+.wheelWrap.spinning .wheel{filter:drop-shadow(0 0 24px rgba(246,211,101,.55))}
+.resultScroll{display:flex;flex-direction:column}
+.resultCard{text-align:center;animation:popIn .45s ease}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+.resWho{font-size:13px;font-weight:700;color:#cdbffa;line-height:1.5}
+.resEmoji{font-size:58px;line-height:1.15;margin:6px 0 2px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.resBadge{display:inline-block;font-size:13.5px;font-weight:900;color:#fff;border-radius:99px;padding:5px 14px;margin-top:2px;text-shadow:0 1px 3px rgba(0,0,0,.45);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.resTitle{font-size:21px;font-weight:900;line-height:1.35;margin-top:9px;color:#fde68a;word-break:keep-all}
+.resScore{font-size:46px;font-weight:900;line-height:1.1;margin-top:6px;color:#f6d365;text-shadow:0 4px 18px rgba(246,211,101,.35)}
+.resScore span{font-size:20px;color:#cdbffa;font-weight:800;margin-left:2px}
+.scoreBar{height:10px;max-width:300px;margin:9px auto 0;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.scoreBar span{display:block;height:100%;border-radius:99px;transition:width .6s ease}
+.resMsg{margin:12px 4px 0;font-size:14.5px;line-height:1.7;color:#f5f0ff;word-break:keep-all}
+.resKeyword{display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:12px;font-weight:700;color:#cdbffa;background:rgba(11,7,36,.5);border:1px solid rgba(196,181,253,.25);border-radius:99px;padding:5px 12px}
+.resKeyword b{color:#fde68a;font-size:13px}
+.luckyGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;text-align:left}
+.luckyItem{display:flex;flex-direction:column;gap:3px;min-width:0;padding:9px 10px;border-radius:13px;background:rgba(11,7,36,.5);border:1px solid rgba(196,181,253,.25)}
+.luckyItem:last-child:nth-child(odd){grid-column:1/-1}
+.lkLabel{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#b7a6ea}
+.lkVal{font-size:13px;font-weight:800;line-height:1.45;color:#f5f0ff;word-break:keep-all}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;margin-right:5px;vertical-align:-1px}
+.adviceBox{margin-top:12px;padding:12px 13px;border-radius:14px;text-align:left;background:rgba(246,211,101,.1);border:1px solid rgba(246,211,101,.35)}
+.adviceBox b{display:block;font-size:12.5px;color:#fde68a;margin-bottom:4px}
+.adviceBox p{margin:0;font-size:13.5px;line-height:1.65;color:#f5f0ff;word-break:keep-all}
+.resultBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fortuneAd{margin-top:12px}
+.fortuneAd.refresh{animation:adIn .3s ease}
+@keyframes adIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.adLink{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:14px;border:1px dashed rgba(246,211,101,.55);background:rgba(11,7,36,.42);color:inherit;text-decoration:none;text-align:left}
+.adTag{flex:0 0 auto;font-size:10px;font-weight:900;letter-spacing:.5px;color:#2a1454;background:#f6d365;border-radius:99px;padding:2px 6px}
+.adEmoji{font-size:22px;line-height:1;flex:0 0 auto}
+.adMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.adMain strong{font-size:13px;font-weight:900;color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adMain small{font-size:11px;color:#cdbffa;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adGo{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#2a1454;background:linear-gradient(135deg,#f6d365,#fbbf24);border-radius:99px;padding:6px 9px;white-space:nowrap}
+.adProduct{align-items:center;gap:10px;padding:9px 10px}
+.adProduct .adGo{align-self:center;padding:7px 10px;font-size:11px;line-height:1.2}
+.adThumbWrap{flex:0 0 62px;width:62px;height:62px;border-radius:12px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.adThumb{width:100%;height:100%;object-fit:cover;display:block}
+.adProdMain{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.adProdTop{display:flex;align-items:flex-start;gap:5px}
+.adProdTop .adTag{margin-top:1px}
+.adProdName{font-size:12.5px;font-weight:800;line-height:1.38;color:#f5f0ff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.adPriceRow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.adPrice{font-size:14px;font-weight:900;color:#fde68a}
+.adRocket{font-size:10px;font-weight:900;color:#052e1a;background:#67e8f9;border-radius:4px;padding:1px 5px}
+.passAd .adThumbWrap{flex-basis:72px;width:72px;height:72px}
+.passAd .adProdName{font-size:13.5px}
+.adDisclosure{margin:5px 2px 0;font-size:10.5px;color:#a793e0;text-align:center}
+.passAd{position:fixed;left:50%;top:8px;z-index:40;width:min(92vw,470px);transform:translate(-50%,-160%);opacity:0;pointer-events:none;background:rgba(30,18,74,.97);border:1.5px solid rgba(246,211,101,.75);border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.5);will-change:transform}
+.passAd .adLink{border-style:solid;background:rgba(11,7,36,.45)}
+.passAd .adDisclosure{margin-top:4px}
+.passAd.run{pointer-events:auto;animation:adPass 4.2s cubic-bezier(.35,0,.25,1) forwards}
+@keyframes adPass{
+  0%{transform:translate(-50%,-160%);opacity:0}
+  12%{transform:translate(-50%,0);opacity:1}
+  82%{transform:translate(-50%,calc(100vh - 120px));opacity:1}
+  100%{transform:translate(-50%,calc(100vh + 10px));opacity:0}
+}
+.otherGames{margin-top:14px;text-align:center;font-size:13px;color:#b7a6ea;line-height:1.9}
+.otherGames a{color:#f6d365;font-weight:700;text-decoration:none;margin:0 3px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px);background:#f6d365;color:#2a1454;font-weight:800;font-size:14px;padding:11px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:50;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:360px){
+  h1{font-size:22px}
+  .hero{font-size:50px}
+  .resTitle{font-size:19px}
+  .resScore{font-size:42px}
+  .wheelWrap{width:min(82vw,290px)}
+}
+@media (max-height:700px){
+  .hero{font-size:48px}
+  .screen{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero{animation:none}
+  .passAd{display:none}
+  .resultCard{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🔮 오늘의 운세 룰렛</h1>
+    <p class="sub">생년월일로 확인하는 오늘의 행운</p>
+  </header>
+
+  <!-- 시작 -->
+  <section class="screen on" id="scrStart">
+    <div class="card startCard">
+      <div class="hero" aria-hidden="true">🔮</div>
+      <p>이름과 생년월일을 넣고<br>오늘의 행운 룰렛을 돌려 보세요!</p>
+      <div class="field">
+        <label for="nick">이름 또는 별명 <span>(선택)</span></label>
+        <input type="text" id="nick" maxlength="12" placeholder="예: 하늘" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="birth">생년월일</label>
+        <input type="date" id="birth" min="1900-01-01" required>
+      </div>
+      <button class="btn mt" id="btnStart" type="button">🔮 오늘의 운세 보기</button>
+    </div>
+    <p class="note">같은 생년월일이면 오늘 하루 동안 같은 운세가 나와요.<br>재미로 보는 오락용 운세예요.</p>
+  </section>
+
+  <!-- 룰렛 -->
+  <section class="screen" id="scrWheel">
+    <div class="card wheelCard">
+      <div class="wheelWho" id="wheelWho"></div>
+      <div class="wheelWrap" id="wheelWrap">
+        <div class="wheelPointer" aria-hidden="true"></div>
+        <div class="wheel" id="wheel"></div>
+      </div>
+      <button class="btn" id="btnSpin" type="button">🎡 룰렛 돌리기</button>
+      <p class="note" id="spinHint">버튼을 누르면 오늘의 운세가 정해져요!</p>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section class="screen" id="scrResult">
+    <div class="resultScroll">
+      <div class="card resultCard" id="resultCard"></div>
+      <div class="fortuneAd" id="fortuneAd" aria-label="광고"></div>
+      <div class="resultBtns">
+        <button class="btn" id="btnCopy" type="button">📋 결과 복사하기</button>
+        <button class="btn purple" id="btnAgain" type="button">↻ 다른 사람 보기</button>
+      </div>
+      <p class="otherGames">다른 게임도 해보기 ·
+        <a href="https://idont82.github.io/korean-quiz-game.html">한국어 퀴즈</a>
+        <a href="https://idont82.github.io/past-life-test.html">전생 맞추기</a>
+        <a href="https://idont82.github.io/claw-shop-game.html">인형뽑기 가게</a>
+        <a href="https://idont82.github.io/ladder-game.html">사다리타기</a>
+      </p>
+      <p class="note">재미로 즐기는 오늘의 운세 룰렛이에요.<br>운세는 하루 동안 같은 값으로 유지돼요.</p>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<p class="sr-only">생년월일을 넣고 룰렛을 돌려 오늘의 운세와 행운의 색, 숫자, 아이템, 시간, 방향을 확인하는 오늘의 운세 룰렛 게임입니다.</p>
+
+<script src="/assets/coupang-tracking.js"></script>
+<script>
+'use strict';
+
+var FORTUNES=[
+  {id:'daegil',short:'대길',name:'대길',emoji:'🌈',color:'#ea580c',min:88,max:99,adCat:'lucky',
+    title:'무엇을 해도 술술 풀리는 날',
+    messages:['오늘은 작은 일부터 큰일까지 술술 풀려요. 미뤄 두었던 이야기를 꺼내기 좋은 날이에요.','기다리던 소식이 들릴 수 있어요. 좋은 기회가 보이면 망설이지 말고 바로 잡아 보세요.'],
+    tips:['평소보다 한 걸음 더 나서 보세요. 오늘의 용기가 좋은 결과를 불러와요.','주변 사람에게 먼저 인사하거나 고맙다고 말해 보세요. 행운이 더 커져요.']},
+  {id:'haengun',short:'행운',name:'행운',emoji:'🍀',color:'#059669',min:78,max:93,adCat:'lucky',
+    title:'작은 행운이 찾아오는 날',
+    messages:['작은 행운이 잇따라 찾아오는 날이에요. 우연히 본 것, 우연히 들은 말 속에 힌트가 있어요.','예상하지 못했던 곳에서 기분 좋은 일이 생겨요. 평소와 다른 길로 한 번 가 보세요.'],
+    tips:['평소 눈여겨보던 것을 하나 골라 시작해 보세요. 행운이 생각보다 가까이 있어요.','주머니나 가방을 한 번 정리해 보세요. 잊고 있던 좋은 기회를 발견할 수 있어요.']},
+  {id:'money',short:'금전',name:'금전운',emoji:'💰',color:'#ca8a04',min:72,max:94,adCat:'money',
+    title:'알뜰한 선택이 빛을 보는 날',
+    messages:['오늘은 돈을 쓰는 감각이 유난히 좋아요. 꼭 필요한 곳에 현명하게 써 보세요.','작은 절약이 기분 좋은 결과로 돌아와요. 충동구매만 잠시 참으면 이득이에요.'],
+    tips:['가계부나 구독 서비스를 한 번 점검해 보세요. 새는 돈을 막으면 기분이 좋아져요.','큰 지출은 하루만 더 생각해 보세요. 오늘은 비교해 보고 결정하면 만족도가 높아요.']},
+  {id:'love',short:'애정',name:'애정운',emoji:'💖',color:'#db2777',min:75,max:96,adCat:'love',
+    title:'마음이 포근하게 이어지는 날',
+    messages:['마음을 표현하기 좋은 날이에요. 짧은 메시지 한 통이 관계를 더 가깝게 만들어요.','주변 사람의 작은 마음이 느껴져요. 고마운 마음을 말로 전해 보세요.'],
+    tips:['소중한 사람에게 안부를 물어보세요. 먼저 다가가면 반가운 답이 돌아와요.','약속 시간을 조금 여유 있게 잡아 보세요. 여유가 대화를 더 즐겁게 해요.']},
+  {id:'work',short:'업무',name:'업무·학업운',emoji:'📚',color:'#2563eb',min:74,max:97,adCat:'study',
+    title:'집중력이 반짝반짝 빛나는 날',
+    messages:['머리가 맑아지고 집중이 잘 되는 날이에요. 중요한 일 하나를 먼저 끝내 보세요.','어려웠던 부분이 풀릴 실마리가 보여요. 조금만 더 붙잡고 해 보면 좋아요.'],
+    tips:['해야 할 일을 세 가지만 적어 보세요. 우선순위를 정하면 속도가 붙어요.','책상 위를 짧게 정리해 보세요. 깔끔한 공간에서 집중력이 더 올라가요.']},
+  {id:'health',short:'건강',name:'건강운',emoji:'💪',color:'#65a30d',min:76,max:98,adCat:'health',
+    title:'몸과 마음에 생기가 도는 날',
+    messages:['컨디션이 가볍게 올라오는 날이에요. 물 한 잔과 가벼운 스트레칭이 큰 도움이 돼요.','몸이 보내는 신호를 잘 들을 수 있어요. 조금 일찍 쉬면 내일이 더 가뻐져요.'],
+    tips:['한 끼는 조금 더 천천히 먹어 보세요. 소화가 편해져요.','스마트폰을 잠시 내려놓고 10분만 걸어 보세요. 기분이 맑아져요.']},
+  {id:'rest',short:'휴식',name:'휴식운',emoji:'☕',color:'#7c3aed',min:70,max:93,adCat:'rest',
+    title:'여유 속에서 에너지를 채우는 날',
+    messages:['잠시 멈춰 쉬어가기 좋은 날이에요. 아무것도 안 해도 괜찮아요.','좋아하는 음악이나 차 한 잔이 지친 마음을 부드럽게 달래 줘요.'],
+    tips:['오늘은 완벽보다 편안함을 먼저 챙겨 보세요. 쉬는 것도 중요한 일이에요.','잠들기 전 좋아하는 생각을 하나 떠올려 보세요. 푹 쉴 수 있어요.']},
+  {id:'adventure',short:'모험',name:'모험운',emoji:'🚀',color:'#dc2626',min:73,max:96,adCat:'adventure',
+    title:'새로운 시도가 설레는 날',
+    messages:['새로운 것을 시도하기 좋은 날이에요. 가본 적 없는 곳이나 해보지 않은 일이 좋은 자극이 돼요.','작은 호기심이 즐거운 경험으로 이어져요. 평소와 다른 선택을 해 보세요.'],
+    tips:['작은 변화를 하나 정해 실천해 보세요. 새로운 기분이 하루를 바꿔요.','낯선 사람에게 먼저 인사하거나 새로운 길로 가 보세요. 재미있는 발견이 있어요.']}
+];
+
+var LUCKY_COLORS=[
+  {name:'주황색',hex:'#f97316'},{name:'노란색',hex:'#facc15'},{name:'초록색',hex:'#22c55e'},
+  {name:'파란색',hex:'#3b82f6'},{name:'보라색',hex:'#a78bfa'},{name:'분홍색',hex:'#f472b6'},
+  {name:'하늘색',hex:'#38bdf8'},{name:'금색',hex:'#f6d365'},{name:'은색',hex:'#cbd5e1'},
+  {name:'흰색',hex:'#ffffff'},{name:'빨간색',hex:'#ef4444'},{name:'연두색',hex:'#a3e635'}
+];
+var LUCKY_ITEMS=['따뜻한 아메리카노','달콤한 초콜릿','향긋한 차 한 잔','좋아하는 노래','산책 15분','귤 한 개','미니 화분','예쁜 메모지','단골 카페 음료','편안한 베개','좋아하는 책','꿀물 한 잔'];
+var LUCKY_TIMES=['아침 7~9시','오전 9~11시','오전 11시~오후 1시','오후 1~3시','오후 3~5시','오후 5~7시','저녁 7~9시','밤 9~11시'];
+var LUCKY_DIRS=['동쪽','서쪽','남쪽','북쪽','동남쪽','남서쪽','북동쪽','북서쪽'];
+var KEYWORDS=['용기','여유','집중','설렘','정리','도전','감사','소통','휴식','행동','선택','기회'];
+
+var PROFILE_KEY='fortuneRouletteProfileV1';
+var profile=null,current=null,spinning=false,lastAd=null;
+var passTimer=null,adTurn=0,fortuneAds=null;
+
+var FALLBACK_ADS=[
+  {cats:['lucky','adventure'],emoji:'🍀',title:'행운 키링·소품',desc:'오늘의 기분을 올려 줄 귀여운 소품',kw:'행운 키링'},
+  {cats:['money'],emoji:'👛',title:'가죽 지갑',desc:'새 지갑으로 기분 좋은 시작',kw:'가죽 지갑'},
+  {cats:['love'],emoji:'🍫',title:'초콜릿 선물세트',desc:'달콤한 한 조각으로 기분 전환',kw:'초콜릿 선물세트'},
+  {cats:['study'],emoji:'📓',title:'다이어리·플래너',desc:'오늘 할 일을 정리하기 좋은 노트',kw:'다이어리'},
+  {cats:['health'],emoji:'💊',title:'비타민',desc:'하루를 챙기는 간편한 영양',kw:'비타민'},
+  {cats:['rest'],emoji:'🕯️',title:'아로마 캔들',desc:'향기로 채우는 편안한 휴식',kw:'아로마 캔들'},
+  {cats:null,emoji:'🪴',title:'미니 화분',desc:'책상 위 작은 초록을 더해요',kw:'미니 화분'}
+];
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad2(n){return n<10?'0'+n:String(n)}
+function dayKey(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+function dateLabel(d){
+  var wd=['일','월','화','수','목','금','토'][d.getDay()];
+  return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+wd+'요일';
+}
+function hashStr(str){
+  var h=2166136261>>>0;
+  for(var i=0;i<str.length;i++){
+    h^=str.charCodeAt(i);
+    h=Math.imul(h,16777619);
+  }
+  return h>>>0;
+}
+function pickFrom(arr,salt,seed){return arr[hashStr(seed+'|'+salt)%arr.length]}
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.classList.add('on');
+  setTimeout(function(){t.classList.remove('on')},2200);
+}
+function show(id){
+  if(id!=='scrResult')removePassAd();
+  ['scrStart','scrWheel','scrResult'].forEach(function(s){$(s).classList.toggle('on',s===id)});
+}
+
+function computeFortune(birth,date){
+  var day=dayKey(date);
+  var seed=hashStr(birth+'|'+day);
+  var idx=seed%FORTUNES.length;
+  var f=FORTUNES[idx];
+  var score=f.min+(hashStr(seed+'|score')%(f.max-f.min+1));
+  return {
+    seed:seed,index:idx,fortune:f,score:score,date:date,dateLabel:dateLabel(date),
+    color:pickFrom(LUCKY_COLORS,'color',seed),
+    number:1+(hashStr(seed+'|number')%99),
+    item:pickFrom(LUCKY_ITEMS,'item',seed),
+    time:pickFrom(LUCKY_TIMES,'time',seed),
+    direction:pickFrom(LUCKY_DIRS,'dir',seed),
+    keyword:pickFrom(KEYWORDS,'keyword',seed),
+    message:pickFrom(f.messages,'msg',seed),
+    tip:pickFrom(f.tips,'tip',seed)
+  };
+}
+
+function buildWheel(){
+  var n=FORTUNES.length,step=360/n,R=188,cx=200,cy=200;
+  var svg='<svg viewBox="0 0 400 400" role="img" aria-label="오늘의 운세 룰렛">';
+  FORTUNES.forEach(function(f,i){
+    var c=i*step;
+    var a1=(c-step/2)*Math.PI/180,a2=(c+step/2)*Math.PI/180;
+    var x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);
+    var x2=cx+R*Math.cos(a2),y2=cy+R*Math.sin(a2);
+    svg+='<path d="M200 200 L'+x1.toFixed(1)+' '+y1.toFixed(1)+' A'+R+' '+R+' 0 0 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+' Z" fill="'+f.color+'" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>';
+    svg+='<g transform="rotate('+c+' 200 200)">'+
+      '<text x="'+(cx+150)+'" y="'+(cy+1)+'" text-anchor="middle" dominant-baseline="middle" font-size="27">'+f.emoji+'</text>'+
+      '<text x="'+(cx+106)+'" y="'+(cy+2)+'" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="900" fill="#fff" stroke="rgba(20,10,45,.55)" stroke-width="4" paint-order="stroke">'+esc(f.short)+'</text>'+
+      '</g>';
+  });
+  svg+='<circle cx="200" cy="200" r="190" fill="none" stroke="#f6d365" stroke-width="7"/>';
+  svg+='<circle cx="200" cy="200" r="47" fill="#1a1040" stroke="#f6d365" stroke-width="5"/>';
+  svg+='<text x="200" y="202" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="900" fill="#fde68a">운세</text>';
+  svg+='</svg>';
+  $('wheel').innerHTML=svg;
+}
+
+function coupangAdUrl(kw){
+  return 'https://link.coupang.com/re/AFFSRP?lptag=AF7523287&subid=fortune-roulette&pageKey='+encodeURIComponent(kw);
+}
+function loadFortuneAds(){
+  if(!window.fetch)return;
+  fetch('/assets/fortune-ads.json',{cache:'no-cache'}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(data){
+    if(!data||!Array.isArray(data.items))return;
+    var map={};
+    data.items.forEach(function(it){
+      if(!it||!it.link||!it.thumbnail)return;
+      if(!map[it.cat])map[it.cat]=[];
+      map[it.cat].push(it);
+    });
+    fortuneAds=map;
+    if($('scrResult').classList.contains('on')&&current)renderFortuneAd(current.fortune.adCat);
+  }).catch(function(){});
+}
+function linkWithPlacement(link,placement){
+  var suffix=placement==='fortune_pass'?'pass':'result';
+  try{
+    var url=new URL(link);
+    var base=url.searchParams.get('subId');
+    if(!base)return link;
+    url.searchParams.set('subId',base+'-'+suffix);
+    return url.toString();
+  }catch(e){return link}
+}
+function pickAd(catId){
+  if(fortuneAds){
+    var pool=(fortuneAds[catId]||[]).concat(fortuneAds.common||[]);
+    if(pool.length){
+      var p=pool[(adTurn++)%pool.length];
+      return {kind:'product',emoji:'🎁',title:p.productName,priceLabel:p.priceLabel,rocket:!!p.rocket,image:p.thumbnail,link:p.link};
+    }
+  }
+  var kwPool=FALLBACK_ADS.filter(function(a){return !a.cats||a.cats.indexOf(catId)!==-1});
+  if(!kwPool.length)kwPool=FALLBACK_ADS;
+  var ad=kwPool[(adTurn++)%kwPool.length];
+  return {kind:'keyword',emoji:ad.emoji,title:ad.title,desc:ad.desc,link:coupangAdUrl(ad.kw)};
+}
+function adAnchorHtml(ad,catId,placement){
+  var attrs='target="_blank" rel="sponsored nofollow noopener" referrerpolicy="unsafe-url" data-coupang-link data-coupang-placement="'+placement+'" data-coupang-product-type="fortune_roulette_'+esc(catId)+'"';
+  if(ad.kind==='product'){
+    return '<a class="adLink adProduct" href="'+esc(linkWithPlacement(ad.link,placement))+'" '+attrs+'>'+
+      '<span class="adThumbWrap"><img class="adThumb" src="'+esc(ad.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></span>'+
+      '<span class="adProdMain">'+
+        '<span class="adProdTop"><span class="adTag">광고</span><span class="adProdName">'+esc(ad.title)+'</span></span>'+
+        '<span class="adPriceRow"><span class="adPrice">'+esc(ad.priceLabel)+'</span>'+(ad.rocket?'<span class="adRocket">로켓배송</span>':'')+'</span>'+
+      '</span>'+
+      '<span class="adGo">쿠팡 보기 ↗</span>'+
+      '</a>';
+  }
+  return '<a class="adLink" href="'+esc(ad.link)+'" '+attrs+'>'+
+    '<span class="adTag">광고</span>'+
+    '<span class="adEmoji" aria-hidden="true">'+ad.emoji+'</span>'+
+    '<span class="adMain"><strong>'+esc(ad.title)+'</strong><small>'+esc(ad.desc)+'</small></span>'+
+    '<span class="adGo">쿠팡 보기 ↗</span>'+
+    '</a>';
+}
+function removePassAd(){
+  if(passTimer){clearTimeout(passTimer);passTimer=null;}
+  var old=document.getElementById('passAd');
+  if(old&&old.parentNode)old.parentNode.removeChild(old);
+}
+function showPassAd(ad,catId){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  removePassAd();
+  var el=document.createElement('div');
+  el.id='passAd';
+  el.className='passAd';
+  el.innerHTML=adAnchorHtml(ad,catId,'fortune_pass')+
+    '<p class="adDisclosure">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>';
+  document.body.appendChild(el);
+  void el.offsetWidth;
+  el.classList.add('run');
+  passTimer=setTimeout(function(){
+    if(el.parentNode)el.parentNode.removeChild(el);
+    passTimer=null;
+  },4400);
+}
+function renderFortuneAd(catId){
+  var ad=pickAd(catId);
+  var box=$('fortuneAd');
+  box.innerHTML=adAnchorHtml(ad,catId,'fortune_result')+
+    '<p class="adDisclosure">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>';
+  box.classList.remove('refresh');void box.offsetWidth;box.classList.add('refresh');
+  return ad;
+}
+
+function renderResult(data){
+  var f=data.fortune;
+  var nick=profile&&profile.nick?profile.nick:'';
+  function cell(label,value){
+    return '<div class="luckyItem"><span class="lkLabel">'+label+'</span><span class="lkVal">'+value+'</span></div>';
+  }
+  var html='<div class="resWho">'+(nick?esc(nick)+'님의 ':'')+'오늘의 운세 · '+esc(data.dateLabel)+'</div>'+
+    '<div class="resEmoji">'+f.emoji+'</div>'+
+    '<div class="resBadge" style="background:'+f.color+'">'+esc(f.name)+'</div>'+
+    '<div class="resTitle">'+esc(f.title)+'</div>'+
+    '<div class="resScore">'+data.score+'<span>점</span></div>'+
+    '<div class="scoreBar"><span style="width:'+data.score+'%;background:'+f.color+'"></span></div>'+
+    '<p class="resMsg">'+esc(data.message)+'</p>'+
+    '<div class="resKeyword">오늘의 키워드 <b>#'+esc(data.keyword)+'</b></div>'+
+    '<div class="luckyGrid">'+
+      cell('행운의 색','<i class="swatch" style="background:'+data.color.hex+'"></i>'+esc(data.color.name))+
+      cell('행운의 숫자',esc(String(data.number)))+
+      cell('행운의 아이템',esc(data.item))+
+      cell('행운의 시간',esc(data.time))+
+      cell('행운의 방향',esc(data.direction))+
+    '</div>'+
+    '<div class="adviceBox"><b>💡 오늘의 한마디</b><p>'+esc(data.tip)+'</p></div>';
+  $('resultCard').innerHTML=html;
+}
+
+function startWheel(){
+  var nick=$('nick').value.trim();
+  var birth=$('birth').value;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(birth)){
+    toast('생년월일을 선택해 주세요');
+    $('birth').focus();
+    return;
+  }
+  var todayK=dayKey(new Date());
+  if(birth>todayK||birth<'1900-01-01'){
+    toast('올바른 생년월일을 선택해 주세요');
+    $('birth').focus();
+    return;
+  }
+  profile={nick:nick,birth:birth};
+  try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile))}catch(e){}
+  current=computeFortune(birth,new Date());
+  $('wheelWho').textContent=(nick?nick+'님, ':'')+'오늘의 운세를 확인해 볼까요?';
+  var wheel=$('wheel');
+  wheel.style.transition='none';
+  wheel.style.transform='rotate(0deg)';
+  var btn=$('btnSpin');
+  btn.disabled=false;
+  btn.textContent='🎡 룰렛 돌리기';
+  $('spinHint').textContent='버튼을 누르면 오늘의 운세가 정해져요!';
+  $('wheelWrap').classList.remove('spinning');
+  spinning=false;
+  show('scrWheel');
+  window.scrollTo(0,0);
+}
+
+function spinWheel(){
+  if(spinning||!current)return;
+  spinning=true;
+  var btn=$('btnSpin');
+  btn.disabled=true;
+  btn.textContent='🔮 운세를 보는 중...';
+  $('spinHint').textContent='룰렛이 빙글빙글 돌아가고 있어요…';
+  $('wheelWrap').classList.add('spinning');
+
+  var n=FORTUNES.length,step=360/n;
+  var idx=current.index;
+  var offset=(hashStr(current.seed+'|angle')%17)-8;
+  var target=360*7+(((270-idx*step+offset)%360)+360)%360;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dur=reduced?400:4600;
+  var wheel=$('wheel');
+  wheel.style.transition='none';
+  wheel.style.transform='rotate(0deg)';
+  void wheel.offsetWidth;
+  wheel.style.transition='transform '+dur+'ms cubic-bezier(.12,.72,.12,1)';
+  wheel.style.transform='rotate('+target+'deg)';
+
+  var done=false;
+  function finishSpin(){
+    if(done)return;
+    done=true;
+    spinning=false;
+    btn.disabled=false;
+    btn.textContent='🎡 룰렛 돌리기';
+    $('wheelWrap').classList.remove('spinning');
+    showResult();
+  }
+  wheel.addEventListener('transitionend',finishSpin,{once:true});
+  setTimeout(finishSpin,dur+450);
+}
+
+function showResult(){
+  renderResult(current);
+  lastAd=renderFortuneAd(current.fortune.adCat);
+  show('scrResult');
+  showPassAd(lastAd,current.fortune.adCat);
+  window.scrollTo(0,0);
+}
+
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);
+}
+
+$('btnStart').onclick=startWheel;
+$('btnSpin').onclick=spinWheel;
+$('btnAgain').onclick=function(){
+  show('scrStart');
+  window.scrollTo(0,0);
+};
+$('btnCopy').onclick=function(){
+  if(!current)return;
+  var d=current,f=d.fortune;
+  var nick=profile&&profile.nick?profile.nick+'님의 ':'';
+  var lines=['🔮 오늘의 운세 룰렛 결과'];
+  lines.push(nick+d.dateLabel+' · '+f.emoji+' '+f.name+' '+d.score+'점');
+  lines.push(d.message);
+  lines.push('오늘의 키워드: #'+d.keyword);
+  lines.push('행운의 색: '+d.color.name+' / 행운의 숫자: '+d.number);
+  lines.push('행운의 아이템: '+d.item);
+  lines.push('행운의 시간: '+d.time+' / 행운의 방향: '+d.direction);
+  lines.push('💡 '+d.tip);
+  lines.push('오늘의 운세 룰렛 돌려보기 👉 https://idont82.github.io/today-fortune-roulette.html');
+  var text=lines.join('\n');
+  function done(){toast('결과가 복사됐어요! 친구에게 보내 보세요')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done()});
+  }else{fallbackCopy(text);done()}
+};
+
+(function init(){
+  $('birth').max=dayKey(new Date());
+  try{
+    var saved=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');
+    if(saved&&saved.birth){
+      $('nick').value=saved.nick||'';
+      $('birth').value=saved.birth;
+    }
+  }catch(e){}
+  buildWheel();
+  loadFortuneAds();
+})();
+</script>
+</body>
+</html>
