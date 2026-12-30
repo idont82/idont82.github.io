@@ -90,7 +90,7 @@ input[type=text]:focus{border-color:#f6d365;box-shadow:0 0 0 3px rgba(246,211,10
 .passAd{position:fixed;left:50%;top:8px;z-index:40;width:min(92vw,470px);transform:translate(-50%,-160%);opacity:0;pointer-events:none;background:rgba(30,18,74,.97);border:1.5px solid rgba(246,211,101,.75);border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.5);will-change:transform}
 .passAd .adLink{border-style:solid;background:rgba(11,7,36,.45)}
 .passAd .adDisclosure{margin-top:4px}
-.passAd.run{pointer-events:auto;animation:adPass 1.8s cubic-bezier(.35,0,.25,1) forwards}
+.passAd.run{pointer-events:auto;animation:adPass 4.2s cubic-bezier(.35,0,.25,1) forwards}
 @keyframes adPass{
   0%{transform:translate(-50%,-160%);opacity:0}
   12%{transform:translate(-50%,0);opacity:1}
@@ -353,7 +353,7 @@ function showPassAd(ad,catId){
   passTimer=setTimeout(function(){
     if(el.parentNode)el.parentNode.removeChild(el);
     passTimer=null;
-  },2000);
+  },4400);
 }
 function renderQuizAd(catId){
   var pool=AD_ITEMS.filter(function(a){return !a.cats||a.cats.indexOf(catId)!==-1});
@@ -434,7 +434,7 @@ function renderQ(){
     box.appendChild(b);
   });
   var ad=renderQuizAd(item.cat);
-  showPassAd(ad,item.cat);
+  if(cur===round.length-1)showPassAd(ad,item.cat);
   var card=$('qCard');
   card.classList.remove('flipIn');void card.offsetWidth;card.classList.add('flipIn');
 }
