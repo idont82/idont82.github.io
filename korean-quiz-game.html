@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>속담·사자성어·맞춤법 맞추기 게임 | 한국어 퀴즈</title>
+<meta name="description" content="속담, 사자성어, 맞춤법, 관용어까지! 골라서 푸는 무료 한국어 맞추기 게임. 10문제를 풀고 바로 해설과 점수를 확인해 보세요.">
+<meta property="og:title" content="속담·사자성어·맞춤법 맞추기 게임 | 한국어 퀴즈">
+<meta property="og:description" content="속담 이어말하기부터 헷갈리는 맞춤법까지, 10문제로 즐기는 한국어 퀴즈!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://idont82.github.io/korean-quiz-game.html">
+<link rel="canonical" href="https://idont82.github.io/korean-quiz-game.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"한국어 맞추기 게임","url":"https://idont82.github.io/korean-quiz-game.html","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"ko","description":"속담, 사자성어, 맞춤법, 관용어 퀴즈를 풀어보는 무료 게임"}
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRKNJH9Z');</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#f5f0ff;background:radial-gradient(120% 80% at 50% 0%,#2b1b5e 0%,#171038 45%,#0b0724 100%);min-height:100dvh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(40% 30% at 85% 12%,rgba(246,211,101,.14),transparent 70%),radial-gradient(45% 35% at 10% 85%,rgba(124,58,237,.22),transparent 70%)}
+.wrap{position:relative;max-width:520px;margin:0 auto;min-height:100dvh;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{text-align:center;padding:4px 0 2px}
+h1{margin:0;font-size:25px;letter-spacing:.3px;text-shadow:0 2px 14px rgba(167,139,250,.8)}
+.sub{margin:5px 0 0;font-size:13px;color:#cdbffa}
+.screen{display:none;flex-direction:column;flex:1;margin-top:12px}
+.screen.on{display:flex}
+.card{background:rgba(38,24,92,.72);border:1px solid rgba(196,181,253,.42);border-radius:20px;padding:16px;backdrop-filter:blur(6px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.startCard{text-align:center}
+.hero{font-size:52px;line-height:1.1;animation:floaty 2.4s ease-in-out infinite alternate;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+@keyframes floaty{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
+.startCard p{margin:8px 0 12px;font-size:14.5px;line-height:1.6;color:#e9e2ff}
+input[type=text]{width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(196,181,253,.6);background:rgba(11,7,36,.65);color:#fff;font-size:16px;text-align:center;outline:none}
+input[type=text]::placeholder{color:#a793e0}
+input[type=text]:focus{border-color:#f6d365;box-shadow:0 0 0 3px rgba(246,211,101,.18)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:16.5px;font-weight:800;cursor:pointer;color:#2a1454;background:linear-gradient(135deg,#f6d365,#f59e0b);box-shadow:0 8px 20px rgba(245,158,11,.4);font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#e9e2ff;border:1px solid rgba(196,181,253,.55);box-shadow:none;font-size:15px;padding:12px}
+.btn.purple{background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.45)}
+.mt{margin-top:10px}
+.note{margin:12px 4px 0;font-size:12px;color:#b7a6ea;text-align:center;line-height:1.55}
+.catGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px}
+.catBtn{position:relative;text-align:left;border:1.5px solid rgba(255,255,255,.22);background:linear-gradient(155deg,var(--c1),var(--c2));border-radius:18px;padding:13px 12px 12px;color:#fff;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.32);font-family:inherit;transition:transform .12s ease,box-shadow .12s ease}
+.catBtn:active{transform:scale(.97)}
+.catBtn .ce{font-size:27px;line-height:1}
+.catBtn .cn{font-size:17px;font-weight:900;margin-top:6px}
+.catBtn .cd{font-size:11.5px;opacity:.92;margin-top:3px;line-height:1.4;font-weight:600;word-break:keep-all}
+.catBtn .cb{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;background:rgba(0,0,0,.3);border-radius:99px;padding:3px 8px}
+.progressRow{display:flex;align-items:center;gap:10px;margin:0 2px 10px}
+.progress{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.progressFill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#a78bfa,#f6d365);transition:width .35s ease}
+.qNum{font-size:13px;font-weight:800;color:#f6d365;white-space:nowrap}
+.qCard.flipIn{animation:flipIn .32s ease}
+@keyframes flipIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.qMeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.catBadge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(246,211,101,.16);border:1px solid rgba(246,211,101,.45);color:#fde68a}
+.scoreBadge{font-size:12px;font-weight:800;color:#cdbffa;background:rgba(11,7,36,.45);border-radius:99px;padding:4px 10px}
+.qText{margin:0 0 14px;font-size:19px;font-weight:800;line-height:1.45;word-break:keep-all}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:13px 13px;border-radius:15px;border:1.5px solid rgba(196,181,253,.45);background:rgba(255,255,255,.07);color:#f5f0ff;font-size:15px;font-weight:700;cursor:pointer;line-height:1.4;font-family:inherit;word-break:keep-all;transition:background .15s,border-color .15s}
+.opt .onum{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:rgba(11,7,36,.55);border:1.5px solid #a78bfa;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#ddd6fe}
+.opt:not(:disabled):hover{border-color:#f6d365;background:rgba(246,211,101,.12)}
+.opt.correct{border-color:#34d399;background:rgba(52,211,153,.22)}
+.opt.correct .onum{background:#34d399;border-color:#34d399;color:#052e1a}
+.opt.wrong{border-color:#fb7185;background:rgba(251,113,133,.2)}
+.opt.wrong .onum{background:#fb7185;border-color:#fb7185;color:#3b0a11}
+.opt:disabled{cursor:default;opacity:.72}
+.opt.correct:disabled,.opt.wrong:disabled{opacity:1}
+.feedback{display:none;margin-top:12px;padding:12px 13px;border-radius:14px;font-size:13.5px;line-height:1.6;background:rgba(11,7,36,.5);border:1px solid rgba(196,181,253,.3);word-break:keep-all}
+.feedback.on{display:block;animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.feedback b{display:block;font-size:14.5px;margin-bottom:4px}
+.feedback.good{border-color:rgba(52,211,153,.6)}
+.feedback.good b{color:#6ee7b7}
+.feedback.bad{border-color:rgba(251,113,133,.6)}
+.feedback.bad b{color:#fda4af}
+.nextBtn{margin-top:12px}
+.resultScroll{display:flex;flex-direction:column}
+.resultCard{text-align:center;animation:popIn .45s ease}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+.resWho{font-size:13.5px;font-weight:700;color:#cdbffa}
+.resEmoji{font-size:58px;line-height:1.15;margin:4px 0 2px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.resScore{font-size:46px;font-weight:900;line-height:1.1;color:#f6d365;text-shadow:0 4px 18px rgba(246,211,101,.35)}
+.resScore span{font-size:20px;color:#cdbffa;font-weight:800}
+.resGrade{font-size:21px;font-weight:900;margin-top:6px}
+.resMsg{margin:8px 10px 0;font-size:14px;line-height:1.65;color:#e9e2ff;word-break:keep-all}
+.resMeta{margin-top:12px;font-size:12.5px;color:#b7a6ea;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.resMeta span{background:rgba(11,7,36,.45);border-radius:99px;padding:4px 10px}
+.newBest{display:inline-block;margin-top:10px;font-size:12px;font-weight:900;color:#2a1454;background:linear-gradient(135deg,#f6d365,#fbbf24);border-radius:99px;padding:5px 12px;box-shadow:0 4px 12px rgba(246,211,101,.35)}
+.resultBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.reviewCard{margin-top:12px;padding:14px}
+.reviewTitle{margin:0 0 4px;font-size:15px;font-weight:900;color:#fde68a}
+.wrongItem{margin-top:9px;padding:10px 12px;border-radius:14px;background:rgba(11,7,36,.5);border-left:3px solid #fb7185;text-align:left}
+.wrongQ{font-size:13.5px;font-weight:800;line-height:1.5;word-break:keep-all}
+.wrongA{margin-top:4px;font-size:13px;font-weight:800;color:#86efac;line-height:1.45}
+.wrongE{margin-top:3px;font-size:12.5px;color:#cdbffa;line-height:1.55;word-break:keep-all}
+.otherGames{margin-top:14px;text-align:center;font-size:13px;color:#b7a6ea;line-height:1.9}
+.otherGames a{color:#f6d365;font-weight:700;text-decoration:none;margin:0 3px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px);background:#f6d365;color:#2a1454;font-weight:800;font-size:14px;padding:11px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:30;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:360px){
+  h1{font-size:22px}
+  .catGrid{gap:8px}
+  .catBtn{padding:11px 10px 10px}
+  .catBtn .cn{font-size:15.5px}
+  .qText{font-size:17.5px}
+  .opt{font-size:14.5px;padding:12px}
+}
+@media (max-height:700px){
+  .hero{font-size:42px}
+  .screen{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📚 한국어 맞추기 게임</h1>
+    <p class="sub">속담 · 사자성어 · 맞춤법 · 관용어 퀴즈</p>
+  </header>
+
+  <!-- 시작 -->
+  <section class="screen on" id="scrStart">
+    <div class="card startCard">
+      <div class="hero" aria-hidden="true">🎯</div>
+      <p>속담, 사자성어, 맞춤법, 관용어까지!<br>분야를 고르고 10문제에 도전해 보세요.</p>
+      <input type="text" id="nick" maxlength="10" placeholder="별명 (안 써도 돼요)" autocomplete="off">
+      <div class="catGrid" id="catGrid"></div>
+      <button class="btn" id="btnMix" type="button">🎲 전체 섞어서 10문제</button>
+    </div>
+    <p class="note">정답을 고르면 바로 해설이 나와요. 점수는 이 기기에 최고 기록으로 저장돼요.</p>
+  </section>
+
+  <!-- 퀴즈 -->
+  <section class="screen" id="scrQuiz">
+    <div class="progressRow">
+      <div class="progress"><div class="progressFill" id="pFill"></div></div>
+      <div class="qNum" id="qNum">1 / 10</div>
+    </div>
+    <div class="card qCard" id="qCard">
+      <div class="qMeta">
+        <span class="catBadge" id="qCat"></span>
+        <span class="scoreBadge" id="qScore">0점</span>
+      </div>
+      <div class="qText" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button class="btn nextBtn" id="btnNext" type="button" hidden>다음 문제 →</button>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section class="screen" id="scrResult">
+    <div class="resultScroll">
+      <div class="card resultCard" id="resultCard"></div>
+      <div class="card reviewCard" id="reviewCard" hidden></div>
+      <div class="resultBtns">
+        <button class="btn" id="btnCopy" type="button">📋 결과 복사하기</button>
+        <button class="btn purple" id="btnRetry" type="button">↻ 다시 도전</button>
+      </div>
+      <button class="btn ghost mt" id="btnHome" type="button">다른 분야 고르기</button>
+      <p class="otherGames">다른 게임도 해보기 ·
+        <a href="https://idont82.github.io/past-life-test.html">전생 맞추기</a>
+        <a href="https://idont82.github.io/claw-shop-game.html">인형뽑기 가게</a>
+        <a href="https://idont82.github.io/convenience-mukbang-game.html">편의점 먹방</a>
+        <a href="https://idont82.github.io/ladder-game.html">사다리타기</a>
+      </p>
+      <p class="note">재미로 즐기는 한국어 퀴즈 게임이에요.</p>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<p class="sr-only">속담, 사자성어, 맞춤법, 관용어를 10문제씩 풀어 보는 한국어 맞추기 게임입니다.</p>
+
+<script>
+'use strict';
+
+var CATEGORIES=[
+  {id:'proverb',name:'속담',emoji:'🗣️',desc:'헷갈리는 속담 이어말하기',c:['#7c3aed','#2e1065']},
+  {id:'idiom',name:'사자성어',emoji:'🈶',desc:'뜻을 보고 사자성어 맞히기',c:['#0e7490','#083344']},
+  {id:'spelling',name:'맞춤법',emoji:'✏️',desc:'자주 틀리는 맞춤법 바로잡기',c:['#be185d','#500724']},
+  {id:'expression',name:'관용어',emoji:'💬',desc:'몸으로 쓰는 관용 표현 맞히기',c:['#b45309','#451a03']}
+];
+var CAT_MAP={};
+CATEGORIES.forEach(function(c){CAT_MAP[c.id]=c});
+var MIX={id:'mix',name:'전체 섞기',emoji:'🎲',desc:'모든 분야에서 골고루',c:['#334155','#0f172a']};
+
+var QUESTIONS=[
+  /* 속담 */
+  {cat:'proverb',q:'“빈 수레가 요란하다”의 뜻은?',o:['실속 없는 사람이 더 떠들어 댄다','가난한 집일수록 손님이 많다','준비 없는 사람이 더 서두른다','조용한 사람이 일을 잘한다'],a:0,e:'속이 비어 있을수록 소리가 크다는 뜻으로, 실속 없는 사람이 더 떠들어 댄다는 의미예요.'},
+  {cat:'proverb',q:'윗말에 이어지는 속담은? “가는 말이 고와야…”',o:['오는 말이 곱다','오는 사람이 고맙다','오는 길이 밝다','오는 날이 좋다'],a:0,e:'남에게 고운 말을 해야 상대도 나에게 고운 말을 한다는 뜻이에요.'},
+  {cat:'proverb',q:'“고생 끝에 ( ) 온다”의 빈칸에 알맞은 말은?',o:['낙','복','꿈','봄'],a:0,e:'힘든 일을 견디면 즐거운 일이 온다는 뜻이에요.'},
+  {cat:'proverb',q:'“티끌 모아 ( )”의 빈칸에 알맞은 말은?',o:['태산','바다','동산','보물'],a:0,e:'작은 것도 모으면 크게 된다는 뜻이에요.'},
+  {cat:'proverb',q:'“우물 안 개구리”와 뜻이 같은 사람은?',o:['넓은 세상을 모르고 자기 주변만 아는 사람','말은 잘하지만 행동이 없는 사람','욕심이 많아 뭐든 갖고 싶은 사람','겁이 많아 아무것도 못 하는 사람'],a:0,e:'좁은 우물 안에서만 세상을 보는 개구리처럼, 견문이 좁은 사람을 말해요.'},
+  {cat:'proverb',q:'“돌다리도 두들겨 보고 건너라”가 뜻하는 것은?',o:['아무리 잘 아는 일도 조심해서 하라','빨리 가려면 돌아가라','여럿이 함께하면 쉽다','한 번 실수는 누구나 한다'],a:0,e:'안전한 돌다리도 확인하고 건너라는 뜻으로, 익숙한 일도 신중하라는 말이에요.'},
+  {cat:'proverb',q:'“낮말은 새가 듣고 밤말은 ( )가 듣는다”의 빈칸은?',o:['쥐','고양이','바람','달'],a:0,e:'어디서든 말은 새어 나가니 조심해서 하라는 뜻이에요.'},
+  {cat:'proverb',q:'“원숭이도 나무에서 ( ) 때가 있다”의 빈칸은?',o:['떨어질','내려올','잠들','놀랄'],a:0,e:'아무리 잘하는 사람도 실수할 때가 있다는 뜻이에요.'},
+  {cat:'proverb',q:'“소 잃고 ( ) 고친다”의 빈칸은?',o:['외양간','울타리','대문','지붕'],a:0,e:'이미 일이 벌어진 뒤에야 뒤늦게 대비한다는 뜻이에요.'},
+  {cat:'proverb',q:'“세 살 버릇 ( )까지 간다”의 빈칸은?',o:['여든','예순','마흔','백'],a:0,e:'어릴 때 몸에 밴 버릇은 늙어서까지 고치기 어렵다는 뜻이에요.'},
+  {cat:'proverb',q:'“열 번 찍어 ( ) 않는 나무 없다”의 빈칸은?',o:['안 넘어가는','안 쓰러지는','안 움직이는','안 꺾이는'],a:0,e:'끊임없이 노력하면 안 되는 일이 없다는 뜻이에요.'},
+  {cat:'proverb',q:'“등잔 밑이 ( )”의 빈칸은?',o:['어둡다','밝다','멀다','넓다'],a:0,e:'정작 가까이 있는 것은 오히려 잘 모른다는 뜻이에요.'},
+  {cat:'proverb',q:'“말 한마디에 천 냥 빚도 ( )”의 빈칸은?',o:['갚는다','줄인다','늘어난다','잊는다'],a:0,e:'말 한마디로 큰 빚도 갚을 수 있다는 뜻으로, 말의 힘과 중요성을 이르는 말이에요.'},
+  {cat:'proverb',q:'“쥐구멍에도 볕 들 ( )이 있다”의 빈칸은?',o:['날','때','곳','문'],a:0,e:'어려운 사람에게도 좋은 날이 찾아온다는 뜻이에요.'},
+
+  /* 사자성어 */
+  {cat:'idiom',q:'“고생 끝에 낙이 온다”와 같은 뜻의 사자성어는?',o:['고진감래','새옹지마','이심전심','온고지신'],a:0,e:'고진감래(苦盡甘來): 고생이 끝나면 즐거움이 온다.'},
+  {cat:'idiom',q:'“한 번에 두 가지 이익을 얻는다”는 뜻의 사자성어는?',o:['일석이조','견물생심','임기응변','전화위복'],a:0,e:'일석이조(一石二鳥): 돌 하나로 새 두 마리를 잡는다는 뜻이에요.'},
+  {cat:'idiom',q:'“말하지 않아도 마음이 서로 통한다”는 뜻의 사자성어는?',o:['이심전심','오매불망','아전인수','우유부단'],a:0,e:'이심전심(以心傳心): 마음에서 마음으로 전해진다는 뜻이에요.'},
+  {cat:'idiom',q:'“화가 바뀌어 오히려 복이 된다”는 뜻의 사자성어는?',o:['전화위복','설상가상','금상첨화','사상누각'],a:0,e:'전화위복(轉禍爲福): 어려운 일이 계기가 되어 좋은 일이 생긴다는 뜻이에요.'},
+  {cat:'idiom',q:'“인생의 화와 복은 예측할 수 없다”는 뜻의 사자성어는?',o:['새옹지마','고진감래','다다익선','유비무환'],a:0,e:'새옹지마(塞翁之馬): 변방 노인의 말처럼 인생의 길흉은 알 수 없다는 뜻이에요.'},
+  {cat:'idiom',q:'“옛것을 익혀 새것을 안다”는 뜻의 사자성어는?',o:['온고지신','견물생심','괄목상대','작심삼일'],a:0,e:'온고지신(溫故知新): 옛것을 익히고 그것을 통해 새것을 깨닫는다는 뜻이에요.'},
+  {cat:'idiom',q:'“물건을 보면 갖고 싶은 마음이 생긴다”는 뜻의 사자성어는?',o:['견물생심','이심전심','아전인수','호가호위'],a:0,e:'견물생심(見物生心): 물건을 보면 욕심이 생긴다는 뜻이에요.'},
+  {cat:'idiom',q:'“많을수록 좋다”는 뜻의 사자성어는?',o:['다다익선','유비무환','금상첨화','설상가상'],a:0,e:'다다익선(多多益善): 많으면 많을수록 더 좋다는 뜻이에요.'},
+  {cat:'idiom',q:'“미리 준비하면 근심이 없다”는 뜻의 사자성어는?',o:['유비무환','사상누각','우유부단','오매불망'],a:0,e:'유비무환(有備無患): 미리 준비해 두면 걱정할 일이 없다는 뜻이에요.'},
+  {cat:'idiom',q:'“모래 위에 지은 집”처럼 기초가 약한 것을 뜻하는 사자성어는?',o:['사상누각','아전인수','호가호위','괄목상대'],a:0,e:'사상누각(沙上樓閣): 모래 위에 세운 누각이라는 뜻으로, 기초가 튼튼하지 못한 것을 말해요.'},
+  {cat:'idiom',q:'“자기에게만 유리하게 해석한다”는 뜻의 사자성어는?',o:['아전인수','견물생심','다다익선','전화위복'],a:0,e:'아전인수(我田引水): 자기 논에만 물을 끌어온다는 뜻이에요.'},
+  {cat:'idiom',q:'“남의 권세를 빌려 위세를 부린다”는 뜻의 사자성어는?',o:['호가호위','유비무환','새옹지마','작심삼일'],a:0,e:'호가호위(狐假虎威): 여우가 호랑이의 위세를 빌렸다는 이야기에서 나온 말이에요.'},
+  {cat:'idiom',q:'“망설이기만 하고 결단을 내리지 못한다”는 뜻의 사자성어는?',o:['우유부단','작심삼일','오매불망','괄목상대'],a:0,e:'우유부단(優柔不斷): 어물어물 망설이며 결단성이 없다는 뜻이에요.'},
+  {cat:'idiom',q:'“상대의 놀라운 발전을 눈을 비비고 다시 본다”는 뜻의 사자성어는?',o:['괄목상대','오매불망','금상첨화','설상가상'],a:0,e:'괄목상대(刮目相對): 상대방의 학식이나 발전이 놀라울 정도로 크다는 뜻이에요.'},
+
+  /* 맞춤법 */
+  {cat:'spelling',q:'다음 중 올바른 표기는?',o:['웬일','왠일','웬 일','왠 일'],a:0,e:'‘웬일’이 맞아요. ‘왠’은 ‘왜인지’의 준말인 ‘왠지’에만 써요.'},
+  {cat:'spelling',q:'다음 중 올바른 표기는?',o:['금세','금새','금새로','금셰'],a:0,e:'‘금세’가 맞아요. ‘금시에’가 줄어든 말이에요.'},
+  {cat:'spelling',q:'다음 중 올바른 표기는?',o:['오랜만','오랫만','오랜 만','오랫 만'],a:0,e:'‘오랜만’이 맞아요. ‘오래간만’이 줄어든 말이기 때문이에요.'},
+  {cat:'spelling',q:'다음 중 올바른 표기는?',o:['설거지','설겆이','설걷이','설거치'],a:0,e:'‘설거지’가 표준어예요. 예전에는 ‘설겆이’로 썼지만 지금은 ‘설거지’가 맞아요.'},
+  {cat:'spelling',q:'‘베다’에서 나온 말, 올바른 표기는?',o:['베개','배개','베게','배게'],a:0,e:'머리 밑에 베는 물건은 ‘베개’가 맞아요.'},
+  {cat:'spelling',q:'다음 중 맞는 문장은?',o:['그렇게 하면 안 돼.','그렇게 하면 안 되.','그렇게 하면 않 돼.','그렇게 하면 않 되.'],a:0,e:'‘되’ 뒤에 어미 ‘-어’가 줄면 ‘돼’가 돼요. 또 부정은 ‘안’을 써요.'},
+  {cat:'spelling',q:'다음 중 올바른 표기는?',o:['며칠','몇일','몇 일','며 일'],a:0,e:'‘며칠’이 맞아요. ‘몇 월’이 ‘며줄’처럼 소리 나는 경우가 많아 ‘며칠’로 적어요.'},
+  {cat:'spelling',q:'친구에게 “행복하길 ( )”에서 올바른 말은?',o:['바라','바래','바람','바램'],a:0,e:'‘바라다’의 활용형이므로 ‘바라’가 맞아요.'},
+  {cat:'spelling',q:'다음 중 ‘로서/로써’를 바르게 쓴 문장은?',o:['학생으로서 지켜야 할 예의가 있다.','학생으로써 지켜야 할 예의가 있다.','이것으로서 설명을 마치겠습니다.','칼로서 사과를 깎았다.'],a:0,e:'‘로서’는 자격·신분을, ‘로써’는 수단·도구를 나타내요.'},
+  {cat:'spelling',q:'“이제 진짜 ( )?”의 빈칸에 알맞은 표기는?',o:['어떡해','어떻게','어떻해','어떡케'],a:0,e:'‘어떡해’는 ‘어떻게 해’가 줄어든 말이에요. ‘어떻게’는 ‘어떠하다’의 활용형이에요.'},
+  {cat:'spelling',q:'문장의 빈칸에 알맞은 표기는? “오늘은 ( ) 기분이 좋다.”',o:['왠지','웬지','왠 지','웬 지'],a:0,e:'‘왜인지’가 줄어든 말이라 ‘왠지’가 맞아요.'},
+  {cat:'spelling',q:'“글씨를 ( ) 써 놓았다.” 빈칸에 알맞은 말은?',o:['개발새발','괴발개발','괴발새발','개발괴발'],a:0,e:'개와 새의 발처럼 엉망으로 쓴 글씨를 ‘개발새발’이라고 해요.'},
+  {cat:'spelling',q:'얼큰한 국물 음식의 올바른 이름은?',o:['육개장','육계장','육게장','육갸장'],a:0,e:'‘육개장’이 표준어예요. ‘육계장’은 자주 쓰는 잘못된 표기예요.'},
+  {cat:'spelling',q:'다음 중 맞는 문장은?',o:['가슴이 설렌다.','가슴이 설레인다.','가슴이 설레였다.','가슴이 설레었다.'],a:0,e:'‘설레다’의 활용형은 ‘설렌다’가 맞아요. ‘설레이다’는 잘못된 말이에요.'},
+  {cat:'spelling',q:'‘서로 같지 않다’는 뜻으로 알맞은 말은?',o:['다르다','틀리다','비슷하다','같다'],a:0,e:'‘다르다’는 서로 같지 않다는 뜻이고, ‘틀리다’는 옳지 않다는 뜻이에요.'},
+
+  /* 관용어 */
+  {cat:'expression',q:'“손이 크다”의 뜻은?',o:['씀씀이가 헤프다','손재주가 좋다','힘이 세다','인사성이 밝다'],a:0,e:'씀씀이가 헤프거나 음식을 넉넉하게 만든다는 뜻이에요.'},
+  {cat:'expression',q:'“발이 넓다”의 뜻은?',o:['아는 사람이 많다','걸음이 빠르다','키가 크다','돈을 많이 쓴다'],a:0,e:'여기저기 아는 사람이 많다는 뜻이에요.'},
+  {cat:'expression',q:'“입이 짧다”의 뜻은?',o:['먹는 양이 적다','말을 안 한다','입맛이 까다롭다','목소리가 작다'],a:0,e:'먹는 양이 적다는 뜻이에요.'},
+  {cat:'expression',q:'“눈이 높다”의 뜻은?',o:['보는 기준이 높고 까다롭다','눈이 나쁘다','키가 크다','자주 놀란다'],a:0,e:'보는 눈이 까다롭거나 기준이 높다는 뜻이에요.'},
+  {cat:'expression',q:'“귀가 얇다”의 뜻은?',o:['남의 말에 쉽게 흔들린다','귀가 예민해서 잘 듣는다','고집이 세다','말을 잘 안 듣는다'],a:0,e:'남의 말에 쉽게 넘어가거나 흔들린다는 뜻이에요.'},
+  {cat:'expression',q:'“콧대가 높다”의 뜻은?',o:['잘난 척하며 거만하다','코가 크다','기가 센 사람이다','감기가 심하다'],a:0,e:'잘난 체하며 거만하다는 뜻이에요.'},
+  {cat:'expression',q:'“간이 콩알만 하다”의 뜻은?',o:['몹시 겁이 많다','배가 고프다','건강이 나쁘다','성격이 급하다'],a:0,e:'겁이 많아 간이 작아졌다는 뜻으로, 몹시 겁이 많다는 의미예요.'},
+  {cat:'expression',q:'“손을 씻다”의 뜻은?',o:['하던 나쁜 일을 그만두다','비누로 손을 깨끗이 하다','일을 거들다','손님을 보내다'],a:0,e:'나쁜 일에서 깨끗이 발을 뺀다는 뜻이에요.'},
+  {cat:'expression',q:'“발을 빼다”의 뜻은?',o:['하던 일에서 물러나다','빨리 달리다','다리를 다치다','새 신을 신다'],a:0,e:'하던 일이나 관계에서 빠져나온다는 뜻이에요.'},
+  {cat:'expression',q:'“발이 묶이다”의 뜻은?',o:['꼼짝 못 하고 머물게 되다','신발이 작다','빨리 뛰지 못하다','길을 잃다'],a:0,e:'오도 가도 못 하게 머물게 된다는 뜻이에요.'},
+  {cat:'expression',q:'“물 만난 고기”의 뜻은?',o:['처지가 아주 좋아져 신이 나다','물고기를 많이 잡다','물놀이를 좋아하다','목이 마르다'],a:0,e:'자기에게 알맞은 처지를 만나 마음껏 활약한다는 뜻이에요.'},
+  {cat:'expression',q:'“하늘의 별 따기”의 뜻은?',o:['매우 어렵다','매우 높다','밤하늘을 좋아하다','꿈을 이루다'],a:0,e:'이루기 매우 어려운 일을 말해요.'},
+  {cat:'expression',q:'“눈 밖에 나다”의 뜻은?',o:['미움을 받아 따돌림당하다','눈이 나쁘다','바깥을 자주 본다','놀라서 눈이 튀어나오다'],a:0,e:'윗사람의 미움을 사서 신임을 잃는다는 뜻이에요.'},
+  {cat:'expression',q:'“꿈도 못 꾸다”의 뜻은?',o:['전혀 생각지도 못하다','잠을 못 자다','꿈이 자주 바뀐다','무서운 꿈을 꾸다'],a:0,e:'감히 생각조차 못 한다는 뜻이에요.'}
+];
+
+var STORE_KEY='koreanQuizBestV1';
+var ROUND_SIZE=10;
+var currentCat='mix',round=[],cur=0,score=0,answered=false,wrong=[],lastSummary=null;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=a[i];a[i]=a[j];a[j]=t;
+  }
+  return a;
+}
+function loadBest(){
+  try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{}}catch(e){return {}}
+}
+function saveBest(b){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(b))}catch(e){}
+}
+function show(id){
+  ['scrStart','scrQuiz','scrResult'].forEach(function(s){$(s).classList.toggle('on',s===id)});
+}
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.classList.add('on');
+  setTimeout(function(){t.classList.remove('on')},2200);
+}
+function catInfo(id){return id==='mix'?MIX:CAT_MAP[id]}
+
+function renderStart(){
+  var best=loadBest();
+  var box=$('catGrid');box.innerHTML='';
+  CATEGORIES.forEach(function(c){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='catBtn';
+    b.style.setProperty('--c1',c.c[0]);
+    b.style.setProperty('--c2',c.c[1]);
+    var bestTxt=best[c.id]?'최고 '+best[c.id]+'/'+ROUND_SIZE:'10문제 도전';
+    b.innerHTML='<div class="ce">'+c.emoji+'</div>'+
+      '<div class="cn">'+esc(c.name)+'</div>'+
+      '<div class="cd">'+esc(c.desc)+'</div>'+
+      '<div class="cb">'+esc(bestTxt)+'</div>';
+    b.onclick=function(){startQuiz(c.id)};
+    box.appendChild(b);
+  });
+  var mixBest=best.mix?' · 최고 '+best.mix+'/'+ROUND_SIZE:'';
+  $('btnMix').textContent='🎲 전체 섞어서 10문제'+mixBest;
+}
+
+function buildRound(catId){
+  var pool=QUESTIONS.filter(function(q){return catId==='mix'||q.cat===catId});
+  var picked=shuffle(pool).slice(0,ROUND_SIZE);
+  return picked.map(function(q){
+    var correctText=q.o[q.a];
+    var opts=shuffle(q.o.map(function(t){return {t:t,ok:t===correctText}}));
+    return {cat:q.cat,q:q.q,e:q.e,opts:opts,answer:correctText};
+  });
+}
+
+function startQuiz(catId){
+  currentCat=catId;
+  round=buildRound(catId);
+  cur=0;score=0;wrong=[];answered=false;lastSummary=null;
+  show('scrQuiz');
+  renderQ();
+  window.scrollTo(0,0);
+}
+
+function renderQ(){
+  answered=false;
+  var item=round[cur];
+  var info=catInfo(item.cat);
+  $('qNum').textContent=(cur+1)+' / '+round.length;
+  $('pFill').style.width=(cur/round.length*100)+'%';
+  $('qCat').textContent=info.emoji+' '+info.name;
+  $('qScore').textContent=score+'점';
+  $('qText').textContent=item.q;
+  $('feedback').className='feedback';
+  $('feedback').innerHTML='';
+  $('btnNext').hidden=true;
+
+  var box=$('opts');box.innerHTML='';
+  var letters=['A','B','C','D'];
+  item.opts.forEach(function(o,i){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='opt';
+    var num=document.createElement('span');
+    num.className='onum';num.textContent=letters[i]||String(i+1);
+    var txt=document.createElement('span');
+    txt.textContent=o.t;
+    b.appendChild(num);b.appendChild(txt);
+    b.onclick=function(){handleAnswer(i)};
+    box.appendChild(b);
+  });
+  var card=$('qCard');
+  card.classList.remove('flipIn');void card.offsetWidth;card.classList.add('flipIn');
+}
+
+function handleAnswer(idx){
+  if(answered)return;
+  answered=true;
+  var item=round[cur];
+  var box=$('opts');
+  var ok=!!item.opts[idx].ok;
+  Array.prototype.forEach.call(box.children,function(btn,i){
+    btn.disabled=true;
+    if(item.opts[i].ok)btn.classList.add('correct');
+    else if(i===idx)btn.classList.add('wrong');
+  });
+  if(ok){
+    score++;
+  }else{
+    wrong.push({q:item.q,answer:item.answer,e:item.e,cat:item.cat});
+  }
+  $('qScore').textContent=score+'점';
+  $('pFill').style.width=((cur+1)/round.length*100)+'%';
+  var fb=$('feedback');
+  fb.className='feedback on '+(ok?'good':'bad');
+  fb.innerHTML=ok
+    ?'<b>✅ 정답!</b>'+esc(item.e)
+    :'<b>❌ 아쉬워요! 정답은 “'+esc(item.answer)+'”</b>'+esc(item.e);
+  var next=$('btnNext');
+  next.textContent=cur===round.length-1?'결과 보기 🏁':'다음 문제 →';
+  next.hidden=false;
+}
+
+function gradeFor(s,total){
+  if(s===total)return {e:'🏆',title:'완벽해요! 한국어 달인',msg:'10문제를 모두 맞혔어요! 속담부터 맞춤법까지 완벽합니다.'};
+  if(s===9)return {e:'🌟',title:'거의 만점이에요!',msg:'딱 한 문제만 아쉬워요. 틀린 문제만 다시 보면 완벽해요!'};
+  if(s>=7)return {e:'👏',title:'훌륭해요!',msg:'한국어 실력이 탄탄하네요. 조금만 더 다듬으면 만점이에요.'};
+  if(s>=5)return {e:'🙂',title:'절반 넘었어요!',msg:'기본은 잘 알고 있어요. 헷갈린 표현을 해설로 정리해 보세요.'};
+  if(s>=3)return {e:'💪',title:'조금만 더 공부해 봐요!',msg:'틀린 문제의 해설을 읽어 보면 금방 감이 잡혀요.'};
+  return {e:'🌱',title:'이제 시작이에요!',msg:'누구나 처음엔 헷갈려요. 한 번 더 도전하면 훨씬 나아질 거예요.'};
+}
+
+function finish(){
+  var total=round.length;
+  var g=gradeFor(score,total);
+  var best=loadBest();
+  var prev=best[currentCat]||0;
+  var isNew=score>prev;
+  if(isNew){best[currentCat]=score;saveBest(best)}
+  var nick=$('nick').value.trim();
+  var info=catInfo(currentCat);
+  lastSummary={score:score,total:total,grade:g,cat:info,nick:nick,wrong:wrong.slice()};
+
+  var html='<div class="resWho">'+(nick?esc(nick)+'님의 결과':'나의 결과')+'</div>'+
+    '<div class="resEmoji">'+g.e+'</div>'+
+    '<div class="resScore">'+score+'<span>/'+total+'</span></div>'+
+    '<div class="resGrade">'+esc(g.title)+'</div>'+
+    '<p class="resMsg">'+esc(g.msg)+'</p>'+
+    (isNew?'<div class="newBest">🎉 새 최고 기록!</div>':'')+
+    '<div class="resMeta"><span>'+info.emoji+' '+esc(info.name)+'</span><span>최고 기록 '+(isNew?score:prev)+'/'+total+'</span></div>';
+  $('resultCard').innerHTML=html;
+
+  var review=$('reviewCard');
+  if(wrong.length){
+    var rhtml='<h3 class="reviewTitle">📝 틀린 문제 다시 보기 ('+wrong.length+'개)</h3>';
+    wrong.forEach(function(w){
+      var ci=catInfo(w.cat);
+      rhtml+='<div class="wrongItem">'+
+        '<div class="wrongQ">'+ci.emoji+' '+esc(w.q)+'</div>'+
+        '<div class="wrongA">정답: '+esc(w.answer)+'</div>'+
+        '<div class="wrongE">'+esc(w.e)+'</div>'+
+        '</div>';
+    });
+    review.innerHTML=rhtml;
+    review.hidden=false;
+  }else{
+    review.hidden=true;
+    review.innerHTML='';
+  }
+  show('scrResult');
+  window.scrollTo(0,0);
+}
+
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);
+}
+
+$('btnMix').onclick=function(){startQuiz('mix')};
+$('btnNext').onclick=function(){
+  if(cur<round.length-1){
+    cur++;renderQ();
+    try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
+  }else{
+    finish();
+  }
+};
+$('btnHome').onclick=function(){renderStart();show('scrStart');window.scrollTo(0,0)};
+$('btnRetry').onclick=function(){startQuiz(currentCat)};
+$('btnCopy').onclick=function(){
+  if(!lastSummary)return;
+  var s=lastSummary;
+  var lines=['📚 한국어 맞추기 게임 결과'];
+  lines.push((s.nick?s.nick+'님':'나')+' · '+s.cat.name+' '+s.score+'/'+s.total+'점 ('+s.grade.title+')');
+  if(s.wrong.length){
+    lines.push('틀린 문제: '+s.wrong.map(function(w){return w.answer}).join(', '));
+  }else{
+    lines.push('틀린 문제 없이 모두 맞혔어요!');
+  }
+  lines.push('한국어 퀴즈 도전하기 👉 https://idont82.github.io/korean-quiz-game.html');
+  var text=lines.join('\n');
+  function done(){toast('결과가 복사됐어요! 친구에게 보내 보세요')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done()});
+  }else{fallbackCopy(text);done()}
+};
+
+renderStart();
+(function(){
+  var m=location.search.match(/[?&]cat=([a-z]+)/);
+  if(m){
+    var id=m[1];
+    for(var i=0;i<CATEGORIES.length;i++){
+      if(CATEGORIES[i].id===id){startQuiz(id);break;}
+    }
+  }
+})();
+</script>
+</body>
+</html>
