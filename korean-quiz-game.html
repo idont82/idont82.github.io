@@ -76,6 +76,17 @@ input[type=text]:focus{border-color:#f6d365;box-shadow:0 0 0 3px rgba(246,211,10
 .feedback.bad{border-color:rgba(251,113,133,.6)}
 .feedback.bad b{color:#fda4af}
 .nextBtn{margin-top:12px}
+.quizAd{margin-top:12px}
+.quizAd.refresh{animation:adIn .3s ease}
+@keyframes adIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.adLink{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:14px;border:1px dashed rgba(246,211,101,.55);background:rgba(11,7,36,.42);color:inherit;text-decoration:none;text-align:left}
+.adTag{flex:0 0 auto;font-size:10px;font-weight:900;letter-spacing:.5px;color:#2a1454;background:#f6d365;border-radius:99px;padding:2px 6px}
+.adEmoji{font-size:22px;line-height:1;flex:0 0 auto}
+.adMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.adMain strong{font-size:13px;font-weight:900;color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adMain small{font-size:11px;color:#cdbffa;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adGo{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#2a1454;background:linear-gradient(135deg,#f6d365,#fbbf24);border-radius:99px;padding:6px 9px;white-space:nowrap}
+.adDisclosure{margin:5px 2px 0;font-size:10.5px;color:#a793e0;text-align:center}
 .resultScroll{display:flex;flex-direction:column}
 .resultCard{text-align:center;animation:popIn .45s ease}
 @keyframes popIn{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
@@ -146,6 +157,7 @@ input[type=text]:focus{border-color:#f6d365;box-shadow:0 0 0 3px rgba(246,211,10
       </div>
       <div class="qText" id="qText"></div>
       <div class="opts" id="opts"></div>
+      <div class="quizAd" id="quizAd" aria-label="광고"></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
       <button class="btn nextBtn" id="btnNext" type="button" hidden>다음 문제 →</button>
     </div>
@@ -174,6 +186,7 @@ input[type=text]:focus{border-color:#f6d365;box-shadow:0 0 0 3px rgba(246,211,10
 <div class="toast" id="toast"></div>
 <p class="sr-only">속담, 사자성어, 맞춤법, 관용어를 10문제씩 풀어 보는 한국어 맞추기 게임입니다.</p>
 
+<script src="/assets/coupang-tracking.js"></script>
 <script>
 'use strict';
 
@@ -186,6 +199,21 @@ var CATEGORIES=[
 var CAT_MAP={};
 CATEGORIES.forEach(function(c){CAT_MAP[c.id]=c});
 var MIX={id:'mix',name:'전체 섞기',emoji:'🎲',desc:'모든 분야에서 골고루',c:['#334155','#0f172a']};
+var AD_ITEMS=[
+  {cats:['proverb'],emoji:'📖',title:'속담 책 베스트',desc:'재미있는 속담을 책으로 더 배워요',kw:'속담 책'},
+  {cats:['proverb'],emoji:'🧠',title:'초등 속담·고사성어',desc:'속담과 사자성어를 한 번에 익혀요',kw:'초등 속담'},
+  {cats:['idiom'],emoji:'🈶',title:'사자성어 학습 책',desc:'뜻과 유래를 쉽게 익히는 사자성어',kw:'사자성어 책'},
+  {cats:['idiom'],emoji:'📕',title:'한자 사전',desc:'사자성어 속 한자를 바로 찾아보기',kw:'한자 사전'},
+  {cats:['spelling'],emoji:'✏️',title:'맞춤법 책',desc:'헷갈리는 맞춤법을 한 권으로 정리',kw:'맞춤법 책'},
+  {cats:['spelling'],emoji:'📗',title:'초등 맞춤법·받아쓰기',desc:'받아쓰기와 맞춤법을 탄탄하게',kw:'초등 맞춤법'},
+  {cats:['expression'],emoji:'💬',title:'관용어·속담 책',desc:'재미있는 표현을 이야기로 배워요',kw:'관용어 책'},
+  {cats:['expression'],emoji:'📚',title:'국어 어휘력 책',desc:'어휘력이 쑥쑥 자라는 국어 공부',kw:'국어 어휘력'},
+  {cats:null,emoji:'🖊️',title:'오답 노트·필기구',desc:'틀린 문제를 정리하기 좋은 노트',kw:'노트 필기구'},
+  {cats:null,emoji:'📘',title:'국어 사전',desc:'궁금할 때 바로 찾아보는 국어 사전',kw:'국어 사전'},
+  {cats:null,emoji:'🎁',title:'문구 선물세트',desc:'공부할 맛 나는 예쁜 문구 세트',kw:'문구 세트'},
+  {cats:null,emoji:'🧩',title:'두뇌 퍼즐·퀴즈 책',desc:'머리가 좋아지는 재미있는 퀴즈',kw:'퀴즈 책'}
+];
+var adTurn=0;
 
 var QUESTIONS=[
   /* 속담 */
@@ -282,6 +310,23 @@ function toast(msg){
   setTimeout(function(){t.classList.remove('on')},2200);
 }
 function catInfo(id){return id==='mix'?MIX:CAT_MAP[id]}
+function coupangAdUrl(kw){
+  return 'https://link.coupang.com/re/AFFSRP?lptag=AF7523287&subid=korean-quiz&pageKey='+encodeURIComponent(kw);
+}
+function renderQuizAd(catId){
+  var pool=AD_ITEMS.filter(function(a){return !a.cats||a.cats.indexOf(catId)!==-1});
+  if(!pool.length)pool=AD_ITEMS;
+  var ad=pool[(adTurn++)%pool.length];
+  var box=$('quizAd');
+  box.innerHTML='<a class="adLink" href="'+coupangAdUrl(ad.kw)+'" target="_blank" rel="sponsored nofollow" referrerpolicy="unsafe-url" data-coupang-link data-coupang-placement="quiz_question" data-coupang-product-type="korean_quiz_'+esc(catId)+'">'+
+    '<span class="adTag">광고</span>'+
+    '<span class="adEmoji" aria-hidden="true">'+ad.emoji+'</span>'+
+    '<span class="adMain"><strong>'+esc(ad.title)+'</strong><small>'+esc(ad.desc)+'</small></span>'+
+    '<span class="adGo">쿠팡 보기 ↗</span>'+
+    '</a>'+
+    '<p class="adDisclosure">쿠팡 파트너스 활동으로 수수료를 받을 수 있어요.</p>';
+  box.classList.remove('refresh');void box.offsetWidth;box.classList.add('refresh');
+}
 
 function renderStart(){
   var best=loadBest();
@@ -350,6 +395,7 @@ function renderQ(){
     b.onclick=function(){handleAnswer(i)};
     box.appendChild(b);
   });
+  renderQuizAd(item.cat);
   var card=$('qCard');
   card.classList.remove('flipIn');void card.offsetWidth;card.classList.add('flipIn');
 }
