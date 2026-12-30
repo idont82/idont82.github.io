@@ -20,16 +20,21 @@
 html,body{height:100%;overflow:hidden}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#f5f0ff;background:radial-gradient(120% 90% at 50% 0%,#2b1b5e 0%,#171038 45%,#0b0724 100%);overflow:hidden;color-scheme:dark}
 .shell{height:100dvh;display:flex;flex-direction:column}
-.top{position:relative;z-index:2;flex:0 0 auto;padding:10px 14px 9px;background:linear-gradient(180deg,rgba(11,7,36,.94),rgba(23,16,56,.82));border-bottom:1px solid rgba(196,181,253,.25);box-shadow:0 6px 24px rgba(0,0,0,.35)}
-.topInner{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{position:relative;z-index:2;flex:0 0 auto;padding:8px 14px;background:linear-gradient(180deg,rgba(11,7,36,.94),rgba(23,16,56,.82));border-bottom:1px solid rgba(196,181,253,.25);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.topInner{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:10px}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
-.logo{font-size:26px;line-height:1;filter:drop-shadow(0 2px 10px rgba(167,139,250,.8))}
-h1{margin:0;font-size:18px;letter-spacing:.3px;text-shadow:0 2px 12px rgba(167,139,250,.7);white-space:nowrap}
-.sub{margin:2px 0 0;font-size:11.5px;color:#cdbffa;white-space:nowrap}
-.tabs{display:flex;gap:6px;background:rgba(11,7,36,.55);padding:4px;border-radius:99px;border:1px solid rgba(196,181,253,.35)}
-.tab{border:0;border-radius:99px;padding:9px 14px;font-size:13px;font-weight:800;color:#cdbffa;background:transparent;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .2s,color .2s}
-.tab:hover{color:#fff}
-.tab[aria-selected="true"]{background:linear-gradient(135deg,#f6d365,#f59e0b);color:#2a1454;box-shadow:0 4px 12px rgba(245,158,11,.35)}
+.logo{font-size:24px;line-height:1;filter:drop-shadow(0 2px 10px rgba(167,139,250,.8))}
+h1{margin:0;font-size:17px;letter-spacing:.3px;text-shadow:0 2px 12px rgba(167,139,250,.7);white-space:nowrap}
+.sub{margin:1px 0 0;font-size:11px;color:#cdbffa;white-space:nowrap}
+.gameNav{flex:0 0 auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(23,16,56,.88),rgba(11,7,36,.98));border-top:1px solid rgba(196,181,253,.25);box-shadow:0 -8px 26px rgba(0,0,0,.4)}
+.tabs{max-width:760px;margin:0 auto;display:flex;gap:8px}
+.tab{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(196,181,253,.28);border-radius:16px;padding:9px 10px;background:rgba(11,7,36,.55);color:#cdbffa;cursor:pointer;font-family:inherit;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.tab:hover{color:#fff;border-color:rgba(246,211,101,.5)}
+.tab .tIcon{font-size:22px;line-height:1;flex:0 0 auto}
+.tab .tLabel{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;text-align:left;line-height:1.2}
+.tab .tTitle{font-size:14px;font-weight:900;white-space:nowrap}
+.tab .tSub{font-size:10.5px;font-weight:600;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,#f6d365,#f59e0b);color:#2a1454;border-color:transparent;box-shadow:0 4px 14px rgba(245,158,11,.4)}
 .tab:focus-visible{outline:2px solid #fde68a;outline-offset:2px}
 .stage{position:relative;flex:1;min-height:0;background:transparent}
 .pane{position:absolute;inset:0;display:none}
@@ -37,12 +42,18 @@ h1{margin:0;font-size:18px;letter-spacing:.3px;text-shadow:0 2px 12px rgba(167,1
 .pane iframe{width:100%;height:100%;border:0;display:block;background:transparent}
 .sr-only{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:560px){
-  .top{padding:8px 10px 9px}
-  .topInner{flex-direction:column;align-items:stretch;gap:8px}
-  .brand{justify-content:center}
-  h1{font-size:17px}
-  .tabs{width:100%}
-  .tab{flex:1;padding:10px 6px;font-size:12.5px}
+  .top{padding:7px 10px}
+  h1{font-size:16px}
+  .sub{font-size:10.5px}
+  .gameNav{padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))}
+  .tabs{gap:6px}
+  .tab{padding:9px 6px;gap:6px;border-radius:14px}
+  .tab .tIcon{font-size:19px}
+  .tab .tTitle{font-size:12.5px}
+  .tab .tSub{font-size:9.5px}
+}
+@media (max-width:340px){
+  .tab .tSub{display:none}
 }
 </style>
 <script>if(/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('embed');</script>
@@ -55,13 +66,9 @@ h1{margin:0;font-size:18px;letter-spacing:.3px;text-shadow:0 2px 12px rgba(167,1
         <span class="logo" aria-hidden="true">🔮</span>
         <div>
           <h1>운세 놀이터</h1>
-          <p class="sub">오늘의 운세 룰렛 · 전생 체험하기</p>
+          <p class="sub">두 가지 운세 게임을 한곳에서</p>
         </div>
       </div>
-      <nav class="tabs" role="tablist" aria-label="게임 선택">
-        <button type="button" class="tab" id="tabFortune" role="tab" aria-selected="true" aria-controls="paneFortune" tabindex="0">🎡 오늘의 운세 룰렛</button>
-        <button type="button" class="tab" id="tabPast" role="tab" aria-selected="false" aria-controls="panePast" tabindex="-1">✨ 전생 체험하기</button>
-      </nav>
     </div>
   </header>
   <main class="stage">
@@ -72,6 +79,18 @@ h1{margin:0;font-size:18px;letter-spacing:.3px;text-shadow:0 2px 12px rgba(167,1
       <iframe id="framePast" src="past-life-test.html?embed=1" title="전생 체험하기 게임" allow="clipboard-write"></iframe>
     </section>
   </main>
+  <nav class="gameNav">
+    <div class="tabs" role="tablist" aria-label="게임 선택">
+      <button type="button" class="tab" id="tabFortune" role="tab" aria-selected="true" aria-controls="paneFortune" tabindex="0">
+        <span class="tIcon" aria-hidden="true">🎡</span>
+        <span class="tLabel"><span class="tTitle">오늘의 운세 룰렛</span><span class="tSub">생년월일로 오늘 운세</span></span>
+      </button>
+      <button type="button" class="tab" id="tabPast" role="tab" aria-selected="false" aria-controls="panePast" tabindex="-1">
+        <span class="tIcon" aria-hidden="true">✨</span>
+        <span class="tLabel"><span class="tTitle">전생 체험하기</span><span class="tSub">질문 10개로 전생 찾기</span></span>
+      </button>
+    </div>
+  </nav>
 </div>
 <noscript>
   <p style="padding:16px;text-align:center">게임을 플레이하려면 JavaScript를 켜 주세요.
@@ -79,7 +98,7 @@ h1{margin:0;font-size:18px;letter-spacing:.3px;text-shadow:0 2px 12px rgba(167,1
     <a href="past-life-test.html" style="color:#f6d365">전생 체험하기</a>
   </p>
 </noscript>
-<p class="sr-only">오늘의 운세 룰렛과 전생 체험하기를 한곳에서 즐기는 운세 놀이터입니다. 위쪽 탭에서 게임을 골라 바로 플레이할 수 있습니다.</p>
+<p class="sr-only">오늘의 운세 룰렛과 전생 체험하기를 한곳에서 즐기는 운세 놀이터입니다. 아래쪽 게임 선택 탭에서 원하는 게임을 골라 바로 플레이할 수 있습니다.</p>
 <script>
 'use strict';
 (function(){
