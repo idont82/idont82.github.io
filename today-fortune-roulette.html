@@ -47,7 +47,7 @@ input[type=text]:focus,input[type=date]:focus{border-color:#f6d365;box-shadow:0 
 .note{margin:12px 4px 0;font-size:12px;color:#b7a6ea;text-align:center;line-height:1.55}
 .wheelCard{text-align:center}
 .wheelWho{font-size:14px;font-weight:800;color:#fde68a;margin-bottom:4px;word-break:keep-all}
-.wheelWrap{position:relative;width:min(78vw,320px);aspect-ratio:1/1;margin:10px auto 14px}
+.wheelWrap{position:relative;width:min(86vw,350px);aspect-ratio:1/1;margin:10px auto 14px}
 .wheelPointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:32px;height:36px;background:linear-gradient(#fff3c4,#f6d365);clip-path:polygon(50% 100%,0 0,100% 0);z-index:3;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
 .wheel{width:100%;height:100%;border-radius:50%;filter:drop-shadow(0 14px 28px rgba(0,0,0,.55));will-change:transform}
 .wheel svg{display:block;width:100%;height:100%}
@@ -120,7 +120,7 @@ input[type=text]:focus,input[type=date]:focus{border-color:#f6d365;box-shadow:0 
   .hero{font-size:50px}
   .resTitle{font-size:19px}
   .resScore{font-size:42px}
-  .wheelWrap{width:min(82vw,290px)}
+  .wheelWrap{width:min(86vw,300px)}
 }
 @media (max-height:700px){
   .hero{font-size:48px}
@@ -220,7 +220,7 @@ var FORTUNES=[
     tips:['해야 할 일을 세 가지만 적어 보세요. 우선순위를 정하면 속도가 붙어요.','책상 위를 짧게 정리해 보세요. 깔끔한 공간에서 집중력이 더 올라가요.']},
   {id:'health',short:'건강',name:'건강운',emoji:'💪',color:'#65a30d',min:76,max:98,adCat:'health',
     title:'몸과 마음에 생기가 도는 날',
-    messages:['컨디션이 가볍게 올라오는 날이에요. 물 한 잔과 가벼운 스트레칭이 큰 도움이 돼요.','몸이 보내는 신호를 잘 들을 수 있어요. 조금 일찍 쉬면 내일이 더 가뻐져요.'],
+    messages:['컨디션이 가볍게 올라오는 날이에요. 물 한 잔과 가벼운 스트레칭이 큰 도움이 돼요.','몸이 보내는 신호를 잘 들을 수 있어요. 조금 일찍 쉬면 내일이 더 가벼워져요.'],
     tips:['한 끼는 조금 더 천천히 먹어 보세요. 소화가 편해져요.','스마트폰을 잠시 내려놓고 10분만 걸어 보세요. 기분이 맑아져요.']},
   {id:'rest',short:'휴식',name:'휴식운',emoji:'☕',color:'#7c3aed',min:70,max:93,adCat:'rest',
     title:'여유 속에서 에너지를 채우는 날',
@@ -229,7 +229,95 @@ var FORTUNES=[
   {id:'adventure',short:'모험',name:'모험운',emoji:'🚀',color:'#dc2626',min:73,max:96,adCat:'adventure',
     title:'새로운 시도가 설레는 날',
     messages:['새로운 것을 시도하기 좋은 날이에요. 가본 적 없는 곳이나 해보지 않은 일이 좋은 자극이 돼요.','작은 호기심이 즐거운 경험으로 이어져요. 평소와 다른 선택을 해 보세요.'],
-    tips:['작은 변화를 하나 정해 실천해 보세요. 새로운 기분이 하루를 바꿔요.','낯선 사람에게 먼저 인사하거나 새로운 길로 가 보세요. 재미있는 발견이 있어요.']}
+    tips:['작은 변화를 하나 정해 실천해 보세요. 새로운 기분이 하루를 바꿔요.','낯선 사람에게 먼저 인사하거나 새로운 길로 가 보세요. 재미있는 발견이 있어요.']},
+  {id:'jaemul',short:'재물',name:'재물운',emoji:'🪙',color:'#d97706',min:72,max:95,adCat:'money',
+    title:'알찬 씀씀이가 보상받는 날',
+    messages:['들어오는 돈과 나가는 돈이 눈에 잘 들어오는 날이에요. 작은 지출도 한 번 더 따져 보면 만족도가 높아요.','생각지 못한 작은 이득이 생길 수 있어요. 미뤄 둔 정산이나 환불도 오늘 챙겨 보세요.'],
+    tips:['영수증이나 구독 내역을 잠깐 살펴보세요. 숨어 있는 고정지출을 찾을 수 있어요.','사고 싶은 물건은 장바구니에 담아 두고 하루 뒤에 다시 보세요. 확신이 들면 그때 사도 늦지 않아요.']},
+  {id:'yeonae',short:'연애',name:'연애운',emoji:'💌',color:'#e11d48',min:74,max:97,adCat:'love',
+    title:'설레는 마음이 전해지는 날',
+    messages:['좋아하는 마음을 표현하기 좋은 날이에요. 짧고 솔직한 한마디가 상대의 하루를 환하게 만들어요.','상대의 작은 표정이나 말투에서 다정함을 발견할 수 있어요. 마음이 통하는 순간을 놓치지 마세요.'],
+    tips:['평소 좋아하던 노래나 사진을 하나 보내 보세요. 대화가 자연스럽게 이어져요.','약속 시간보다 5분 먼저 도착해 보세요. 여유 있게 기다리는 마음이 설렘을 더해요.']},
+  {id:'changui',short:'창의',name:'창의운',emoji:'🎨',color:'#0891b2',min:71,max:95,adCat:'study',
+    title:'엉뚱한 아이디어가 반짝이는 날',
+    messages:['머릿속에 떠오르는 생각을 그냥 지나치지 마세요. 엉뚱한 아이디어가 좋은 해답이 돼요.','익숙한 것을 새롭게 바라보는 눈이 열려요. 평소와 다른 방법을 한 번 시도해 보세요.'],
+    tips:['떠오른 생각을 메모장이나 휴대폰에 바로 적어 두세요. 나중에 큰 힘이 돼요.','좋아하는 그림이나 음악을 잠깐 감상해 보세요. 새로운 영감이 샘솟아요.']},
+  {id:'jipjung',short:'집중',name:'집중운',emoji:'🎯',color:'#4f46e5',min:76,max:97,adCat:'study',
+    title:'한 가지에 깊이 빠져드는 날',
+    messages:['주변이 조용해지고 해야 할 일에 시선이 모이는 날이에요. 중요한 일부터 시작하면 효율이 올라가요.','복잡하게 느껴졌던 문제도 차근차근 풀려요. 순서대로 하나씩 해결해 보세요.'],
+    tips:['휴대폰 알림을 30분만 꺼 두고 집중해 보세요. 생각보다 많은 일이 끝나요.','할 일을 작은 단위로 나눠 적어 보세요. 하나씩 지울 때마다 성취감이 커져요.']},
+  {id:'sotong',short:'소통',name:'소통운',emoji:'💬',color:'#16a34a',min:73,max:95,adCat:'love',
+    title:'말 한마디가 따뜻하게 닿는 날',
+    messages:['하고 싶었던 말을 부드럽게 꺼내기 좋은 날이에요. 솔직하되 다정하게 전하면 마음이 잘 통해요.','주변 사람의 이야기에 귀 기울여 보세요. 작은 공감 한마디가 관계를 가깝게 만들어요.'],
+    tips:['오늘 고마웠던 사람에게 짧은 메시지를 보내 보세요. 기분 좋은 하루가 돼요.','대화할 때 상대의 말을 끝까지 들어 보세요. 신뢰가 쌓여요.']},
+  {id:'inyeon',short:'인연',name:'인연운',emoji:'🤝',color:'#c026d3',min:74,max:96,adCat:'love',
+    title:'새로운 인연이 이어지는 날',
+    messages:['우연한 자리에서 반가운 인연을 만날 수 있어요. 먼저 미소 지어 보면 대화가 술술 풀려요.','오래된 인연이 다시 떠오르는 날이에요. 안부를 전하면 따뜻한 답이 돌아와요.'],
+    tips:['모임이나 약속에 조금 더 적극적으로 참여해 보세요. 뜻밖의 연결이 생겨요.','연락이 뜸했던 친구에게 가볍게 안부를 물어보세요. 반가운 소식이 들려요.']},
+  {id:'hoebok',short:'회복',name:'회복운',emoji:'🌿',color:'#0d9488',min:70,max:93,adCat:'health',
+    title:'지친 마음과 몸이 충전되는 날',
+    messages:['그동안 애쓴 만큼 몸과 마음이 서서히 회복되는 날이에요. 무리하지 않고 천천히 가도 괜찮아요.','잠깐의 휴식이 큰 에너지로 돌아와요. 오늘은 나를 돌보는 시간을 챙겨 보세요.'],
+    tips:['물 한 잔을 천천히 마시고 깊게 숨을 쉬어 보세요. 몸이 한결 가벼워져요.','일찍 잠자리에 들어 푹 쉬어 보세요. 내일의 컨디션이 달라져요.']},
+  {id:'hwallyeok',short:'활력',name:'활력운',emoji:'⚡',color:'#9333ea',min:75,max:97,adCat:'health',
+    title:'에너지가 넘쳐 나는 날',
+    messages:['몸과 마음에 힘이 솟는 날이에요. 미뤄 두었던 일을 시작하기에 딱 좋아요.','움직이고 싶은 충동이 드는 날이에요. 가벼운 운동이나 산책으로 에너지를 나눠 보세요.'],
+    tips:['좋아하는 신나는 노래를 들으며 5분만 스트레칭해 보세요. 기분이 확 올라가요.','계단을 이용하거나 한 정거장 먼저 내려 걸어 보세요. 활력이 더해져요.']},
+  {id:'yeoyu',short:'여유',name:'여유운',emoji:'🍃',color:'#0ea5e9',min:70,max:92,adCat:'rest',
+    title:'느긋한 마음이 편안함을 주는 날',
+    messages:['서두르지 않아도 일이 잘 풀리는 날이에요. 숨을 고르고 지금 하는 일에 집중해 보세요.','빈틈이 생기면 좋아하는 일로 채워 보세요. 여유 속에서 좋은 생각이 떠올라요.'],
+    tips:['식사할 때 휴대폰을 잠시 내려놓고 천천히 맛을 느껴 보세요.','창문을 열고 바깥 공기를 마셔 보세요. 마음이 한결 넓어져요.']},
+  {id:'healing',short:'힐링',name:'힐링운',emoji:'🛁',color:'#6d28d9',min:69,max:92,adCat:'rest',
+    title:'나를 다정하게 돌보는 날',
+    messages:['따뜻한 물로 씻거나 향 좋은 것을 바르면 기분이 몽글몽글해져요. 오늘은 나에게 친절해 보세요.','좋아하는 공간에서 좋아하는 음악을 들으면 마음이 편안해져요. 작은 즐거움을 챙겨 보세요.'],
+    tips:['따뜻한 차나 목욕으로 몸을 부드럽게 이완시켜 보세요.','좋아하는 향이나 캔들을 피워 공간 분위기를 바꿔 보세요.']},
+  {id:'dojeon',short:'도전',name:'도전운',emoji:'🔥',color:'#b45309',min:71,max:95,adCat:'adventure',
+    title:'새로운 한 걸음이 설레는 날',
+    messages:['미뤄 두었던 도전을 시작하기 좋은 날이에요. 완벽하지 않아도 일단 시작하면 길이 보여요.','작은 시도가 자신감으로 이어져요. 오늘 한 번 해보는 것이 큰 변화의 시작이에요.'],
+    tips:['해보고 싶었던 일을 아주 작은 크기로 정해 실천해 보세요.','실패해도 괜찮다고 생각하고 하나만 시도해 보세요. 경험이 남아요.']},
+  {id:'yeohaeng',short:'여행',name:'여행운',emoji:'✈️',color:'#0284c7',min:72,max:96,adCat:'adventure',
+    title:'설레는 떠남이 어울리는 날',
+    messages:['가고 싶었던 곳을 떠올리면 마음이 들떠요. 짧은 나들이나 산책도 기분 좋은 여행이 돼요.','평소와 다른 풍경을 보면 새로운 에너지가 채워져요. 문득 떠나고 싶다면 가까운 곳부터 가 보세요.'],
+    tips:['가고 싶은 장소 하나를 메모해 두고 이번 주말 계획을 세워 보세요.','집 근처라도 한 번 안 가 본 길로 걸어가 보세요. 낯선 풍경이 즐거움을 줘요.']},
+  {id:'balgyeon',short:'발견',name:'발견운',emoji:'🔍',color:'#a16207',min:71,max:94,adCat:'adventure',
+    title:'숨은 즐거움을 찾아내는 날',
+    messages:['평소 지나치던 곳에서 좋은 것을 발견하는 날이에요. 시선을 조금만 돌려 보세요.','작은 단서가 문제 해결의 열쇠가 돼요. 궁금한 것을 그냥 넘기지 마세요.'],
+    tips:['평소 안 가 보던 가게나 길을 한 번 둘러보세요. 신선한 발견이 있어요.','검색하거나 물어보는 것을 아끼지 마세요. 원하는 답이 가까이 있어요.']},
+  {id:'gihoe',short:'기회',name:'기회운',emoji:'🚪',color:'#be123c',min:73,max:96,adCat:'lucky',
+    title:'좋은 기회가 문을 두드리는 날',
+    messages:['기다리던 기회가 찾아올 수 있어요. 망설이지 말고 한 걸음 내디뎌 보세요.','작은 제안을 가볍게 넘기지 마세요. 뜻밖의 좋은 기회로 이어질 수 있어요.'],
+    tips:['평소 관심 있던 일의 소식을 한 번 확인해 보세요. 타이밍이 좋아요.','누군가의 제안에 열린 마음으로 답해 보세요. 대화가 기회로 변해요.']},
+  {id:'jihye',short:'지혜',name:'지혜운',emoji:'🦉',color:'#15803d',min:74,max:96,adCat:'study',
+    title:'차분한 판단이 빛을 발하는 날',
+    messages:['여러 가지를 비교해 보면 답이 또렷하게 보여요. 서두르지 않고 생각해 보세요.','경험에서 얻은 지혜가 오늘 큰 도움이 돼요. 믿고 판단해도 괜찮아요.'],
+    tips:['중요한 결정은 잠시 쉬었다가 다시 생각해 보세요. 더 나은 선택이 보여요.','책이나 글을 짧게 읽어 보세요. 생각의 폭이 넓어져요.']},
+  {id:'seongjang',short:'성장',name:'성장운',emoji:'🌱',color:'#4d7c0f',min:72,max:95,adCat:'study',
+    title:'한 뼘 더 자라는 날',
+    messages:['어제보다 조금 더 나아진 나를 발견할 수 있어요. 작은 배움이 차곡차곡 쌓여요.','연습했던 것이 점점 익숙해져요. 꾸준함이 반드시 결과로 이어지는 날이에요.'],
+    tips:['새로 배운 것을 한 가지 직접 해 보세요. 손으로 익히면 오래 남아요.','잘하고 싶은 일을 10분만 연습해 보세요. 쌓인 시간이 힘이 돼요.']},
+  {id:'jeoryak',short:'절약',name:'절약운',emoji:'🧾',color:'#92400e',min:68,max:92,adCat:'money',
+    title:'알뜰한 선택이 기분 좋은 날',
+    messages:['갖고 있던 것을 다시 활용하면 새로운 기분이 들어요. 꼭 필요한 것만 사도 충분해요.','작은 절약이 모여 뿌듯함이 돼요. 오늘 지출을 한 번 점검해 보세요.'],
+    tips:['오늘은 집에 있는 재료나 물건을 먼저 써 보세요. 뜻밖의 보람이 있어요.','비슷한 상품의 가격을 비교해 보고 결정해 보세요. 만족도가 올라가요.']},
+  {id:'tuja',short:'투자',name:'투자운',emoji:'📈',color:'#7c2d12',min:65,max:91,adCat:'money',
+    title:'꾸준함이 이자가 되는 날',
+    messages:['큰 욕심보다 작고 꾸준한 선택이 유리한 날이에요. 장기적으로 생각해 보세요.','많이 아는 만큼 실수가 줄어요. 모르는 것은 하나만 더 확인해 보세요.'],
+    tips:['작은 소비를 하나 줄여 저금통이나 계좌에 모아 보세요. 뿌듯함이 쌓여요.','투자 정보는 공식 자료를 확인하고 신중하게 판단해 보세요. 재미로 보는 운세일 뿐이에요.']},
+  {id:'maeryeok',short:'매력',name:'매력운',emoji:'✨',color:'#ec4899',min:75,max:97,adCat:'love',
+    title:'시선이 머무는 매력이 빛나는 날',
+    messages:['오늘따라 내 모습이 예쁘게 느껴지는 날이에요. 자신감 있게 웃어 보세요.','꾸밈보다 편안한 자신감이 빛나요. 평소 좋아하는 옷을 입고 나가 보세요.'],
+    tips:['좋아하는 옷이나 액세서리로 기분을 내 보세요. 자신감이 돋아나요.','거울 앞에서 활짝 웃어 보세요. 기분부터 환해져요.']},
+  {id:'hwamok',short:'화목',name:'화목운',emoji:'🏡',color:'#9a3412',min:72,max:95,adCat:'rest',
+    title:'곁에 있는 사람과 마음이 모이는 날',
+    messages:['함께 식사하거나 이야기를 나누면 따뜻한 기운이 가득해요. 소중한 사람에게 시간을 써 보세요.','가족이나 친구와의 작은 협력이 큰 기쁨으로 돌아와요. 먼저 손을 내밀어 보세요.'],
+    tips:['함께 먹을 간식이나 음료를 준비해 나눠 보세요. 대화가 즐거워져요.','집 안이나 방을 조금만 정돈해 보세요. 편안한 분위기가 만들어져요.']},
+  {id:'gamsa',short:'감사',name:'감사운',emoji:'🙏',color:'#991b1b',min:71,max:94,adCat:'lucky',
+    title:'감사한 마음이 복을 부르는 날',
+    messages:['작은 것에도 고마움을 느끼면 마음이 풍요로워지는 날이에요. 오늘 감사한 일 세 가지를 떠올려 보세요.','주변의 도움에 감사를 전하면 관계가 더 따뜻해져요. 고맙다는 말이 기분 좋은 파동을 만들어요.'],
+    tips:['감사한 일을 짧게 적어 보세요. 기분이 몽글몽글해져요.','나에게 도움을 준 사람에게 고맙다고 말해 보세요. 서로 기분 좋아져요.']},
+  {id:'seollem',short:'설렘',name:'설렘운',emoji:'💘',color:'#f43f5e',min:73,max:96,adCat:'love',
+    title:'가슴이 콩닥콩닥 설레는 날',
+    messages:['기대했던 일이 가까워지며 설렘이 커져요. 두근거리는 마음을 즐겨 보세요.','우연한 순간에 기분 좋은 설렘이 찾아올 수 있어요. 오늘의 작은 변화를 반겨 보세요.'],
+    tips:['오늘 기대되는 일을 하나 정해 두고 마음을 들떠 보세요.','좋아하는 사람이나 취미를 떠올리며 웃어 보세요. 표정이 환해져요.']}
 ];
 
 var LUCKY_COLORS=[
@@ -304,16 +392,21 @@ function computeFortune(birth,date){
 
 function buildWheel(){
   var n=FORTUNES.length,step=360/n,R=188,cx=200,cy=200;
+  var dense=n>12;
+  var emojiR=150,labelR=dense?103:106;
+  var emojiSize=dense?17:27,labelSize=dense?13:21;
+  var strokeW=dense?1:1.5;
+  var labelStroke=dense?3:4;
   var svg='<svg viewBox="0 0 400 400" role="img" aria-label="오늘의 운세 룰렛">';
   FORTUNES.forEach(function(f,i){
     var c=i*step;
     var a1=(c-step/2)*Math.PI/180,a2=(c+step/2)*Math.PI/180;
     var x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);
     var x2=cx+R*Math.cos(a2),y2=cy+R*Math.sin(a2);
-    svg+='<path d="M200 200 L'+x1.toFixed(1)+' '+y1.toFixed(1)+' A'+R+' '+R+' 0 0 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+' Z" fill="'+f.color+'" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>';
+    svg+='<path d="M200 200 L'+x1.toFixed(1)+' '+y1.toFixed(1)+' A'+R+' '+R+' 0 0 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+' Z" fill="'+f.color+'" stroke="rgba(255,255,255,.35)" stroke-width="'+strokeW+'"/>';
     svg+='<g transform="rotate('+c+' 200 200)">'+
-      '<text x="'+(cx+150)+'" y="'+(cy+1)+'" text-anchor="middle" dominant-baseline="middle" font-size="27">'+f.emoji+'</text>'+
-      '<text x="'+(cx+106)+'" y="'+(cy+2)+'" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="900" fill="#fff" stroke="rgba(20,10,45,.55)" stroke-width="4" paint-order="stroke">'+esc(f.short)+'</text>'+
+      '<text x="'+(cx+emojiR)+'" y="'+(cy+1)+'" text-anchor="middle" dominant-baseline="middle" font-size="'+emojiSize+'">'+f.emoji+'</text>'+
+      '<text x="'+(cx+labelR)+'" y="'+(cy+2)+'" text-anchor="middle" dominant-baseline="middle" font-size="'+labelSize+'" font-weight="900" fill="#fff" stroke="rgba(20,10,45,.6)" stroke-width="'+labelStroke+'" paint-order="stroke">'+esc(f.short)+'</text>'+
       '</g>';
   });
   svg+='<circle cx="200" cy="200" r="190" fill="none" stroke="#f6d365" stroke-width="7"/>';
@@ -483,6 +576,8 @@ function spinWheel(){
   var n=FORTUNES.length,step=360/n;
   var idx=current.index;
   var offset=(hashStr(current.seed+'|angle')%17)-8;
+  var offLimit=Math.max(1,Math.floor(step/4));
+  if(Math.abs(offset)>offLimit)offset=offset>0?offLimit:-offLimit;
   var target=360*7+(((270-idx*step+offset)%360)+360)%360;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var dur=reduced?400:4600;
