@@ -137,7 +137,11 @@ input[type=text]:focus,input[type=date]:focus{border-color:#f6d365;box-shadow:0 
   .passAd,.passAdCard{animation:none}
   .resultCard{animation:none}
 }
+html.embed .wrap{padding-top:8px}
+html.embed header{display:none}
+html.embed .otherGames{display:none}
 </style>
+<script>if(/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('embed');</script>
 </head>
 <body>
 <div class="wrap">
@@ -187,6 +191,7 @@ input[type=text]:focus,input[type=date]:focus{border-color:#f6d365;box-shadow:0 
         <button class="btn purple" id="btnAgain" type="button">↻ 다른 사람 보기</button>
       </div>
       <p class="otherGames">다른 게임도 해보기 ·
+        <a href="https://idont82.github.io/fortune-playground.html">운세 놀이터</a>
         <a href="https://idont82.github.io/korean-quiz-game.html">한국어 퀴즈</a>
         <a href="https://idont82.github.io/past-life-test.html">전생 맞추기</a>
         <a href="https://idont82.github.io/claw-shop-game.html">인형뽑기 가게</a>

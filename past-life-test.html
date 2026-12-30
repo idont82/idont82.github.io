@@ -99,7 +99,11 @@ input[type=text]::placeholder{color:#a793e0}
   h1{font-size:22px}.ball{width:104px;height:104px}.rEmoji{font-size:50px}.rName{font-size:25px}
   .qText{font-size:18px}.opt{padding:12px 14px;font-size:15px}.qEmoji{font-size:28px}
 }
+html.embed .wrap{padding-top:10px}
+html.embed header{display:none}
+html.embed .otherGames{display:none}
 </style>
+<script>if(/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('embed');</script>
 </head>
 <body>
 <div id="stars"></div>
@@ -167,6 +171,7 @@ input[type=text]::placeholder{color:#a793e0}
         <p class="adNote">이 링크로 구매하면 수수료를 받을 수 있어요. 광고를 눌러야 결과가 나오는 건 아니에요.</p>
       </div>
       <p class="otherGames">다른 게임도 해보기 ·
+        <a href="https://idont82.github.io/fortune-playground.html">운세 놀이터</a> ·
         <a href="https://idont82.github.io/korean-quiz-game.html">속담·맞춤법 퀴즈</a> ·
         <a href="https://idont82.github.io/today-fortune-roulette.html">오늘의 운세 룰렛</a> ·
         <a href="https://idont82.github.io/claw-shop-game.html">인형뽑기 가게 운영</a> ·
