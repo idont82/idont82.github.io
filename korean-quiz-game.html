@@ -197,6 +197,7 @@ input[type=text]:focus{border-color:#f6d365;box-shadow:0 0 0 3px rgba(246,211,10
         <button class="btn purple" id="btnRetry" type="button">↻ 다시 도전</button>
       </div>
       <button class="btn ghost mt" id="btnHome" type="button">다른 분야 고르기</button>
+      <div class="quizAd" id="resultAd" aria-label="광고" style="margin-top:14px"></div>
       <p class="otherGames">다른 게임도 해보기 ·
         <a href="https://idont82.github.io/today-fortune-roulette.html">오늘의 운세 룰렛</a>
         <a href="https://idont82.github.io/past-life-test.html">전생 맞추기</a>
@@ -497,8 +498,7 @@ function renderQ(){
     b.onclick=function(){handleAnswer(i)};
     box.appendChild(b);
   });
-  var ad=renderQuizAd(item.cat);
-  if(cur===round.length-1)showPassAd(ad,item.cat);
+  renderQuizAd(item.cat);
   var card=$('qCard');
   card.classList.remove('flipIn');void card.offsetWidth;card.classList.add('flipIn');
 }
@@ -577,6 +577,9 @@ function finish(){
     review.hidden=true;
     review.innerHTML='';
   }
+  var rad=pickAd(currentCat==='mix'?'proverb':currentCat);
+  $('resultAd').innerHTML=adAnchorHtml(rad,currentCat,'quiz_result')+
+    '<p class="adDisclosure">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>';
   show('scrResult');
   window.scrollTo(0,0);
 }
